@@ -3,178 +3,235 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Painel SECOMSE - Gestão de Compras e Serviços</title>
+  <title>Painel SECOMSE — Gestão de Compras e Serviços</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     :root {
-      --primary: #1e3a5f;
-      --accent: #2563eb;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --danger: #dc2626;
+      --primary: #0f2942;
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --glass-bg: rgba(255, 255, 255, 0.62);
+      --glass-strong: rgba(255, 255, 255, 0.85);
+      --glass-border: rgba(255, 255, 255, 0.72);
+      --glass-shadow: 0 8px 32px rgba(15, 41, 66, 0.08);
+      --danger: #d92d20;
       --warning: #d97706;
-      --success: #16a34a;
+      --success: #15803d;
     }
-    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); }
 
-    /* Login */
+    * { box-sizing: border-box; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(147, 197, 253, 0.45) 0%, transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(165, 243, 252, 0.45) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(199, 210, 254, 0.35) 0%, transparent 48%),
+        #edf2f7;
+      background-attachment: fixed;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Efeito Liquid Glass reutilizável */
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+    }
+
+    /* LOGIN */
     #loginScreen {
       display: flex; align-items: center; justify-content: center;
-      height: 100vh; background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 100%);
+      min-height: 100vh; padding: 1.5rem;
     }
     .login-box {
-      background: #fff; padding: 2.5rem; border-radius: 16px; width: 100%; max-width: 380px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      width: 100%; max-width: 400px; padding: 2.5rem; border-radius: 24px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 24px 48px rgba(15, 41, 66, 0.14);
     }
-    .login-box h2 { margin: 0 0 0.4rem; color: var(--primary); }
-    .login-box p { margin: 0 0 1.5rem; color: var(--muted); font-size: 0.9rem; }
+    .login-box h2 { margin: 0 0 0.35rem; color: var(--primary); font-size: 1.6rem; letter-spacing: -0.02em; }
+    .login-box p { margin: 0 0 1.75rem; color: var(--muted); font-size: 0.9rem; }
 
-    /* App Layout */
-    #appScreen { display: none; padding: 1.25rem 1.75rem; max-width: 1600px; margin: 0 auto; }
+    /* LAYOUT PRINCIPAL */
+    #appScreen { display: none; padding: 1.25rem 1.75rem 2.5rem; max-width: 1600px; margin: 0 auto; }
+
     header {
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
-      gap: 1rem; margin-bottom: 1.25rem;
+      gap: 1rem; margin-bottom: 1.4rem; padding: 0.9rem 1.3rem; border-radius: 20px;
     }
-    .brand h1 { margin: 0; font-size: 1.45rem; color: var(--primary); display: flex; align-items: center; gap: 0.5rem; }
-    .brand span { font-size: 0.85rem; font-weight: 500; color: var(--muted); background: #e2e8f0; padding: 0.15rem 0.55rem; border-radius: 6px; }
+    .brand h1 {
+      margin: 0; font-size: 1.35rem; font-weight: 700; color: var(--primary);
+      letter-spacing: -0.02em; display: flex; align-items: center; gap: 0.6rem;
+    }
+    .brand span {
+      font-size: 0.75rem; font-weight: 600; color: var(--accent);
+      background: rgba(0, 113, 227, 0.1); padding: 0.2rem 0.6rem; border-radius: 99px;
+    }
     .header-actions { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
 
-    /* Navegação de Módulos */
+    /* Switcher estilo macOS/iOS */
     .view-switcher {
-      display: inline-flex; background: #e2e8f0; padding: 0.25rem; border-radius: 10px; gap: 0.25rem;
+      display: inline-flex; background: rgba(15, 41, 66, 0.07);
+      padding: 0.25rem; border-radius: 12px; gap: 0.2rem;
     }
     .view-btn {
-      border: none; background: transparent; padding: 0.45rem 1rem; border-radius: 8px;
-      font-weight: 600; font-size: 0.85rem; color: var(--muted); cursor: pointer; transition: 0.2s;
+      border: none; background: transparent; padding: 0.45rem 1rem; border-radius: 9px;
+      font-weight: 600; font-size: 0.84rem; color: var(--muted); cursor: pointer; transition: 0.2s;
     }
-    .view-btn.active { background: #fff; color: var(--primary); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    .view-btn.active {
+      background: rgba(255, 255, 255, 0.92); color: var(--primary);
+      box-shadow: 0 2px 8px rgba(15, 41, 66, 0.1);
+    }
 
     /* KPIs */
     .kpi-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 0.85rem; margin-bottom: 1.25rem;
+      gap: 0.9rem; margin-bottom: 1.4rem;
     }
     .kpi-card {
-      background: var(--card); padding: 1rem; border-radius: 12px;
-      border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+      padding: 1.1rem 1.2rem; border-radius: 18px; transition: transform 0.2s;
     }
-    .kpi-val { font-size: 1.7rem; font-weight: 700; line-height: 1.1; }
-    .kpi-label { font-size: 0.7rem; text-transform: uppercase; color: var(--muted); margin-top: 0.35rem; letter-spacing: 0.4px; }
+    .kpi-card:hover { transform: translateY(-2px); }
+    .kpi-val { font-size: 1.85rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; }
+    .kpi-label { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; color: var(--muted); margin-top: 0.4rem; letter-spacing: 0.04em; }
     .c-dark { color: var(--primary); } .c-warn { color: var(--warning); } .c-ok { color: var(--success); } .c-err { color: var(--danger); }
 
-    /* Dashboard Visual */
+    /* DASHBOARD */
     .dash-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
       gap: 1.1rem; margin-bottom: 1.5rem;
     }
-    .dash-card {
-      background: var(--card); padding: 1.25rem; border-radius: 12px;
-      border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    .dash-card { padding: 1.35rem; border-radius: 20px; }
+    .dash-card h3 {
+      margin: 0 0 1rem; font-size: 0.95rem; font-weight: 600; color: var(--primary);
+      display: flex; justify-content: space-between; align-items: center;
     }
-    .dash-card h3 { margin: 0 0 1rem; font-size: 0.95rem; color: var(--primary); display: flex; justify-content: space-between; }
     .chart-box { position: relative; height: 240px; width: 100%; }
-    .alert-list { display: flex; flex-direction: column; gap: 0.6rem; max-height: 240px; overflow-y: auto; }
+    .alert-list { display: flex; flex-direction: column; gap: 0.6rem; max-height: 240px; overflow-y: auto; padding-right: 0.25rem; }
     .alert-item {
-      padding: 0.7rem; border-radius: 8px; border-left: 4px solid var(--danger);
-      background: #fef2f2; font-size: 0.82rem; cursor: pointer; transition: 0.15s;
+      padding: 0.75rem 0.9rem; border-radius: 12px; border-left: 4px solid var(--danger);
+      background: rgba(254, 242, 242, 0.85); font-size: 0.82rem; cursor: pointer; transition: 0.15s;
     }
-    .alert-item:hover { background: #fee2e2; }
-    .alert-item.warn { border-left-color: var(--warning); background: #fffbeb; }
+    .alert-item:hover { background: rgba(254, 226, 226, 0.95); transform: translateX(2px); }
+    .alert-item.warn { border-left-color: var(--warning); background: rgba(255, 251, 235, 0.88); }
 
-    /* Filtros */
+    /* FILTROS */
     .filters-bar {
       display: flex; gap: 0.65rem; flex-wrap: wrap; margin-bottom: 1rem;
-      background: var(--card); padding: 0.85rem; border-radius: 12px; border: 1px solid var(--border);
+      padding: 0.9rem; border-radius: 16px;
     }
     input, select, textarea {
-      padding: 0.55rem 0.8rem; border: 1px solid var(--border); border-radius: 8px;
-      font-size: 0.88rem; outline: none; background: #fff;
+      padding: 0.58rem 0.85rem; border: 1px solid rgba(15, 41, 66, 0.12); border-radius: 10px;
+      font-size: 0.86rem; outline: none; background: rgba(255, 255, 255, 0.82); color: var(--text);
+      transition: 0.15s;
     }
-    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent); background: #fff; box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.12);
+    }
     .search-input { flex: 2; min-width: 220px; }
 
-    /* Abas */
+    /* ABAS */
     .tabs {
-      display: flex; gap: 0.35rem; flex-wrap: wrap; border-bottom: 2px solid var(--border);
-      margin-bottom: 1rem; padding-bottom: 0.4rem;
+      display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 1.1rem;
     }
     .tab-btn {
-      background: transparent; border: none; padding: 0.5rem 0.85rem; cursor: pointer;
-      font-size: 0.85rem; font-weight: 600; color: var(--muted); border-radius: 8px;
+      background: rgba(255, 255, 255, 0.55); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.7); padding: 0.48rem 0.88rem; cursor: pointer;
+      font-size: 0.83rem; font-weight: 600; color: var(--muted); border-radius: 99px;
       display: flex; align-items: center; gap: 0.4rem; transition: 0.2s;
     }
-    .tab-btn:hover { background: #e2e8f0; color: var(--text); }
-    .tab-btn.active { background: var(--primary); color: #fff; }
-    .tab-count { background: rgba(0,0,0,0.08); padding: 0.1rem 0.45rem; border-radius: 99px; font-size: 0.72rem; }
-    .tab-btn.active .tab-count { background: rgba(255,255,255,0.22); color: #fff; }
+    .tab-btn:hover { background: rgba(255, 255, 255, 0.85); color: var(--primary); }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 4px 12px rgba(15, 41, 66, 0.2); }
+    .tab-count { background: rgba(15, 41, 66, 0.08); padding: 0.1rem 0.45rem; border-radius: 99px; font-size: 0.72rem; }
+    .tab-btn.active .tab-count { background: rgba(255, 255, 255, 0.22); color: #fff; }
 
-    /* Tabela */
+    /* TABELA (Fundo quase opaco para conforto visual) */
     .table-wrap {
-      background: var(--card); border-radius: 12px; border: 1px solid var(--border);
-      overflow-x: auto; box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      border-radius: 18px; overflow-x: auto;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: var(--glass-shadow);
     }
-    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
     th {
-      background: var(--primary); color: #fff; text-align: left; padding: 0.8rem;
-      font-weight: 600; font-size: 0.75rem; text-transform: uppercase; white-space: nowrap;
+      background: rgba(15, 41, 66, 0.94); color: #fff; text-align: left; padding: 0.85rem 0.9rem;
+      font-weight: 600; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap;
     }
-    td { padding: 0.8rem; border-bottom: 1px solid var(--border); vertical-align: top; }
-    tr:hover { background: #f8fafc; }
+    td { padding: 0.85rem 0.9rem; border-bottom: 1px solid rgba(15, 41, 66, 0.07); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(0, 113, 227, 0.03); }
 
-    /* Kanban */
+    /* KANBAN */
     .kanban-board {
       display: flex; gap: 0.9rem; overflow-x: auto; padding-bottom: 1rem; align-items: flex-start;
     }
     .kanban-col {
-      background: #e2e8f0; border-radius: 12px; min-width: 280px; width: 280px;
-      padding: 0.75rem; flex-shrink: 0; min-height: 420px; transition: background 0.2s;
+      background: rgba(255, 255, 255, 0.45); backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.65); border-radius: 18px;
+      min-width: 285px; width: 285px; padding: 0.85rem; flex-shrink: 0; min-height: 440px;
+      transition: 0.2s;
     }
-    .kanban-col.drag-over { background: #cbd5e1; outline: 2px dashed var(--accent); }
+    .kanban-col.drag-over { background: rgba(0, 113, 227, 0.1); border-color: var(--accent); }
     .kanban-header {
       display: flex; justify-content: space-between; align-items: center;
-      font-weight: 700; font-size: 0.82rem; color: var(--primary); margin-bottom: 0.75rem;
-      padding: 0 0.25rem;
+      font-weight: 700; font-size: 0.82rem; color: var(--primary); margin-bottom: 0.8rem; padding: 0 0.2rem;
     }
     .kanban-card {
-      background: #fff; border-radius: 10px; padding: 0.85rem; margin-bottom: 0.65rem;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.06); cursor: grab; border-left: 4px solid var(--accent);
-      transition: transform 0.15s;
+      background: rgba(255, 255, 255, 0.9); border-radius: 14px; padding: 0.9rem; margin-bottom: 0.7rem;
+      border: 1px solid rgba(255, 255, 255, 0.95); box-shadow: 0 4px 12px rgba(15, 41, 66, 0.05);
+      cursor: grab; border-left: 4px solid var(--accent); transition: transform 0.15s, box-shadow 0.15s;
     }
+    .kanban-card:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(15, 41, 66, 0.09); }
     .kanban-card:active { cursor: grabbing; transform: scale(0.98); }
-    .kanban-card h4 { margin: 0 0 0.35rem; font-size: 0.85rem; color: var(--text); }
-    .kanban-meta { font-size: 0.75rem; color: var(--muted); display: flex; flex-direction: column; gap: 0.2rem; }
-    .kanban-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 0.6rem; padding-top: 0.5rem; border-top: 1px solid #f1f5f9; }
+    .kanban-card h4 { margin: 0 0 0.4rem; font-size: 0.85rem; color: var(--text); line-height: 1.35; }
+    .kanban-meta { font-size: 0.75rem; color: var(--muted); display: flex; flex-direction: column; gap: 0.22rem; }
+    .kanban-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 0.65rem; padding-top: 0.55rem; border-top: 1px solid rgba(15, 41, 66, 0.06); }
 
-    /* Badges & Botões */
-    .badge { display: inline-block; padding: 0.18rem 0.5rem; border-radius: 6px; font-size: 0.72rem; font-weight: 600; }
+    /* BADGES & BOTÕES */
+    .badge { display: inline-block; padding: 0.2rem 0.55rem; border-radius: 99px; font-size: 0.71rem; font-weight: 600; }
     .b-ok { background: #dcfce7; color: #166534; }
     .b-warn { background: #fef3c7; color: #92400e; }
     .b-err { background: #fee2e2; color: #991b1b; }
-    .b-neutral { background: #e2e8f0; color: #334155; }
+    .b-neutral { background: rgba(15, 41, 66, 0.08); color: #334155; }
 
-    .btn { padding: 0.55rem 1rem; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.85rem; transition: 0.2s; }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-primary:hover { background: #1d4ed8; }
-    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+    .btn {
+      padding: 0.55rem 1.05rem; border: none; border-radius: 10px; cursor: pointer;
+      font-weight: 600; font-size: 0.84rem; transition: 0.2s;
+    }
+    .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 4px 12px rgba(0, 113, 227, 0.25); }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-outline { background: rgba(255, 255, 255, 0.75); border: 1px solid rgba(15, 41, 66, 0.12); color: var(--text); }
+    .btn-outline:hover { background: #fff; }
     .btn-danger { background: var(--danger); color: #fff; }
-    .btn-sm { padding: 0.3rem 0.6rem; font-size: 0.75rem; }
+    .btn-sm { padding: 0.32rem 0.68rem; font-size: 0.75rem; border-radius: 8px; }
 
-    /* Modal */
+    /* MODAL */
     .modal-bg {
-      display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.6);
-      align-items: center; justify-content: center; z-index: 100; padding: 1rem;
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.4);
+      backdrop-filter: blur(8px); align-items: center; justify-content: center; z-index: 100; padding: 1rem;
     }
     .modal {
-      background: #fff; border-radius: 14px; width: 100%; max-width: 780px;
-      max-height: 90vh; overflow-y: auto; padding: 1.5rem;
+      background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.95); border-radius: 22px;
+      width: 100%; max-width: 780px; max-height: 90vh; overflow-y: auto; padding: 1.75rem;
+      box-shadow: 0 24px 60px rgba(15, 41, 66, 0.22);
     }
-    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem; margin-top: 1rem; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; margin-top: 1.1rem; }
     .full { grid-column: 1 / -1; }
-    .field label { display: block; font-size: 0.76rem; font-weight: 600; color: var(--muted); margin-bottom: 0.25rem; }
+    .field label { display: block; font-size: 0.75rem; font-weight: 600; color: var(--muted); margin-bottom: 0.3rem; }
     .field input, .field select, .field textarea { width: 100%; }
     .modal-footer { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem; }
     @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
@@ -195,26 +252,26 @@
       <label>Senha</label>
       <input type="password" id="loginSenha" placeholder="••••••••">
     </div>
-    <button class="btn btn-primary" style="width:100%" onclick="fazerLogin()">Entrar</button>
-    <p id="loginMsg" style="color:var(--danger); margin-top:1rem; font-size:0.85rem;"></p>
+    <button class="btn btn-primary" style="width:100%; padding:0.7rem" onclick="fazerLogin()">Entrar</button>
+    <p id="loginMsg" style="color:var(--danger); margin-top:1rem; font-size:0.84rem;"></p>
   </div>
 </div>
 
 <!-- APP -->
 <div id="appScreen">
-  <header>
+  <header class="glass">
     <div class="brand">
-      <h1>Painel SECOMSE <span>Gestão de Processos</span></h1>
+      <h1>Painel SECOMSE <span>Liquid Glass</span></h1>
     </div>
 
     <div class="view-switcher">
-      <button class="view-btn active" id="vBtnDash" onclick="mudarVisao('dashboard')">📊 Dashboard</button>
-      <button class="view-btn" id="vBtnTab" onclick="mudarVisao('tabela')">📋 Tabela</button>
-      <button class="view-btn" id="vBtnKan" onclick="mudarVisao('kanban')">🗂️ Kanban</button>
+      <button class="view-btn active" id="vBtnDash" onclick="mudarVisao('dashboard')">Dashboard</button>
+      <button class="view-btn" id="vBtnTab" onclick="mudarVisao('tabela')">Tabela</button>
+      <button class="view-btn" id="vBtnKan" onclick="mudarVisao('kanban')">Kanban</button>
     </div>
 
     <div class="header-actions">
-      <span id="userInfo" style="font-size:0.82rem; color:var(--muted)"></span>
+      <span id="userInfo" style="font-size:0.8rem; color:var(--muted); font-weight:500;"></span>
       <button class="btn btn-primary" id="btnNovo" onclick="abrirModal()">+ Novo Processo</button>
       <button class="btn btn-outline" onclick="sair()">Sair</button>
     </div>
@@ -222,40 +279,40 @@
 
   <!-- KPIs -->
   <div class="kpi-grid">
-    <div class="kpi-card"><div class="kpi-val c-dark" id="kpiTotal">0</div><div class="kpi-label">Processos no SEI</div></div>
-    <div class="kpi-card"><div class="kpi-val c-warn" id="kpiAndamento">0</div><div class="kpi-label">Em Andamento</div></div>
-    <div class="kpi-card"><div class="kpi-val c-ok" id="kpiEncerrados">0</div><div class="kpi-label">Encerrados</div></div>
-    <div class="kpi-card"><div class="kpi-val c-err" id="kpiVencidos">0</div><div class="kpi-label">Vencidos</div></div>
-    <div class="kpi-card"><div class="kpi-val c-err" id="kpi90">0</div><div class="kpi-label">Vencem em 90d</div></div>
-    <div class="kpi-card"><div class="kpi-val c-warn" id="kpi180">0</div><div class="kpi-label">Atenção (90–180d)</div></div>
-    <div class="kpi-card"><div class="kpi-val c-warn" id="kpiReajuste">0</div><div class="kpi-label">Reajustes</div></div>
+    <div class="kpi-card glass"><div class="kpi-val c-dark tabular" id="kpiTotal">0</div><div class="kpi-label">Processos no SEI</div></div>
+    <div class="kpi-card glass"><div class="kpi-val c-warn tabular" id="kpiAndamento">0</div><div class="kpi-label">Em Andamento</div></div>
+    <div class="kpi-card glass"><div class="kpi-val c-ok tabular" id="kpiEncerrados">0</div><div class="kpi-label">Encerrados</div></div>
+    <div class="kpi-card glass"><div class="kpi-val c-err tabular" id="kpiVencidos">0</div><div class="kpi-label">Vencidos</div></div>
+    <div class="kpi-card glass"><div class="kpi-val c-err tabular" id="kpi90">0</div><div class="kpi-label">Vencem em 90d</div></div>
+    <div class="kpi-card glass"><div class="kpi-val c-warn tabular" id="kpi180">0</div><div class="kpi-label">Atenção (90–180d)</div></div>
+    <div class="kpi-card glass"><div class="kpi-val c-warn tabular" id="kpiReajuste">0</div><div class="kpi-label">Reajustes</div></div>
   </div>
 
-  <!-- VISÃO 1: DASHBOARD VISUAL -->
+  <!-- DASHBOARD -->
   <div id="viewDashboard">
     <div class="dash-grid">
-      <div class="dash-card">
-        <h3>🔥 Atenção Imediata (Vencidos / <30 dias)</h3>
+      <div class="dash-card glass">
+        <h3>Atenção Imediata (Vencidos / <30 dias)</h3>
         <div class="alert-list" id="listaCriticos"></div>
       </div>
-      <div class="dash-card">
-        <h3>📍 Radar de Gargalos (Onde estão os processos)</h3>
+      <div class="dash-card glass">
+        <h3>Radar de Gargalos (Localização Atual)</h3>
         <div class="chart-box"><canvas id="chartGargalos"></canvas></div>
       </div>
-      <div class="dash-card">
-        <h3>👥 Carga de Trabalho (Responsável SECOMSE)</h3>
+      <div class="dash-card glass">
+        <h3>Carga de Trabalho (Resp. SECOMSE)</h3>
         <div class="chart-box"><canvas id="chartEquipe"></canvas></div>
       </div>
-      <div class="dash-card">
-        <h3>📅 Vencimentos (Próximos 6 meses)</h3>
+      <div class="dash-card glass">
+        <h3>Vencimentos (Próximos 6 meses)</h3>
         <div class="chart-box"><canvas id="chartVencimentos"></canvas></div>
       </div>
     </div>
   </div>
 
-  <!-- FILTROS E ABAS (Compartilhados entre Tabela e Kanban) -->
+  <!-- CONTROLES COMPARTILHADOS -->
   <div id="sharedControls" style="display:none">
-    <div class="filters-bar">
+    <div class="filters-bar glass">
       <input type="text" id="busca" class="search-input" placeholder="Buscar fornecedor, objeto, SEI, gestor, fiscal..." oninput="renderAtivo()">
       <select id="filtroResp" onchange="renderAtivo()"><option value="">Todos os Resp. SECOMSE</option></select>
       <select id="filtroGestor" onchange="renderAtivo()"><option value="">Todos os Gestores</option></select>
@@ -270,7 +327,7 @@
     <div class="tabs" id="tabsContainer"></div>
   </div>
 
-  <!-- VISÃO 2: TABELA -->
+  <!-- TABELA -->
   <div id="viewTabela" style="display:none">
     <div class="table-wrap">
       <table>
@@ -291,7 +348,7 @@
     </div>
   </div>
 
-  <!-- VISÃO 3: KANBAN -->
+  <!-- KANBAN -->
   <div id="viewKanban" style="display:none">
     <div class="kanban-board" id="kanbanBoard"></div>
   </div>
@@ -300,15 +357,15 @@
 <!-- MODAL -->
 <div class="modal-bg" id="modalBg">
   <div class="modal">
-    <h2 id="modalTitulo" style="margin:0; color:var(--primary)">Novo Processo</h2>
+    <h2 id="modalTitulo" style="margin:0; color:var(--primary); font-size:1.3rem">Novo Processo</h2>
     <input type="hidden" id="f_ID">
     <input type="hidden" id="f_Data_Etapa">
     <div class="form-grid">
       <div class="field"><label>Área / Aba *</label><select id="f_Area"></select></div>
-      <div class="field"><label>Nº Processo SEI *</label><input type="text" id="f_SEI" placeholder="015.00000000/2026-00"></div>
+      <div class="field"><label>Nº Processo SEI *</label><input type="text" class="tabular" id="f_SEI" placeholder="015.00000000/2026-00"></div>
       <div class="field full"><label>Objeto *</label><input type="text" id="f_Objeto"></div>
       <div class="field"><label>Fornecedor / Empresa</label><input type="text" id="f_Fornecedor"></div>
-      <div class="field"><label>Valor (R$)</label><input type="text" id="f_Valor"></div>
+      <div class="field"><label>Valor (R$)</label><input type="text" class="tabular" id="f_Valor"></div>
       <div class="field"><label>Responsável SECOMSE</label><input type="text" id="f_Responsavel_SECOMSE"></div>
       <div class="field"><label>Gestor do Contrato</label><input type="text" id="f_Gestor"></div>
       <div class="field"><label>Fiscal do Contrato</label><input type="text" id="f_Fiscal"></div>
@@ -462,7 +519,6 @@
   function renderDashboard() {
     const ativos = processos.filter(p => p.Status_Local !== 'ENCERRADO' && p.Etapa_Kanban !== 'Concluído');
 
-    // 1. Lista Crítica
     const criticos = ativos
       .map(p => ({ ...p, dias: diasAte(p.Data_Termino) }))
       .filter(p => p.dias !== null && p.dias <= 30)
@@ -471,25 +527,22 @@
     const listaEl = document.getElementById('listaCriticos');
     listaEl.innerHTML = criticos.length ? criticos.map(p => `
       <div class="alert-item ${p.dias >= 0 ? 'warn' : ''}" onclick="abrirModal('${p.ID}')">
-        <strong>${p.SEI}</strong> — ${p.Objeto}<br>
+        <strong class="tabular">${p.SEI}</strong> — ${p.Objeto}<br>
         <span style="color:var(--muted)">
           ${p.dias < 0 ? `Vencido há ${Math.abs(p.dias)} dias` : `Vence em ${p.dias} dias`} • Resp: ${p.Responsavel_SECOMSE || 'Sem resp.'}
         </span>
       </div>
-    `).join('') : '<p style="color:var(--muted); font-size:0.85rem;">Nenhum contrato vencido ou vencendo em 30 dias. 🎉</p>';
+    `).join('') : '<p style="color:var(--muted); font-size:0.85rem;">Nenhum contrato vencido ou vencendo em 30 dias.</p>';
 
-    // 2. Gráfico Gargalos (Status_Local)
     const countLocal = {};
     ativos.forEach(p => { const k = p.Status_Local || 'SECOMSE'; countLocal[k] = (countLocal[k] || 0) + 1; });
     criarGrafico('chartGargalos', 'doughnut', Object.keys(countLocal), Object.values(countLocal),
-      ['#2563eb', '#d97706', '#dc2626', '#7c3aed', '#0891b2']);
+      ['#0071e3', '#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4']);
 
-    // 3. Gráfico Carga da Equipe
     const countResp = {};
     ativos.forEach(p => { const k = p.Responsavel_SECOMSE || 'Não atribuído'; countResp[k] = (countResp[k] || 0) + 1; });
-    criarGrafico('chartEquipe', 'bar', Object.keys(countResp), Object.values(countResp), '#1e3a5f');
+    criarGrafico('chartEquipe', 'bar', Object.keys(countResp), Object.values(countResp), '#0f2942');
 
-    // 4. Gráfico Vencimentos (Próximos 6 meses)
     const mesesLabels = [], mesesCounts = [];
     const hoje = new Date();
     for (let i = 0; i < 6; i++) {
@@ -505,7 +558,7 @@
     if (charts[canvasId]) charts[canvasId].destroy();
     charts[canvasId] = new Chart(document.getElementById(canvasId), {
       type,
-      data: { labels, datasets: [{ data, backgroundColor: colors, borderRadius: 6 }] },
+      data: { labels, datasets: [{ data, backgroundColor: colors, borderRadius: 8, borderWidth: 0 }] },
       options: {
         responsive: true, maintainAspectRatio: false,
         plugins: { legend: { display: type === 'doughnut', position: 'right' } }
@@ -528,12 +581,12 @@
   function renderAbas() {
     const cont = document.getElementById('tabsContainer');
     let html = `<button class="tab-btn ${abaAtiva === 'TODAS' ? 'active' : ''}" onclick="mudarAba('TODAS')">
-      Todas <span class="tab-count">${processos.length}</span>
+      Todas <span class="tab-count tabular">${processos.length}</span>
     </button>`;
     html += abas.map(a => {
       const count = processos.filter(p => p.Area === a.id).length;
       return `<button class="tab-btn ${abaAtiva === a.id ? 'active' : ''}" onclick="mudarAba('${a.id}')">
-        ${a.nome} <span class="tab-count">${count}</span>
+        ${a.nome} <span class="tab-count tabular">${count}</span>
       </button>`;
     }).join('');
     cont.innerHTML = html;
@@ -584,15 +637,15 @@
       const d = diasAte(p.Data_Termino);
       let badgePrazo = '<span class="badge b-neutral">Sem prazo</span>';
       if (d !== null) {
-        if (d < 0) badgePrazo = `<span class="badge b-err">Vencido (${Math.abs(d)}d)</span>`;
-        else if (d <= 90) badgePrazo = `<span class="badge b-err">Vence em ${d}d</span>`;
-        else if (d <= 180) badgePrazo = `<span class="badge b-warn">Vence em ${d}d</span>`;
-        else badgePrazo = `<span class="badge b-ok">${p.Data_Termino}</span>`;
+        if (d < 0) badgePrazo = `<span class="badge b-err tabular">Vencido (${Math.abs(d)}d)</span>`;
+        else if (d <= 90) badgePrazo = `<span class="badge b-err tabular">Vence em ${d}d</span>`;
+        else if (d <= 180) badgePrazo = `<span class="badge b-warn tabular">Vence em ${d}d</span>`;
+        else badgePrazo = `<span class="badge b-ok tabular">${p.Data_Termino}</span>`;
       }
       const btnEdit = currentUser.perfil !== 'CHEFIA'
         ? `<button class="btn btn-outline btn-sm" onclick="abrirModal('${p.ID}')">Editar</button>` : '—';
       return `<tr>
-        <td><strong>${p.SEI || '—'}</strong></td>
+        <td class="tabular"><strong>${p.SEI || '—'}</strong></td>
         <td><strong>${p.Objeto || ''}</strong><br><span style="color:var(--muted);font-size:0.78rem">${p.Fornecedor || ''}</span></td>
         <td style="max-width:260px">${p.Informacao || '—'}</td>
         <td style="font-size:0.78rem"><b>R:</b> ${p.Responsavel_SECOMSE || '—'}<br><b>G:</b> ${p.Gestor || '—'}<br><b>F:</b> ${p.Fiscal || '—'}</td>
@@ -615,7 +668,7 @@
         <div class="kanban-col" ondragover="allowDrop(event, this)" ondragleave="leaveDrop(this)" ondrop="dropCard(event, '${etapa}', this)">
           <div class="kanban-header">
             <span>${etapa}</span>
-            <span class="badge b-neutral">${cards.length}</span>
+            <span class="badge b-neutral tabular">${cards.length}</span>
           </div>
           ${cards.map(p => {
             const aging = diasDesde(p.Data_Etapa);
@@ -624,13 +677,13 @@
               <div class="kanban-card" draggable="${canDrag}" ondragstart="dragCard(event, '${p.ID}')" onclick="abrirModal('${p.ID}')">
                 <h4>${p.Objeto || 'Sem objeto'}</h4>
                 <div class="kanban-meta">
-                  <span><b>SEI:</b> ${p.SEI || '—'}</span>
+                  <span class="tabular"><b>SEI:</b> ${p.SEI || '—'}</span>
                   <span><b>Resp:</b> ${p.Responsavel_SECOMSE || 'Não atribuído'}</span>
                   <span><b>Local:</b> ${p.Status_Local || 'SECOMSE'}</span>
                 </div>
                 <div class="kanban-footer">
-                  <span class="badge ${agingClass}">Há ${aging}d na etapa</span>
-                  ${p.Data_Termino ? `<span style="font-size:0.72rem; color:var(--muted)">📅 ${p.Data_Termino}</span>` : ''}
+                  <span class="badge ${agingClass} tabular">Há ${aging}d na etapa</span>
+                  ${p.Data_Termino ? `<span class="tabular" style="font-size:0.72rem; color:var(--muted)">${p.Data_Termino}</span>` : ''}
                 </div>
               </div>
             `;
@@ -652,13 +705,11 @@
     const proc = processos.find(p => p.ID === id);
     if (!proc || proc.Etapa_Kanban === novaEtapa) return;
 
-    // Atualização otimista na tela
     proc.Etapa_Kanban = novaEtapa;
     proc.Data_Etapa = new Date().toISOString().split('T')[0];
     renderKanban();
     atualizarKPIs();
 
-    // Salva no Apps Script em segundo plano
     await api({ action: 'updateKanban', id, etapa: novaEtapa, user: currentUser });
   }
 
