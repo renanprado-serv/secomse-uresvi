@@ -4,15 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Painel SECOMSE - Gestão de Compras e Serviços</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     :root {
       --primary: #1e3a5f;
       --accent: #2563eb;
-      --bg: #f4f6f9;
+      --bg: #f1f5f9;
       --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #e5e7eb;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
       --danger: #dc2626;
       --warning: #d97706;
       --success: #16a34a;
@@ -29,62 +30,86 @@
       background: #fff; padding: 2.5rem; border-radius: 16px; width: 100%; max-width: 380px;
       box-shadow: 0 20px 40px rgba(0,0,0,0.25);
     }
-    .login-box h2 { margin: 0 0 0.5rem; color: var(--primary); }
+    .login-box h2 { margin: 0 0 0.4rem; color: var(--primary); }
     .login-box p { margin: 0 0 1.5rem; color: var(--muted); font-size: 0.9rem; }
 
-    /* Layout Principal */
-    #appScreen { display: none; padding: 1.5rem 2rem; max-width: 1500px; margin: 0 auto; }
+    /* App Layout */
+    #appScreen { display: none; padding: 1.25rem 1.75rem; max-width: 1600px; margin: 0 auto; }
     header {
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
-      gap: 1rem; margin-bottom: 1.5rem;
+      gap: 1rem; margin-bottom: 1.25rem;
     }
-    .brand h1 { margin: 0; font-size: 1.5rem; color: var(--primary); display: flex; align-items: center; gap: 0.5rem; }
-    .brand span { font-size: 0.9rem; font-weight: 400; color: var(--muted); }
-    .header-actions { display: flex; gap: 0.75rem; align-items: center; }
+    .brand h1 { margin: 0; font-size: 1.45rem; color: var(--primary); display: flex; align-items: center; gap: 0.5rem; }
+    .brand span { font-size: 0.85rem; font-weight: 500; color: var(--muted); background: #e2e8f0; padding: 0.15rem 0.55rem; border-radius: 6px; }
+    .header-actions { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
+
+    /* Navegação de Módulos */
+    .view-switcher {
+      display: inline-flex; background: #e2e8f0; padding: 0.25rem; border-radius: 10px; gap: 0.25rem;
+    }
+    .view-btn {
+      border: none; background: transparent; padding: 0.45rem 1rem; border-radius: 8px;
+      font-weight: 600; font-size: 0.85rem; color: var(--muted); cursor: pointer; transition: 0.2s;
+    }
+    .view-btn.active { background: #fff; color: var(--primary); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
 
     /* KPIs */
     .kpi-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 1rem; margin-bottom: 1.5rem;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.85rem; margin-bottom: 1.25rem;
     }
     .kpi-card {
-      background: var(--card); padding: 1.1rem; border-radius: 12px;
-      border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+      background: var(--card); padding: 1rem; border-radius: 12px;
+      border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.02);
     }
-    .kpi-val { font-size: 1.8rem; font-weight: 700; line-height: 1.1; }
-    .kpi-label { font-size: 0.72rem; text-transform: uppercase; color: var(--muted); margin-top: 0.4rem; letter-spacing: 0.5px; }
-    .c-dark { color: var(--primary); }
-    .c-warn { color: var(--warning); }
-    .c-ok { color: var(--success); }
-    .c-err { color: var(--danger); }
+    .kpi-val { font-size: 1.7rem; font-weight: 700; line-height: 1.1; }
+    .kpi-label { font-size: 0.7rem; text-transform: uppercase; color: var(--muted); margin-top: 0.35rem; letter-spacing: 0.4px; }
+    .c-dark { color: var(--primary); } .c-warn { color: var(--warning); } .c-ok { color: var(--success); } .c-err { color: var(--danger); }
+
+    /* Dashboard Visual */
+    .dash-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.1rem; margin-bottom: 1.5rem;
+    }
+    .dash-card {
+      background: var(--card); padding: 1.25rem; border-radius: 12px;
+      border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .dash-card h3 { margin: 0 0 1rem; font-size: 0.95rem; color: var(--primary); display: flex; justify-content: space-between; }
+    .chart-box { position: relative; height: 240px; width: 100%; }
+    .alert-list { display: flex; flex-direction: column; gap: 0.6rem; max-height: 240px; overflow-y: auto; }
+    .alert-item {
+      padding: 0.7rem; border-radius: 8px; border-left: 4px solid var(--danger);
+      background: #fef2f2; font-size: 0.82rem; cursor: pointer; transition: 0.15s;
+    }
+    .alert-item:hover { background: #fee2e2; }
+    .alert-item.warn { border-left-color: var(--warning); background: #fffbeb; }
 
     /* Filtros */
     .filters-bar {
-      display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.25rem;
-      background: var(--card); padding: 1rem; border-radius: 12px; border: 1px solid var(--border);
+      display: flex; gap: 0.65rem; flex-wrap: wrap; margin-bottom: 1rem;
+      background: var(--card); padding: 0.85rem; border-radius: 12px; border: 1px solid var(--border);
     }
     input, select, textarea {
-      padding: 0.6rem 0.85rem; border: 1px solid var(--border); border-radius: 8px;
-      font-size: 0.9rem; outline: none; background: #fff;
+      padding: 0.55rem 0.8rem; border: 1px solid var(--border); border-radius: 8px;
+      font-size: 0.88rem; outline: none; background: #fff;
     }
     input:focus, select:focus, textarea:focus { border-color: var(--accent); }
-    .search-input { flex: 2; min-width: 240px; }
+    .search-input { flex: 2; min-width: 220px; }
 
     /* Abas */
     .tabs {
-      display: flex; gap: 0.4rem; flex-wrap: wrap; border-bottom: 2px solid var(--border);
-      margin-bottom: 1.25rem; padding-bottom: 0.4rem;
+      display: flex; gap: 0.35rem; flex-wrap: wrap; border-bottom: 2px solid var(--border);
+      margin-bottom: 1rem; padding-bottom: 0.4rem;
     }
     .tab-btn {
-      background: transparent; border: none; padding: 0.55rem 0.9rem; cursor: pointer;
-      font-size: 0.88rem; font-weight: 600; color: var(--muted); border-radius: 8px;
+      background: transparent; border: none; padding: 0.5rem 0.85rem; cursor: pointer;
+      font-size: 0.85rem; font-weight: 600; color: var(--muted); border-radius: 8px;
       display: flex; align-items: center; gap: 0.4rem; transition: 0.2s;
     }
-    .tab-btn:hover { background: #e5e7eb; color: var(--text); }
+    .tab-btn:hover { background: #e2e8f0; color: var(--text); }
     .tab-btn.active { background: var(--primary); color: #fff; }
-    .tab-count {
-      background: rgba(0,0,0,0.08); padding: 0.1rem 0.45rem; border-radius: 99px; font-size: 0.75rem;
-    }
+    .tab-count { background: rgba(0,0,0,0.08); padding: 0.1rem 0.45rem; border-radius: 99px; font-size: 0.72rem; }
     .tab-btn.active .tab-count { background: rgba(255,255,255,0.22); color: #fff; }
 
     /* Tabela */
@@ -92,32 +117,51 @@
       background: var(--card); border-radius: 12px; border: 1px solid var(--border);
       overflow-x: auto; box-shadow: 0 2px 8px rgba(0,0,0,0.03);
     }
-    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
     th {
-      background: var(--primary); color: #fff; text-align: left; padding: 0.85rem;
-      font-weight: 600; font-size: 0.78rem; text-transform: uppercase; white-space: nowrap;
+      background: var(--primary); color: #fff; text-align: left; padding: 0.8rem;
+      font-weight: 600; font-size: 0.75rem; text-transform: uppercase; white-space: nowrap;
     }
-    td { padding: 0.85rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    td { padding: 0.8rem; border-bottom: 1px solid var(--border); vertical-align: top; }
     tr:hover { background: #f8fafc; }
-    .badge {
-      display: inline-block; padding: 0.2rem 0.55rem; border-radius: 6px;
-      font-size: 0.75rem; font-weight: 600;
+
+    /* Kanban */
+    .kanban-board {
+      display: flex; gap: 0.9rem; overflow-x: auto; padding-bottom: 1rem; align-items: flex-start;
     }
+    .kanban-col {
+      background: #e2e8f0; border-radius: 12px; min-width: 280px; width: 280px;
+      padding: 0.75rem; flex-shrink: 0; min-height: 420px; transition: background 0.2s;
+    }
+    .kanban-col.drag-over { background: #cbd5e1; outline: 2px dashed var(--accent); }
+    .kanban-header {
+      display: flex; justify-content: space-between; align-items: center;
+      font-weight: 700; font-size: 0.82rem; color: var(--primary); margin-bottom: 0.75rem;
+      padding: 0 0.25rem;
+    }
+    .kanban-card {
+      background: #fff; border-radius: 10px; padding: 0.85rem; margin-bottom: 0.65rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.06); cursor: grab; border-left: 4px solid var(--accent);
+      transition: transform 0.15s;
+    }
+    .kanban-card:active { cursor: grabbing; transform: scale(0.98); }
+    .kanban-card h4 { margin: 0 0 0.35rem; font-size: 0.85rem; color: var(--text); }
+    .kanban-meta { font-size: 0.75rem; color: var(--muted); display: flex; flex-direction: column; gap: 0.2rem; }
+    .kanban-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 0.6rem; padding-top: 0.5rem; border-top: 1px solid #f1f5f9; }
+
+    /* Badges & Botões */
+    .badge { display: inline-block; padding: 0.18rem 0.5rem; border-radius: 6px; font-size: 0.72rem; font-weight: 600; }
     .b-ok { background: #dcfce7; color: #166534; }
     .b-warn { background: #fef3c7; color: #92400e; }
     .b-err { background: #fee2e2; color: #991b1b; }
-    .b-neutral { background: #e5e7eb; color: #374151; }
+    .b-neutral { background: #e2e8f0; color: #334155; }
 
-    /* Botões */
-    .btn {
-      padding: 0.6rem 1.1rem; border: none; border-radius: 8px; cursor: pointer;
-      font-weight: 600; font-size: 0.88rem; transition: 0.2s;
-    }
+    .btn { padding: 0.55rem 1rem; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.85rem; transition: 0.2s; }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover { background: #1d4ed8; }
     .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
     .btn-danger { background: var(--danger); color: #fff; }
-    .btn-sm { padding: 0.35rem 0.65rem; font-size: 0.78rem; }
+    .btn-sm { padding: 0.3rem 0.6rem; font-size: 0.75rem; }
 
     /* Modal */
     .modal-bg {
@@ -125,12 +169,12 @@
       align-items: center; justify-content: center; z-index: 100; padding: 1rem;
     }
     .modal {
-      background: #fff; border-radius: 14px; width: 100%; max-width: 760px;
+      background: #fff; border-radius: 14px; width: 100%; max-width: 780px;
       max-height: 90vh; overflow-y: auto; padding: 1.5rem;
     }
-    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; margin-top: 1rem; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem; margin-top: 1rem; }
     .full { grid-column: 1 / -1; }
-    .field label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-bottom: 0.3rem; }
+    .field label { display: block; font-size: 0.76rem; font-weight: 600; color: var(--muted); margin-bottom: 0.25rem; }
     .field input, .field select, .field textarea { width: 100%; }
     .modal-footer { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem; }
     @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
@@ -138,7 +182,7 @@
 </head>
 <body>
 
-<!-- TELA DE LOGIN -->
+<!-- LOGIN -->
 <div id="loginScreen">
   <div class="login-box">
     <h2>Painel SECOMSE</h2>
@@ -156,15 +200,21 @@
   </div>
 </div>
 
-<!-- APLICAÇÃO PRINCIPAL -->
+<!-- APP -->
 <div id="appScreen">
   <header>
     <div class="brand">
-      <h1>Painel de Contratos & Processos <span>SECOMSE</span></h1>
+      <h1>Painel SECOMSE <span>Gestão de Processos</span></h1>
     </div>
+
+    <div class="view-switcher">
+      <button class="view-btn active" id="vBtnDash" onclick="mudarVisao('dashboard')">📊 Dashboard</button>
+      <button class="view-btn" id="vBtnTab" onclick="mudarVisao('tabela')">📋 Tabela</button>
+      <button class="view-btn" id="vBtnKan" onclick="mudarVisao('kanban')">🗂️ Kanban</button>
+    </div>
+
     <div class="header-actions">
-      <span id="userInfo" style="font-size:0.85rem; color:var(--muted)"></span>
-      <button class="btn btn-outline" onclick="alert('Módulo de Almoxarifado (Estoque + Solicitações das Chefias) previsto para a Fase 2.')">📦 Almoxarifado (Em breve)</button>
+      <span id="userInfo" style="font-size:0.82rem; color:var(--muted)"></span>
       <button class="btn btn-primary" id="btnNovo" onclick="abrirModal()">+ Novo Processo</button>
       <button class="btn btn-outline" onclick="sair()">Sair</button>
     </div>
@@ -176,87 +226,94 @@
     <div class="kpi-card"><div class="kpi-val c-warn" id="kpiAndamento">0</div><div class="kpi-label">Em Andamento</div></div>
     <div class="kpi-card"><div class="kpi-val c-ok" id="kpiEncerrados">0</div><div class="kpi-label">Encerrados</div></div>
     <div class="kpi-card"><div class="kpi-val c-err" id="kpiVencidos">0</div><div class="kpi-label">Vencidos</div></div>
-    <div class="kpi-card"><div class="kpi-val c-err" id="kpi90">0</div><div class="kpi-label">Vencem em 90 dias</div></div>
+    <div class="kpi-card"><div class="kpi-val c-err" id="kpi90">0</div><div class="kpi-label">Vencem em 90d</div></div>
     <div class="kpi-card"><div class="kpi-val c-warn" id="kpi180">0</div><div class="kpi-label">Atenção (90–180d)</div></div>
-    <div class="kpi-card"><div class="kpi-val c-warn" id="kpiReajuste">0</div><div class="kpi-label">Reajustes Pendentes</div></div>
+    <div class="kpi-card"><div class="kpi-val c-warn" id="kpiReajuste">0</div><div class="kpi-label">Reajustes</div></div>
   </div>
 
-  <!-- FILTROS -->
-  <div class="filters-bar">
-    <input type="text" id="busca" class="search-input" placeholder="Buscar fornecedor, objeto, SEI, gestor, fiscal..." oninput="renderTabela()">
-    <select id="filtroResp" onchange="renderTabela()"><option value="">Todos os Resp. SECOMSE</option></select>
-    <select id="filtroGestor" onchange="renderTabela()"><option value="">Todos os Gestores</option></select>
-    <select id="filtroFiscal" onchange="renderTabela()"><option value="">Todos os Fiscais</option></select>
-    <select id="filtroPrazo" onchange="renderTabela()">
-      <option value="">Todos os prazos</option>
-      <option value="vencido">Vencidos</option>
-      <option value="90">Vencem em até 90 dias</option>
-      <option value="180">Atenção (90 a 180 dias)</option>
-    </select>
+  <!-- VISÃO 1: DASHBOARD VISUAL -->
+  <div id="viewDashboard">
+    <div class="dash-grid">
+      <div class="dash-card">
+        <h3>🔥 Atenção Imediata (Vencidos / <30 dias)</h3>
+        <div class="alert-list" id="listaCriticos"></div>
+      </div>
+      <div class="dash-card">
+        <h3>📍 Radar de Gargalos (Onde estão os processos)</h3>
+        <div class="chart-box"><canvas id="chartGargalos"></canvas></div>
+      </div>
+      <div class="dash-card">
+        <h3>👥 Carga de Trabalho (Responsável SECOMSE)</h3>
+        <div class="chart-box"><canvas id="chartEquipe"></canvas></div>
+      </div>
+      <div class="dash-card">
+        <h3>📅 Vencimentos (Próximos 6 meses)</h3>
+        <div class="chart-box"><canvas id="chartVencimentos"></canvas></div>
+      </div>
+    </div>
   </div>
 
-  <!-- ABAS DINÂMICAS -->
-  <div class="tabs" id="tabsContainer"></div>
+  <!-- FILTROS E ABAS (Compartilhados entre Tabela e Kanban) -->
+  <div id="sharedControls" style="display:none">
+    <div class="filters-bar">
+      <input type="text" id="busca" class="search-input" placeholder="Buscar fornecedor, objeto, SEI, gestor, fiscal..." oninput="renderAtivo()">
+      <select id="filtroResp" onchange="renderAtivo()"><option value="">Todos os Resp. SECOMSE</option></select>
+      <select id="filtroGestor" onchange="renderAtivo()"><option value="">Todos os Gestores</option></select>
+      <select id="filtroFiscal" onchange="renderAtivo()"><option value="">Todos os Fiscais</option></select>
+      <select id="filtroPrazo" onchange="renderAtivo()">
+        <option value="">Todos os prazos</option>
+        <option value="vencido">Vencidos</option>
+        <option value="90">Vencem em até 90 dias</option>
+        <option value="180">Atenção (90 a 180 dias)</option>
+      </select>
+    </div>
+    <div class="tabs" id="tabsContainer"></div>
+  </div>
 
-  <!-- TABELA -->
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>SEI</th>
-          <th>Objeto / Fornecedor</th>
-          <th>Informação / Andamento</th>
-          <th>Resp. / Gestor / Fiscal</th>
-          <th>Vigência / Prazo</th>
-          <th>Status / Local</th>
-          <th>Ações</th>
-        </tr>
-      </thead>
-      <tbody id="tabelaBody"></tbody>
-    </table>
+  <!-- VISÃO 2: TABELA -->
+  <div id="viewTabela" style="display:none">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>SEI</th>
+            <th>Objeto / Fornecedor</th>
+            <th>Informação / Andamento</th>
+            <th>Resp. / Gestor / Fiscal</th>
+            <th>Etapa Kanban</th>
+            <th>Prazo / Vigência</th>
+            <th>Local</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="tabelaBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- VISÃO 3: KANBAN -->
+  <div id="viewKanban" style="display:none">
+    <div class="kanban-board" id="kanbanBoard"></div>
   </div>
 </div>
 
-<!-- MODAL CADASTRO / EDIÇÃO -->
+<!-- MODAL -->
 <div class="modal-bg" id="modalBg">
   <div class="modal">
     <h2 id="modalTitulo" style="margin:0; color:var(--primary)">Novo Processo</h2>
     <input type="hidden" id="f_ID">
+    <input type="hidden" id="f_Data_Etapa">
     <div class="form-grid">
+      <div class="field"><label>Área / Aba *</label><select id="f_Area"></select></div>
+      <div class="field"><label>Nº Processo SEI *</label><input type="text" id="f_SEI" placeholder="015.00000000/2026-00"></div>
+      <div class="field full"><label>Objeto *</label><input type="text" id="f_Objeto"></div>
+      <div class="field"><label>Fornecedor / Empresa</label><input type="text" id="f_Fornecedor"></div>
+      <div class="field"><label>Valor (R$)</label><input type="text" id="f_Valor"></div>
+      <div class="field"><label>Responsável SECOMSE</label><input type="text" id="f_Responsavel_SECOMSE"></div>
+      <div class="field"><label>Gestor do Contrato</label><input type="text" id="f_Gestor"></div>
+      <div class="field"><label>Fiscal do Contrato</label><input type="text" id="f_Fiscal"></div>
       <div class="field">
-        <label>Área / Aba *</label>
-        <select id="f_Area"></select>
-      </div>
-      <div class="field">
-        <label>Nº Processo SEI *</label>
-        <input type="text" id="f_SEI" placeholder="015.00000000/2026-00">
-      </div>
-      <div class="field full">
-        <label>Objeto *</label>
-        <input type="text" id="f_Objeto" placeholder="Ex.: Aquisição de material / Manutenção de Ar Condicionado">
-      </div>
-      <div class="field">
-        <label>Fornecedor / Empresa</label>
-        <input type="text" id="f_Fornecedor">
-      </div>
-      <div class="field">
-        <label>Valor (R$)</label>
-        <input type="text" id="f_Valor" placeholder="Ex.: 15.000,00">
-      </div>
-      <div class="field">
-        <label>Responsável SECOMSE</label>
-        <input type="text" id="f_Responsavel_SECOMSE" placeholder="Quem toca na seção">
-      </div>
-      <div class="field">
-        <label>Gestor do Contrato</label>
-        <input type="text" id="f_Gestor">
-      </div>
-      <div class="field">
-        <label>Fiscal do Contrato</label>
-        <input type="text" id="f_Fiscal">
-      </div>
-      <div class="field">
-        <label>Status / Localização Atual</label>
+        <label>Localização Atual (Setor)</label>
         <select id="f_Status_Local">
           <option value="SECOMSE">SECOMSE</option>
           <option value="SEFIN">SEFIN</option>
@@ -267,28 +324,26 @@
         </select>
       </div>
       <div class="field">
-        <label>Data Início</label>
-        <input type="date" id="f_Data_Inicio">
-      </div>
-      <div class="field">
-        <label>Data Término / Prazo</label>
-        <input type="date" id="f_Data_Termino">
-      </div>
-      <div class="field">
-        <label>Reajuste Pendente?</label>
-        <select id="f_Reajuste_Pendente">
-          <option value="NAO">Não</option>
-          <option value="SIM">Sim</option>
+        <label>Etapa no Kanban</label>
+        <select id="f_Etapa_Kanban">
+          <option value="Entrada / Triagem">Entrada / Triagem</option>
+          <option value="Instrução (DFD/ETP/TR)">Instrução (DFD/ETP/TR)</option>
+          <option value="Pesquisa de Preços">Pesquisa de Preços</option>
+          <option value="Orçamento (SEFIN)">Orçamento (SEFIN)</option>
+          <option value="Contratação / Licitação">Contratação / Licitação</option>
+          <option value="Empenho / Entrega">Empenho / Entrega</option>
+          <option value="Aguardando Terceiros">Aguardando Terceiros</option>
+          <option value="Concluído">Concluído</option>
         </select>
       </div>
+      <div class="field"><label>Data Início</label><input type="date" id="f_Data_Inicio"></div>
+      <div class="field"><label>Data Término / Prazo</label><input type="date" id="f_Data_Termino"></div>
       <div class="field">
-        <label>Restos a Pagar</label>
-        <input type="text" id="f_Restos_Pagar" placeholder="Ex.: PAGO, ENCAMINHADO, —">
+        <label>Reajuste Pendente?</label>
+        <select id="f_Reajuste_Pendente"><option value="NAO">Não</option><option value="SIM">Sim</option></select>
       </div>
-      <div class="field full">
-        <label>Informação / Último Andamento</label>
-        <textarea id="f_Informacao" rows="3" placeholder="Descreva o andamento atual, pendências ou despachos..."></textarea>
-      </div>
+      <div class="field"><label>Restos a Pagar</label><input type="text" id="f_Restos_Pagar" placeholder="Ex.: PAGO, —"></div>
+      <div class="field full"><label>Informação / Andamento</label><textarea id="f_Informacao" rows="3"></textarea></div>
     </div>
     <div class="modal-footer">
       <button class="btn btn-danger" id="btnExcluir" style="margin-right:auto; display:none" onclick="excluirProcesso()">Excluir</button>
@@ -300,16 +355,21 @@
 
 <script>
   const API_URL = 'https://script.google.com/macros/s/AKfycbwyTlrqm8QcH_7ZikcHka2LJwgNz2D29yu14Wnjv8iGbX4NNsgW3LpeJHcmgfvwvd6z/exec'; // <-- COLE SUA URL /exec AQUI
+  const ETAPAS_KANBAN = [
+    'Entrada / Triagem', 'Instrução (DFD/ETP/TR)', 'Pesquisa de Preços',
+    'Orçamento (SEFIN)', 'Contratação / Licitação', 'Empenho / Entrega',
+    'Aguardando Terceiros', 'Concluído'
+  ];
+
   let currentUser = null;
   let abas = [];
   let processos = [];
   let abaAtiva = 'TODAS';
+  let visaoAtual = 'dashboard';
+  let charts = {};
 
   async function api(payload) {
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      body: JSON.stringify(payload)
-    });
+    const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify(payload) });
     return await res.json();
   }
 
@@ -317,16 +377,20 @@
     const email = document.getElementById('loginEmail').value;
     const senha = document.getElementById('loginSenha').value;
     document.getElementById('loginMsg').textContent = 'Verificando...';
-    const res = await api({ action: 'login', email, senha });
-    if (res.success) {
-      currentUser = res.user;
-      document.getElementById('loginScreen').style.display = 'none';
-      document.getElementById('appScreen').style.display = 'block';
-      document.getElementById('userInfo').textContent = `${currentUser.nome} (${currentUser.perfil})`;
-      if (currentUser.perfil === 'CHEFIA') document.getElementById('btnNovo').style.display = 'none';
-      carregarDados();
-    } else {
-      document.getElementById('loginMsg').textContent = res.message;
+    try {
+      const res = await api({ action: 'login', email, senha });
+      if (res.success) {
+        currentUser = res.user;
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('appScreen').style.display = 'block';
+        document.getElementById('userInfo').textContent = `${currentUser.nome} (${currentUser.perfil})`;
+        if (currentUser.perfil === 'CHEFIA') document.getElementById('btnNovo').style.display = 'none';
+        carregarDados();
+      } else {
+        document.getElementById('loginMsg').textContent = res.message;
+      }
+    } catch (e) {
+      document.getElementById('loginMsg').textContent = 'Erro de conexão com o Apps Script.';
     }
   }
 
@@ -337,12 +401,27 @@
     if (res.success) {
       abas = res.abas;
       processos = res.processos;
-      if (abas.length > 0 && abaAtiva === 'TODAS') abaAtiva = abas[0].id;
       popularFiltros();
       atualizarKPIs();
       renderAbas();
-      renderTabela();
+      renderDashboard();
+      renderAtivo();
     }
+  }
+
+  function mudarVisao(v) {
+    visaoAtual = v;
+    document.getElementById('vBtnDash').classList.toggle('active', v === 'dashboard');
+    document.getElementById('vBtnTab').classList.toggle('active', v === 'tabela');
+    document.getElementById('vBtnKan').classList.toggle('active', v === 'kanban');
+
+    document.getElementById('viewDashboard').style.display = v === 'dashboard' ? 'block' : 'none';
+    document.getElementById('sharedControls').style.display = v === 'dashboard' ? 'none' : 'block';
+    document.getElementById('viewTabela').style.display = v === 'tabela' ? 'block' : 'none';
+    document.getElementById('viewKanban').style.display = v === 'kanban' ? 'block' : 'none';
+
+    if (v === 'dashboard') renderDashboard();
+    else renderAtivo();
   }
 
   function diasAte(dataStr) {
@@ -352,10 +431,16 @@
     return Math.ceil((alvo - hoje) / (1000 * 60 * 60 * 24));
   }
 
+  function diasDesde(dataStr) {
+    if (!dataStr) return 0;
+    const d = diasAte(dataStr);
+    return d !== null ? Math.max(0, -d) : 0;
+  }
+
   function atualizarKPIs() {
     let andamento = 0, encerrados = 0, vencidos = 0, v90 = 0, v180 = 0, reajuste = 0;
     processos.forEach(p => {
-      if (p.Status_Local === 'ENCERRADO' || p.Area === 'encerrados') encerrados++;
+      if (p.Status_Local === 'ENCERRADO' || p.Etapa_Kanban === 'Concluído') encerrados++;
       else andamento++;
       if (p.Reajuste_Pendente === 'SIM') reajuste++;
       const d = diasAte(p.Data_Termino);
@@ -374,6 +459,60 @@
     document.getElementById('kpiReajuste').textContent = reajuste;
   }
 
+  function renderDashboard() {
+    const ativos = processos.filter(p => p.Status_Local !== 'ENCERRADO' && p.Etapa_Kanban !== 'Concluído');
+
+    // 1. Lista Crítica
+    const criticos = ativos
+      .map(p => ({ ...p, dias: diasAte(p.Data_Termino) }))
+      .filter(p => p.dias !== null && p.dias <= 30)
+      .sort((a, b) => a.dias - b.dias);
+
+    const listaEl = document.getElementById('listaCriticos');
+    listaEl.innerHTML = criticos.length ? criticos.map(p => `
+      <div class="alert-item ${p.dias >= 0 ? 'warn' : ''}" onclick="abrirModal('${p.ID}')">
+        <strong>${p.SEI}</strong> — ${p.Objeto}<br>
+        <span style="color:var(--muted)">
+          ${p.dias < 0 ? `Vencido há ${Math.abs(p.dias)} dias` : `Vence em ${p.dias} dias`} • Resp: ${p.Responsavel_SECOMSE || 'Sem resp.'}
+        </span>
+      </div>
+    `).join('') : '<p style="color:var(--muted); font-size:0.85rem;">Nenhum contrato vencido ou vencendo em 30 dias. 🎉</p>';
+
+    // 2. Gráfico Gargalos (Status_Local)
+    const countLocal = {};
+    ativos.forEach(p => { const k = p.Status_Local || 'SECOMSE'; countLocal[k] = (countLocal[k] || 0) + 1; });
+    criarGrafico('chartGargalos', 'doughnut', Object.keys(countLocal), Object.values(countLocal),
+      ['#2563eb', '#d97706', '#dc2626', '#7c3aed', '#0891b2']);
+
+    // 3. Gráfico Carga da Equipe
+    const countResp = {};
+    ativos.forEach(p => { const k = p.Responsavel_SECOMSE || 'Não atribuído'; countResp[k] = (countResp[k] || 0) + 1; });
+    criarGrafico('chartEquipe', 'bar', Object.keys(countResp), Object.values(countResp), '#1e3a5f');
+
+    // 4. Gráfico Vencimentos (Próximos 6 meses)
+    const mesesLabels = [], mesesCounts = [];
+    const hoje = new Date();
+    for (let i = 0; i < 6; i++) {
+      const ref = new Date(hoje.getFullYear(), hoje.getMonth() + i, 1);
+      const ym = `${ref.getFullYear()}-${String(ref.getMonth() + 1).padStart(2, '0')}`;
+      mesesLabels.push(ref.toLocaleDateString('pt-BR', { month: 'short', year: '2-digit' }));
+      mesesCounts.push(ativos.filter(p => (p.Data_Termino || '').startsWith(ym)).length);
+    }
+    criarGrafico('chartVencimentos', 'bar', mesesLabels, mesesCounts, '#d97706');
+  }
+
+  function criarGrafico(canvasId, type, labels, data, colors) {
+    if (charts[canvasId]) charts[canvasId].destroy();
+    charts[canvasId] = new Chart(document.getElementById(canvasId), {
+      type,
+      data: { labels, datasets: [{ data, backgroundColor: colors, borderRadius: 6 }] },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: type === 'doughnut', position: 'right' } }
+      }
+    });
+  }
+
   function popularFiltros() {
     const fill = (id, field, label) => {
       const sel = document.getElementById(id);
@@ -383,37 +522,40 @@
     fill('filtroResp', 'Responsavel_SECOMSE', 'Todos os Resp. SECOMSE');
     fill('filtroGestor', 'Gestor', 'Todos os Gestores');
     fill('filtroFiscal', 'Fiscal', 'Todos os Fiscais');
-
     document.getElementById('f_Area').innerHTML = abas.map(a => `<option value="${a.id}">${a.nome}</option>`).join('');
   }
 
   function renderAbas() {
     const cont = document.getElementById('tabsContainer');
-    cont.innerHTML = abas.map(a => {
+    let html = `<button class="tab-btn ${abaAtiva === 'TODAS' ? 'active' : ''}" onclick="mudarAba('TODAS')">
+      Todas <span class="tab-count">${processos.length}</span>
+    </button>`;
+    html += abas.map(a => {
       const count = processos.filter(p => p.Area === a.id).length;
       return `<button class="tab-btn ${abaAtiva === a.id ? 'active' : ''}" onclick="mudarAba('${a.id}')">
         ${a.nome} <span class="tab-count">${count}</span>
       </button>`;
     }).join('');
+    cont.innerHTML = html;
   }
 
-  function mudarAba(id) { abaAtiva = id; renderAbas(); renderTabela(); }
+  function mudarAba(id) { abaAtiva = id; renderAbas(); renderAtivo(); }
 
-  function renderTabela() {
+  function getFiltrados() {
     const q = document.getElementById('busca').value.toLowerCase();
     const fResp = document.getElementById('filtroResp').value;
     const fGestor = document.getElementById('filtroGestor').value;
     const fFiscal = document.getElementById('filtroFiscal').value;
     const fPrazo = document.getElementById('filtroPrazo').value;
 
-    const filtrados = processos.filter(p => {
-      if (p.Area !== abaAtiva) return false;
+    return processos.filter(p => {
+      if (abaAtiva !== 'TODAS' && p.Area !== abaAtiva) return false;
       if (fResp && p.Responsavel_SECOMSE !== fResp) return false;
       if (fGestor && p.Gestor !== fGestor) return false;
       if (fFiscal && p.Fiscal !== fFiscal) return false;
       if (q) {
-        const texto = `${p.SEI} ${p.Objeto} ${p.Fornecedor} ${p.Responsavel_SECOMSE} ${p.Gestor} ${p.Fiscal} ${p.Informacao}`.toLowerCase();
-        if (!texto.includes(q)) return false;
+        const txt = `${p.SEI} ${p.Objeto} ${p.Fornecedor} ${p.Responsavel_SECOMSE} ${p.Gestor} ${p.Fiscal} ${p.Informacao}`.toLowerCase();
+        if (!txt.includes(q)) return false;
       }
       if (fPrazo) {
         const d = diasAte(p.Data_Termino);
@@ -424,13 +566,20 @@
       }
       return true;
     });
+  }
 
+  function renderAtivo() {
+    if (visaoAtual === 'tabela') renderTabela();
+    if (visaoAtual === 'kanban') renderKanban();
+  }
+
+  function renderTabela() {
+    const filtrados = getFiltrados();
     const tbody = document.getElementById('tabelaBody');
-    if (filtrados.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted); padding:2rem;">Nenhum processo encontrado nesta aba.</td></tr>`;
+    if (!filtrados.length) {
+      tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--muted); padding:2rem;">Nenhum processo encontrado.</td></tr>`;
       return;
     }
-
     tbody.innerHTML = filtrados.map(p => {
       const d = diasAte(p.Data_Termino);
       let badgePrazo = '<span class="badge b-neutral">Sem prazo</span>';
@@ -442,16 +591,12 @@
       }
       const btnEdit = currentUser.perfil !== 'CHEFIA'
         ? `<button class="btn btn-outline btn-sm" onclick="abrirModal('${p.ID}')">Editar</button>` : '—';
-
       return `<tr>
         <td><strong>${p.SEI || '—'}</strong></td>
-        <td><strong>${p.Objeto || ''}</strong><br><span style="color:var(--muted);font-size:0.8rem">${p.Fornecedor || ''}</span></td>
-        <td style="max-width:300px">${p.Informacao || '—'}</td>
-        <td style="font-size:0.8rem">
-          <b>Resp:</b> ${p.Responsavel_SECOMSE || '—'}<br>
-          <b>Gestor:</b> ${p.Gestor || '—'}<br>
-          <b>Fiscal:</b> ${p.Fiscal || '—'}
-        </td>
+        <td><strong>${p.Objeto || ''}</strong><br><span style="color:var(--muted);font-size:0.78rem">${p.Fornecedor || ''}</span></td>
+        <td style="max-width:260px">${p.Informacao || '—'}</td>
+        <td style="font-size:0.78rem"><b>R:</b> ${p.Responsavel_SECOMSE || '—'}<br><b>G:</b> ${p.Gestor || '—'}<br><b>F:</b> ${p.Fiscal || '—'}</td>
+        <td><span class="badge b-neutral">${p.Etapa_Kanban || 'Entrada / Triagem'}</span></td>
         <td>${badgePrazo}</td>
         <td><span class="badge b-neutral">${p.Status_Local || 'SECOMSE'}</span></td>
         <td>${btnEdit}</td>
@@ -459,11 +604,70 @@
     }).join('');
   }
 
+  function renderKanban() {
+    const filtrados = getFiltrados();
+    const board = document.getElementById('kanbanBoard');
+    const canDrag = currentUser.perfil !== 'CHEFIA';
+
+    board.innerHTML = ETAPAS_KANBAN.map(etapa => {
+      const cards = filtrados.filter(p => (p.Etapa_Kanban || 'Entrada / Triagem') === etapa);
+      return `
+        <div class="kanban-col" ondragover="allowDrop(event, this)" ondragleave="leaveDrop(this)" ondrop="dropCard(event, '${etapa}', this)">
+          <div class="kanban-header">
+            <span>${etapa}</span>
+            <span class="badge b-neutral">${cards.length}</span>
+          </div>
+          ${cards.map(p => {
+            const aging = diasDesde(p.Data_Etapa);
+            const agingClass = aging > 20 ? 'b-err' : (aging > 10 ? 'b-warn' : 'b-neutral');
+            return `
+              <div class="kanban-card" draggable="${canDrag}" ondragstart="dragCard(event, '${p.ID}')" onclick="abrirModal('${p.ID}')">
+                <h4>${p.Objeto || 'Sem objeto'}</h4>
+                <div class="kanban-meta">
+                  <span><b>SEI:</b> ${p.SEI || '—'}</span>
+                  <span><b>Resp:</b> ${p.Responsavel_SECOMSE || 'Não atribuído'}</span>
+                  <span><b>Local:</b> ${p.Status_Local || 'SECOMSE'}</span>
+                </div>
+                <div class="kanban-footer">
+                  <span class="badge ${agingClass}">Há ${aging}d na etapa</span>
+                  ${p.Data_Termino ? `<span style="font-size:0.72rem; color:var(--muted)">📅 ${p.Data_Termino}</span>` : ''}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }).join('');
+  }
+
+  function dragCard(ev, id) { ev.dataTransfer.setData('text/plain', id); }
+  function allowDrop(ev, el) { ev.preventDefault(); el.classList.add('drag-over'); }
+  function leaveDrop(el) { el.classList.remove('drag-over'); }
+
+  async function dropCard(ev, novaEtapa, el) {
+    ev.preventDefault();
+    el.classList.remove('drag-over');
+    if (currentUser.perfil === 'CHEFIA') return;
+    const id = ev.dataTransfer.getData('text/plain');
+    const proc = processos.find(p => p.ID === id);
+    if (!proc || proc.Etapa_Kanban === novaEtapa) return;
+
+    // Atualização otimista na tela
+    proc.Etapa_Kanban = novaEtapa;
+    proc.Data_Etapa = new Date().toISOString().split('T')[0];
+    renderKanban();
+    atualizarKPIs();
+
+    // Salva no Apps Script em segundo plano
+    await api({ action: 'updateKanban', id, etapa: novaEtapa, user: currentUser });
+  }
+
   function abrirModal(id = null) {
     const p = id ? processos.find(x => x.ID === id) : {};
     document.getElementById('modalTitulo').textContent = id ? 'Editar Processo' : 'Novo Processo';
     document.getElementById('f_ID').value = p.ID || '';
-    document.getElementById('f_Area').value = p.Area || abaAtiva;
+    document.getElementById('f_Data_Etapa').value = p.Data_Etapa || '';
+    document.getElementById('f_Area').value = p.Area || (abaAtiva !== 'TODAS' ? abaAtiva : (abas[0]?.id || ''));
     document.getElementById('f_SEI').value = p.SEI || '';
     document.getElementById('f_Objeto').value = p.Objeto || '';
     document.getElementById('f_Fornecedor').value = p.Fornecedor || '';
@@ -472,20 +676,23 @@
     document.getElementById('f_Gestor').value = p.Gestor || '';
     document.getElementById('f_Fiscal').value = p.Fiscal || '';
     document.getElementById('f_Status_Local').value = p.Status_Local || 'SECOMSE';
+    document.getElementById('f_Etapa_Kanban').value = p.Etapa_Kanban || 'Entrada / Triagem';
     document.getElementById('f_Data_Inicio').value = p.Data_Inicio || '';
     document.getElementById('f_Data_Termino').value = p.Data_Termino || '';
     document.getElementById('f_Reajuste_Pendente').value = p.Reajuste_Pendente || 'NAO';
     document.getElementById('f_Restos_Pagar').value = p.Restos_Pagar || '';
     document.getElementById('f_Informacao').value = p.Informacao || '';
-    document.getElementById('btnExcluir').style.display = id ? 'block' : 'none';
+    document.getElementById('btnExcluir').style.display = (id && currentUser.perfil !== 'CHEFIA') ? 'block' : 'none';
     document.getElementById('modalBg').style.display = 'flex';
   }
 
   function fecharModal() { document.getElementById('modalBg').style.display = 'none'; }
 
   async function salvarProcesso() {
+    if (currentUser.perfil === 'CHEFIA') return fecharModal();
     const data = {
       ID: document.getElementById('f_ID').value,
+      Data_Etapa: document.getElementById('f_Data_Etapa').value,
       Area: document.getElementById('f_Area').value,
       SEI: document.getElementById('f_SEI').value,
       Objeto: document.getElementById('f_Objeto').value,
@@ -495,6 +702,7 @@
       Gestor: document.getElementById('f_Gestor').value,
       Fiscal: document.getElementById('f_Fiscal').value,
       Status_Local: document.getElementById('f_Status_Local').value,
+      Etapa_Kanban: document.getElementById('f_Etapa_Kanban').value,
       Data_Inicio: document.getElementById('f_Data_Inicio').value,
       Data_Termino: document.getElementById('f_Data_Termino').value,
       Reajuste_Pendente: document.getElementById('f_Reajuste_Pendente').value,
