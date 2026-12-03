@@ -123,12 +123,27 @@
     .kanban-meta { font-size: 0.74rem; color: var(--muted); display: flex; flex-direction: column; gap: 0.2rem; }
     .kanban-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 0.6rem; padding-top: 0.5rem; border-top: 1px solid rgba(15, 41, 66, 0.06); }
 
-    /* CRONOGRAMA / GANTT */
-    .gantt-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; padding: 0.9rem 1.1rem; border-radius: 16px; }
+    /* CRONOGRAMA / GANTT + CORES POR PROCESSO */
+    .gantt-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.9rem; padding: 0.9rem 1.1rem; border-radius: 16px; }
+    .gantt-legend { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.9rem; }
+    .legend-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.76rem; font-weight: 600;
+      padding: 0.32rem 0.7rem; border-radius: 99px; background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(15, 41, 66, 0.08); color: var(--primary);
+    }
+    .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
     .gantt-container-wrap { border-radius: 18px; padding: 1rem; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(20px); border: 1px solid #fff; box-shadow: var(--glass-shadow); overflow-x: auto; }
-    .gantt .bar-progress { fill: var(--accent) !important; }
-    .gantt .bar { fill: #93c5fd !important; }
     .gantt .bar-label { fill: #0f2942 !important; font-weight: 600 !important; font-size: 11px !important; }
+
+    /* Paleta de 8 cores distintas para processos no Gantt */
+    .gantt .gantt-c0 .bar { fill: #93c5fd !important; } .gantt .gantt-c0 .bar-progress { fill: #2563eb !important; }
+    .gantt .gantt-c1 .bar { fill: #86efac !important; } .gantt .gantt-c1 .bar-progress { fill: #16a34a !important; }
+    .gantt .gantt-c2 .bar { fill: #fcd34d !important; } .gantt .gantt-c2 .bar-progress { fill: #d97706 !important; }
+    .gantt .gantt-c3 .bar { fill: #c4b5fd !important; } .gantt .gantt-c3 .bar-progress { fill: #7c3aed !important; }
+    .gantt .gantt-c4 .bar { fill: #fda4af !important; } .gantt .gantt-c4 .bar-progress { fill: #e11d48 !important; }
+    .gantt .gantt-c5 .bar { fill: #67e8f9 !important; } .gantt .gantt-c5 .bar-progress { fill: #0891b2 !important; }
+    .gantt .gantt-c6 .bar { fill: #fdba74 !important; } .gantt .gantt-c6 .bar-progress { fill: #ea580c !important; }
+    .gantt .gantt-c7 .bar { fill: #a5b4fc !important; } .gantt .gantt-c7 .bar-progress { fill: #4f46e5 !important; }
 
     /* BADGES & BOTÕES */
     .badge { display: inline-block; padding: 0.2rem 0.55rem; border-radius: 99px; font-size: 0.71rem; font-weight: 600; }
@@ -259,6 +274,7 @@
         <button class="view-btn" id="gModeMonth" onclick="mudarModoGantt('Month')">Mês</button>
       </div>
     </div>
+    <div class="gantt-legend" id="ganttLegend"></div>
     <div class="gantt-container-wrap">
       <div id="ganttEmpty" style="display:none; text-align:center; padding:2.5rem; color:var(--muted);">
         Nenhuma tarefa cadastrada no cronograma ainda. Abra um processo, clique na aba <b>Cronograma / Subtarefas (EAP)</b> e aplique um modelo padrão.
@@ -354,6 +370,10 @@
     'Entrada / Triagem', 'Instrução (DFD/ETP/TR)', 'Pesquisa de Preços',
     'Orçamento (SEFIN)', 'Contratação / Licitação', 'Empenho / Entrega',
     'Aguardando Terceiros', 'Concluído'
+  ];
+  const GANTT_DOT_COLORS = [
+    '#2563eb', '#16a34a', '#d97706', '#7c3aed',
+    '#e11d48', '#0891b2', '#ea580c', '#4f46e5'
   ];
 
   let currentUser = null;
@@ -638,7 +658,7 @@
     await api({ action: 'updateKanban', id, etapa: novaEtapa, user: currentUser });
   }
 
-  // ==================== GANTT (MS PROJECT) ====================
+  // ==================== GANTT (MS PROJECT) COM CORES POR PROCESSO ====================
   function mudarModoGantt(modo) {
     ganttModo = modo;
     ['Day', 'Week', 'Month'].forEach(m => document.getElementById('gMode' + m).classList.toggle('active', m === modo));
@@ -650,8 +670,8 @@
     const lista = tarefas.filter(t => t.Data_Inicio && t.Data_Fim && (selProc === 'TODOS' || String(t.ID_Processo) === String(selProc)));
     const wrap = document.querySelector('.gantt-container-wrap');
     const empty = document.getElementById('ganttEmpty');
+    const legendEl = document.getElementById('ganttLegend');
 
-    // Remove instância antiga do Frappe Gantt para evitar conflito de SVG
     const oldGantt = wrap.querySelector('.gantt-container');
     if (oldGantt) oldGantt.remove();
     let svg = document.getElementById('ganttSvg');
@@ -664,14 +684,32 @@
     if (!lista.length) {
       svg.style.display = 'none';
       empty.style.display = 'block';
+      legendEl.innerHTML = '';
       return;
     }
 
     empty.style.display = 'none';
     svg.style.display = 'block';
 
+    // Mapeia cada ID_Processo único para um índice de cor (0 a 7)
+    const uniqueProcIds = [...new Set(lista.map(t => String(t.ID_Processo)))];
+    const colorMap = {};
+    uniqueProcIds.forEach((pid, idx) => { colorMap[pid] = idx % GANTT_DOT_COLORS.length; });
+
+    // Renderiza legenda de cores acima do Gantt
+    legendEl.innerHTML = uniqueProcIds.map(pid => {
+      const p = processos.find(x => String(x.ID) === pid);
+      const colorIdx = colorMap[pid];
+      const label = p ? `${p.SEI} — ${p.Objeto}` : pid;
+      return `<span class="legend-pill tabular">
+        <span class="legend-dot" style="background:${GANTT_DOT_COLORS[colorIdx]}"></span>
+        ${label}
+      </span>`;
+    }).join('');
+
     const ganttTasks = lista.map(t => {
-      const p = processos.find(x => String(x.ID) === String(t.ID_Processo));
+      const pid = String(t.ID_Processo);
+      const p = processos.find(x => String(x.ID) === pid);
       const prefix = selProc === 'TODOS' && p ? `[${p.SEI}] ` : '';
       return {
         id: String(t.ID_Tarefa),
@@ -679,7 +717,8 @@
         start: String(t.Data_Inicio).split('T')[0],
         end: String(t.Data_Fim).split('T')[0],
         progress: Number(t.Progresso) || 0,
-        dependencies: t.Predecessora ? String(t.Predecessora) : ''
+        dependencies: t.Predecessora ? String(t.Predecessora) : '',
+        custom_class: `gantt-c${colorMap[pid]}`
       };
     });
 
