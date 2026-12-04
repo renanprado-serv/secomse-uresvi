@@ -71,12 +71,12 @@
     .view-btn.active { background: rgba(255, 255, 255, 0.94); color: var(--primary); box-shadow: 0 2px 8px rgba(15, 41, 66, 0.1); }
 
     /* KPIs */
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.85rem; margin-bottom: 1.4rem; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.85rem; margin-bottom: 1.4rem; }
     .kpi-card { padding: 1.05rem 1.15rem; border-radius: 18px; transition: transform 0.2s; }
     .kpi-card:hover { transform: translateY(-2px); }
     .kpi-val { font-size: 1.8rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; }
     .kpi-label { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; color: var(--muted); margin-top: 0.35rem; letter-spacing: 0.04em; }
-    .c-dark { color: var(--primary); } .c-warn { color: var(--warning); } .c-ok { color: var(--success); } .c-err { color: var(--danger); }
+    .c-dark { color: var(--primary); } .c-warn { color: var(--warning); } .c-ok { color: var(--success); } .c-err { color: var(--danger); } .c-accent { color: var(--accent); }
 
     /* DASHBOARD */
     .dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 1.1rem; margin-bottom: 1.5rem; }
@@ -147,19 +147,26 @@
 
     /* BADGES & BOTÕES */
     .badge { display: inline-block; padding: 0.2rem 0.55rem; border-radius: 99px; font-size: 0.71rem; font-weight: 600; }
-    .b-ok { background: #dcfce7; color: #166534; } .b-warn { background: #fef3c7; color: #92400e; } .b-err { background: #fee2e2; color: #991b1b; } .b-info { background: #dbeafe; color: #1e40af; } .b-neutral { background: rgba(15, 41, 66, 0.08); color: #334155; }
+    .b-ok { background: #dcfce7; color: #166534; }
+    .b-warn { background: #fef3c7; color: #92400e; }
+    .b-err { background: #fee2e2; color: #991b1b; }
+    .b-info { background: #dbeafe; color: #1e40af; }
+    .b-purple { background: #ede9fe; color: #5b21b6; }
+    .b-neutral { background: rgba(15, 41, 66, 0.08); color: #334155; }
+
     .btn { padding: 0.52rem 1rem; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 0.83rem; transition: 0.2s; }
     .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 4px 12px rgba(0, 113, 227, 0.25); }
     .btn-primary:hover { background: var(--accent-hover); }
     .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-outline { background: rgba(255, 255, 255, 0.8); border: 1px solid rgba(15, 41, 66, 0.14); color: var(--text); }
+    .btn-outline:hover { background: #fff; }
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-sm { padding: 0.3rem 0.65rem; font-size: 0.74rem; border-radius: 8px; }
 
     /* MODAL */
     .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(8px); align-items: center; justify-content: center; z-index: 100; padding: 1rem; }
-    .modal { background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(24px); border: 1px solid #fff; border-radius: 22px; width: 100%; max-width: 900px; max-height: 92vh; overflow-y: auto; padding: 1.65rem; box-shadow: 0 24px 60px rgba(15, 41, 66, 0.25); }
-    .modal-tabs { display: flex; gap: 0.5rem; margin: 1rem 0; border-bottom: 1px solid rgba(15, 41, 66, 0.1); padding-bottom: 0.6rem; }
+    .modal { background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(24px); border: 1px solid #fff; border-radius: 22px; width: 100%; max-width: 920px; max-height: 92vh; overflow-y: auto; padding: 1.65rem; box-shadow: 0 24px 60px rgba(15, 41, 66, 0.25); }
+    .modal-tabs { display: flex; gap: 0.5rem; margin: 1rem 0; border-bottom: 1px solid rgba(15, 41, 66, 0.1); padding-bottom: 0.6rem; flex-wrap: wrap; }
     .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem; }
     .full { grid-column: 1 / -1; }
     .field label { display: block; font-size: 0.74rem; font-weight: 600; color: var(--muted); margin-bottom: 0.25rem; }
@@ -178,6 +185,22 @@
       display: flex; justify-content: space-between; align-items: center; cursor: pointer;
       font-size: 0.82rem; font-weight: 600; color: var(--primary);
     }
+
+    /* PRORROGAÇÕES NO MODAL */
+    .prorrog-card {
+      background: rgba(91, 33, 182, 0.04);
+      border: 1px solid rgba(91, 33, 182, 0.16);
+      border-radius: 14px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+    .prorrog-summary {
+      display: flex; flex-wrap: wrap; gap: 1rem; padding: 0.65rem 0.85rem;
+      background: rgba(15, 41, 66, 0.04); border-radius: 10px; font-size: 0.8rem; margin-bottom: 0.9rem;
+    }
+    .prorrog-hist-table { width: 100%; border-collapse: collapse; font-size: 0.79rem; margin-top: 0.5rem; }
+    .prorrog-hist-table th { background: rgba(15, 41, 66, 0.85); color: #fff; padding: 0.5rem 0.65rem; font-size: 0.69rem; }
+    .prorrog-hist-table td { padding: 0.55rem 0.65rem; border-bottom: 1px solid rgba(15, 41, 66, 0.08); }
 
     /* SUBTAREFAS NO MODAL */
     .eap-toolbar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.9rem; align-items: center; }
@@ -231,6 +254,7 @@
   <div class="kpi-grid">
     <div class="kpi-card glass"><div class="kpi-val c-dark tabular" id="kpiTotal">0</div><div class="kpi-label">Processos no SEI</div></div>
     <div class="kpi-card glass"><div class="kpi-val c-warn tabular" id="kpiAndamento">0</div><div class="kpi-label">Em Andamento</div></div>
+    <div class="kpi-card glass"><div class="kpi-val c-accent tabular" id="kpiProrrogados">0</div><div class="kpi-label">Prorrogados</div></div>
     <div class="kpi-card glass"><div class="kpi-val c-ok tabular" id="kpiEncerrados">0</div><div class="kpi-label">Encerrados</div></div>
     <div class="kpi-card glass"><div class="kpi-val c-err tabular" id="kpiVencidos">0</div><div class="kpi-label">Vencidos</div></div>
     <div class="kpi-card glass"><div class="kpi-val c-err tabular" id="kpi90">0</div><div class="kpi-label">Vencem em 90d</div></div>
@@ -255,6 +279,11 @@
       <select id="filtroResp" onchange="renderAtivo()"><option value="">Todos os Resp. SECOMSE</option></select>
       <select id="filtroGestor" onchange="renderAtivo()"><option value="">Todos os Gestores</option></select>
       <select id="filtroFiscal" onchange="renderAtivo()"><option value="">Todos os Fiscais</option></select>
+      <select id="filtroProrrog" onchange="renderAtivo()">
+        <option value="">Vigência: Todos</option>
+        <option value="SIM">Apenas Prorrogados</option>
+        <option value="NAO">Vigência Original (Não prorrogados)</option>
+      </select>
       <select id="filtroPrazo" onchange="renderAtivo()">
         <option value="">Todos os prazos</option>
         <option value="vencido">Vencidos</option>
@@ -308,16 +337,20 @@
   </div>
 </div>
 
-<!-- MODAL DE PROCESSO + SUBTAREFAS (EAP) -->
+<!-- MODAL DE PROCESSO + SUBTAREFAS (EAP) + PRORROGAÇÕES -->
 <div class="modal-bg" id="modalBg">
   <div class="modal">
-    <div style="display:flex; justify-content:space-between; align-items:center;">
-      <h2 id="modalTitulo" style="margin:0; color:var(--primary); font-size:1.3rem">Novo Processo</h2>
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+      <div style="display:flex; align-items:center; gap:0.6rem;">
+        <h2 id="modalTitulo" style="margin:0; color:var(--primary); font-size:1.3rem">Novo Processo</h2>
+        <span id="modalProrrogBadge" class="badge b-purple" style="display:none">Prorrogado</span>
+      </div>
       <span id="modalProgBadge" class="badge b-neutral tabular">0% concluído</span>
     </div>
 
     <div class="modal-tabs">
       <button class="btn btn-sm btn-primary" id="mTabDadosBtn" onclick="mudarAbaModal('dados')">Dados do Processo</button>
+      <button class="btn btn-sm btn-outline" id="mTabProrrogBtn" onclick="mudarAbaModal('prorrog')">Prorrogações (Aditivos)</button>
       <button class="btn btn-sm btn-outline" id="mTabEapBtn" onclick="mudarAbaModal('eap')">Cronograma / Subtarefas (EAP)</button>
     </div>
 
@@ -333,7 +366,7 @@
           <span id="extractorToggleIcon" style="font-size:0.75rem; color:var(--accent)">▼ Abrir</span>
         </div>
         <div id="extractorBody" style="display:none; margin-top:0.65rem;">
-          <textarea id="f_RawExtractor" rows="3" style="width:100%; font-size:0.8rem;" placeholder="Cole aqui a tela resumo do processo no SEI (ex.: Especificação, Anotações, Processo aberto na unidade...) ou o texto de um Contrato / Apostila / Publicação no DOE..."></textarea>
+          <textarea id="f_RawExtractor" rows="3" style="width:100%; font-size:0.8rem;" placeholder="Cole aqui a tela resumo do processo no SEI (ex.: Especificação, Anotações, Processo aberto na unidade...) ou o texto de um Contrato / Termo Aditivo / Apostila / DOE..."></textarea>
           <div style="display:flex; gap:0.5rem; align-items:center; margin-top:0.5rem; flex-wrap:wrap;">
             <button type="button" class="btn btn-sm btn-primary" onclick="extrairDadosTextoModal()">Extrair e Preencher Campos</button>
             <button type="button" class="btn btn-sm btn-outline" onclick="document.getElementById('f_RawExtractor').value=''; document.getElementById('extractorFeedback').textContent='';">Limpar</button>
@@ -372,8 +405,23 @@
             <option value="Concluído">Concluído</option>
           </select>
         </div>
-        <div class="field"><label>Data Início</label><input type="date" id="f_Data_Inicio"></div>
-        <div class="field"><label>Data Término / Prazo</label><input type="date" id="f_Data_Termino"></div>
+        <div class="field"><label>Data Início (Contrato)</label><input type="date" id="f_Data_Inicio"></div>
+        <div class="field"><label>Data Término / Vigência Atual</label><input type="date" id="f_Data_Termino"></div>
+        <div class="field">
+          <label>Contrato Prorrogado?</label>
+          <select id="f_Prorrogado" onchange="toggleCamposProrrogManual()">
+            <option value="NAO">Não (Vigência Original)</option>
+            <option value="SIM">Sim (Prorrogado)</option>
+          </select>
+        </div>
+        <div class="field" id="wrapQtdProrrog" style="display:none">
+          <label>Qtd. de Prorrogações (Termos Aditivos)</label>
+          <input type="number" min="1" max="20" id="f_Qtd_Prorrogacoes" value="1">
+        </div>
+        <div class="field" id="wrapTerminoOrig" style="display:none">
+          <label>Término Original (Antes da 1ª Prorrogação)</label>
+          <input type="date" id="f_Data_Termino_Original">
+        </div>
         <div class="field">
           <label>Reajuste Pendente?</label>
           <select id="f_Reajuste_Pendente"><option value="NAO">Não</option><option value="SIM">Sim</option></select>
@@ -383,7 +431,61 @@
       </div>
     </div>
 
-    <!-- ABA 2 DO MODAL: SUBTAREFAS / EAP -->
+    <!-- ABA 2 DO MODAL: PRORROGAÇÕES (ADITIVOS) -->
+    <div id="modalSecProrrog" style="display:none">
+      <div class="prorrog-summary tabular" id="prorrogSummaryBox"></div>
+
+      <div id="prorrogNewMsg" style="display:none; padding:1rem; background:rgba(254,243,199,0.7); border-radius:12px; font-size:0.84rem; color:#92400e; margin-bottom:1rem;">
+        Salve primeiro os <b>Dados do Processo</b> para habilitar o registro de Termos Aditivos de Prorrogação.
+      </div>
+
+      <div class="prorrog-card" id="prorrogFormBox">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
+          <strong style="color:var(--primary); font-size:0.9rem;">Registrar Nova Prorrogação / Termo Aditivo</strong>
+          <div style="display:flex; gap:0.35rem;">
+            <button type="button" class="btn btn-sm btn-outline" onclick="aplicarAtalhoProrrogacao(6)">+ 6 meses</button>
+            <button type="button" class="btn btn-sm btn-outline" onclick="aplicarAtalhoProrrogacao(12)">+ 12 meses</button>
+            <button type="button" class="btn btn-sm btn-outline" onclick="aplicarAtalhoProrrogacao(24)">+ 24 meses</button>
+          </div>
+        </div>
+        <div class="form-grid" style="grid-template-columns: repeat(3, 1fr); gap:0.7rem;">
+          <div class="field">
+            <label>Identificação do Aditivo *</label>
+            <input type="text" id="p_Termo_Aditivo" placeholder="Ex.: 1º Termo Aditivo">
+          </div>
+          <div class="field">
+            <label>Início da Prorrogação</label>
+            <input type="date" id="p_Data_Inicio_Nova">
+          </div>
+          <div class="field">
+            <label>Nova Data de Término *</label>
+            <input type="date" id="p_Data_Termino_Nova">
+          </div>
+          <div class="field">
+            <label>Novo Valor (R$) (opcional)</label>
+            <input type="text" class="tabular" id="p_Valor_Aditivo" placeholder="Mantém o atual se vazio">
+          </div>
+          <div class="field">
+            <label>Nº Doc. SEI / Extrato DOE</label>
+            <input type="text" class="tabular" id="p_SEI_Aditivo" placeholder="Ex.: Doc. SEI 0101127002">
+          </div>
+          <div class="field">
+            <label>Observação / Justificativa</label>
+            <input type="text" id="p_Observacao" placeholder="Ex.: Prorrogação art. 107 Lei 14.133">
+          </div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; margin-top:0.85rem;">
+          <button type="button" class="btn btn-primary btn-sm" id="btnRegistrarProrrog" onclick="registrarProrrogacao()">Confirmar Prorrogação</button>
+        </div>
+      </div>
+
+      <div>
+        <strong style="font-size:0.86rem; color:var(--primary);">Histórico de Prorrogações Registradas</strong>
+        <div id="prorrogHistoryContainer" style="margin-top:0.5rem;"></div>
+      </div>
+    </div>
+
+    <!-- ABA 3 DO MODAL: SUBTAREFAS / EAP -->
     <div id="modalSecEap" style="display:none">
       <div class="eap-toolbar">
         <button class="btn btn-sm btn-primary" onclick="adicionarTarefaModal()">+ Nova Etapa</button>
@@ -398,8 +500,8 @@
 
     <div class="modal-footer">
       <button class="btn btn-danger" id="btnExcluir" style="margin-right:auto; display:none" onclick="excluirProcesso()">Excluir</button>
-      <button class="btn btn-outline" onclick="fecharModal()">Cancelar</button>
-      <button class="btn btn-primary" onclick="salvarProcesso()">Salvar Tudo</button>
+      <button class="btn btn-outline" onclick="fecharModal()">Fechar</button>
+      <button class="btn btn-primary" id="btnSalvarProcesso" onclick="salvarProcesso()">Salvar Dados</button>
     </div>
   </div>
 </div>
@@ -510,7 +612,7 @@
   ];
 
   let currentUser = null;
-  let abas = [], processos = [], tarefas = [];
+  let abas = [], processos = [], tarefas = [], prorrogacoes = [];
   let abaAtiva = 'TODAS', visaoAtual = 'dashboard', ganttModo = 'Week';
   let charts = {}, ganttInstance = null;
   let modalTasks = [];
@@ -548,6 +650,7 @@
       abas = res.abas;
       processos = res.processos;
       tarefas = res.tarefas || [];
+      prorrogacoes = res.prorrogacoes || [];
       popularFiltros();
       atualizarKPIs();
       renderAbas();
@@ -598,12 +701,20 @@
     d.setDate(d.getDate() + days);
     return d.toISOString().split('T')[0];
   }
+  function addMonths(baseStr, months) {
+    const d = baseStr ? new Date(String(baseStr).split('T')[0] + 'T00:00:00') : new Date();
+    const origDay = d.getDate();
+    d.setMonth(d.getMonth() + months);
+    if (d.getDate() < origDay) d.setDate(0);
+    return d.toISOString().split('T')[0];
+  }
 
   function atualizarKPIs() {
-    let andamento = 0, encerrados = 0, vencidos = 0, v90 = 0, v180 = 0, reajuste = 0;
+    let andamento = 0, prorrogados = 0, encerrados = 0, vencidos = 0, v90 = 0, v180 = 0, reajuste = 0;
     processos.forEach(p => {
       if (p.Status_Local === 'ENCERRADO' || p.Etapa_Kanban === 'Concluído') encerrados++;
       else andamento++;
+      if (p.Prorrogado === 'SIM') prorrogados++;
       if (p.Reajuste_Pendente === 'SIM') reajuste++;
       const d = diasAte(p.Data_Termino);
       if (d !== null && p.Status_Local !== 'ENCERRADO') {
@@ -614,6 +725,7 @@
     });
     document.getElementById('kpiTotal').textContent = processos.length;
     document.getElementById('kpiAndamento').textContent = andamento;
+    document.getElementById('kpiProrrogados').textContent = prorrogados;
     document.getElementById('kpiEncerrados').textContent = encerrados;
     document.getElementById('kpiVencidos').textContent = vencidos;
     document.getElementById('kpi90').textContent = v90;
@@ -628,7 +740,7 @@
 
     document.getElementById('listaCriticos').innerHTML = criticos.length ? criticos.map(p => `
       <div class="alert-item ${p.dias >= 0 ? 'warn' : ''}" onclick="abrirModal('${p.ID}')">
-        <strong class="tabular">${p.SEI}</strong> — ${p.Objeto}<br>
+        <strong class="tabular">${p.SEI}</strong> ${p.Prorrogado === 'SIM' ? '<span class="badge b-purple">Prorrogado</span>' : ''} — ${p.Objeto}<br>
         <span style="color:var(--muted)">${p.dias < 0 ? `Vencido há ${Math.abs(p.dias)}d` : `Vence em ${p.dias}d`} • Resp: ${p.Responsavel_SECOMSE || '—'}</span>
       </div>`).join('') : '<p style="color:var(--muted); font-size:0.85rem;">Nenhum contrato vencido ou vencendo em 30 dias.</p>';
 
@@ -692,12 +804,15 @@
     const fResp = document.getElementById('filtroResp').value;
     const fGestor = document.getElementById('filtroGestor').value;
     const fFiscal = document.getElementById('filtroFiscal').value;
+    const fProrrog = document.getElementById('filtroProrrog').value;
     const fPrazo = document.getElementById('filtroPrazo').value;
     return processos.filter(p => {
       if (abaAtiva !== 'TODAS' && p.Area !== abaAtiva) return false;
       if (fResp && p.Responsavel_SECOMSE !== fResp) return false;
       if (fGestor && p.Gestor !== fGestor) return false;
       if (fFiscal && p.Fiscal !== fFiscal) return false;
+      if (fProrrog === 'SIM' && p.Prorrogado !== 'SIM') return false;
+      if (fProrrog === 'NAO' && p.Prorrogado === 'SIM') return false;
       if (q && !`${p.SEI} ${p.Objeto} ${p.Fornecedor} ${p.Responsavel_SECOMSE} ${p.Gestor} ${p.Fiscal} ${p.Informacao}`.toLowerCase().includes(q)) return false;
       if (fPrazo) {
         const d = diasAte(p.Data_Termino);
@@ -716,6 +831,12 @@
     if (visaoAtual === 'gantt') renderGantt();
   }
 
+  function badgeProrrogHtml(p) {
+    if (p.Prorrogado !== 'SIM') return '';
+    const qtd = Number(p.Qtd_Prorrogacoes) || 1;
+    return `<span class="badge b-purple tabular" style="margin-top:0.25rem;">Prorrogado (${qtd}º TA)</span>`;
+  }
+
   function renderTabela() {
     const filtrados = getFiltrados();
     const tbody = document.getElementById('tabelaBody');
@@ -732,21 +853,31 @@
         else if (d <= 180) badgePrazo = `<span class="badge b-warn tabular">Vence em ${d}d</span>`;
         else badgePrazo = `<span class="badge b-ok tabular">${p.Data_Termino}</span>`;
       }
+      const origInfo = (p.Prorrogado === 'SIM' && p.Data_Termino_Original)
+        ? `<div style="font-size:0.7rem; color:var(--muted); margin-top:0.2rem;" class="tabular">Orig.: ${String(p.Data_Termino_Original).split('T')[0]}</div>`
+        : '';
+
       const prog = calcularProgresso(p.ID);
       const progHtml = prog !== null
         ? `<span class="tabular" style="font-size:0.75rem; font-weight:600">${prog}%</span><div class="prog-wrap"><div class="prog-bar ${prog===100?'done':''}" style="width:${prog}%"></div></div>`
         : `<span style="color:var(--muted); font-size:0.75rem">Sem EAP</span>`;
-      const btnEdit = currentUser.perfil !== 'CHEFIA' ? `<button class="btn btn-outline btn-sm" onclick="abrirModal('${p.ID}')">Editar</button>` : '—';
+
+      const acoesHtml = currentUser.perfil !== 'CHEFIA'
+        ? `<div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
+             <button class="btn btn-outline btn-sm" onclick="abrirModal('${p.ID}', 'dados')">Editar</button>
+             <button class="btn btn-outline btn-sm" style="color:#5b21b6; border-color:rgba(91,33,182,0.28)" onclick="abrirModal('${p.ID}', 'prorrog')">Prorrogar</button>
+           </div>`
+        : '—';
 
       return `<tr>
-        <td class="tabular"><strong>${p.SEI || '—'}</strong></td>
+        <td class="tabular"><strong>${p.SEI || '—'}</strong><br>${badgeProrrogHtml(p)}</td>
         <td><strong>${p.Objeto || ''}</strong><br><span style="color:var(--muted);font-size:0.77rem">${p.Fornecedor || ''}</span></td>
         <td>${progHtml}</td>
         <td style="font-size:0.77rem"><b>R:</b> ${p.Responsavel_SECOMSE || '—'}<br><b>G:</b> ${p.Gestor || '—'}<br><b>F:</b> ${p.Fiscal || '—'}</td>
         <td><span class="badge b-neutral">${p.Etapa_Kanban || 'Entrada / Triagem'}</span></td>
-        <td>${badgePrazo}</td>
+        <td>${badgePrazo}${origInfo}</td>
         <td><span class="badge b-neutral">${p.Status_Local || 'SECOMSE'}</span></td>
-        <td>${btnEdit}</td>
+        <td>${acoesHtml}</td>
       </tr>`;
     }).join('');
   }
@@ -768,6 +899,7 @@
               <span class="tabular"><b>SEI:</b> ${p.SEI || '—'}</span>
               <span><b>Resp:</b> ${p.Responsavel_SECOMSE || 'Não atribuído'}</span>
             </div>
+            ${badgeProrrogHtml(p)}
             ${prog !== null ? `<div class="prog-wrap" style="margin-top:0.5rem"><div class="prog-bar ${prog===100?'done':''}" style="width:${prog}%"></div></div>` : ''}
             <div class="kanban-footer">
               <span class="badge ${agingClass} tabular">Há ${aging}d</span>
@@ -912,11 +1044,22 @@
     return '';
   }
 
+  function detectarProrrogacaoTexto(texto) {
+    const t = String(texto || '');
+    const mAditivo = t.match(/(\d+)\s*[º°o]?\s*(?:Termo\s+Aditivo|Aditivo|TA\b)/i);
+    if (mAditivo) {
+      return { prorrogado: 'SIM', qtd: Math.max(1, parseInt(mAditivo[1], 10)) };
+    }
+    if (/\b(prorroga[cç][aã]o|prorrogado|termo\s+aditivo|retifica[cç][aã]o\s+da\s+data\s+de\s+vig[êe]ncia)\b/i.test(t)) {
+      return { prorrogado: 'SIM', qtd: 1 };
+    }
+    return { prorrogado: 'NAO', qtd: 0 };
+  }
+
   function extrairDatasTexto(texto) {
     let inicio = '', termino = '';
     const txt = String(texto || '');
 
-    // 1. Intervalo completo DD/MM/AAAA a DD/MM/AAAA
     const rangeCompleto = txt.match(/(\d{2}\/\d{2}\/\d{4})\s*(?:a|at[ée]|-|–)\s*(\d{2}\/\d{2}\/\d{4})/i);
     if (rangeCompleto) {
       inicio = brDateToIso(rangeCompleto[1]);
@@ -924,7 +1067,6 @@
       return { inicio, termino };
     }
 
-    // 2. Intervalo Mês/Ano (ex.: OUT.2024 a OUT.2025 ou 10/2024 a 10/2025)
     const rangeMesAno = txt.match(/\b([A-Za-zÇç]{3,9}\.?|\d{2})[\/.](\d{4})\s*(?:a|at[ée]|-|–)\s*([A-Za-zÇç]{3,9}\.?|\d{2})[\/.](\d{4})\b/i);
     if (rangeMesAno) {
       inicio = parseMesAnoToIso(rangeMesAno[1], rangeMesAno[2], false);
@@ -932,7 +1074,6 @@
       if (inicio && termino) return { inicio, termino };
     }
 
-    // 3. Data específica de término/vigência/vencimento
     const fimMatch = txt.match(/(?:vig[êe]ncia|t[ée]rmino|vencimento|venc\.?|prazo\s+final|at[ée])\s*[:\-]?\s*(\d{2}\/\d{2}\/\d{4})/i);
     if (fimMatch) termino = brDateToIso(fimMatch[1]);
 
@@ -942,7 +1083,7 @@
     return { inicio, termino };
   }
 
-  // ==================== MODAL + EXTRATOR + SUBTAREFAS (EAP) ====================
+  // ==================== MODAL + EXTRATOR + PRORROGAÇÕES + EAP ====================
   function toggleExtratorModal() {
     const body = document.getElementById('extractorBody');
     const icon = document.getElementById('extractorToggleIcon');
@@ -951,27 +1092,36 @@
     icon.textContent = open ? '▲ Fechar' : '▼ Abrir';
   }
 
+  function toggleCamposProrrogManual() {
+    const isSim = document.getElementById('f_Prorrogado').value === 'SIM';
+    document.getElementById('wrapQtdProrrog').style.display = isSim ? 'block' : 'none';
+    document.getElementById('wrapTerminoOrig').style.display = isSim ? 'block' : 'none';
+    document.getElementById('modalProrrogBadge').style.display = isSim ? 'inline-block' : 'none';
+    if (isSim) {
+      const q = Math.max(1, Number(document.getElementById('f_Qtd_Prorrogacoes').value) || 1);
+      document.getElementById('f_Qtd_Prorrogacoes').value = q;
+      document.getElementById('modalProrrogBadge').textContent = `Prorrogado (${q}º TA)`;
+    }
+  }
+
   function extrairDadosTextoModal() {
     const raw = document.getElementById('f_RawExtractor').value || '';
     if (!raw.trim()) return alert('Cole primeiro o texto do SEI, Contrato, Apostila ou DOE.');
 
     const preenchidos = [];
 
-    // 1. Número SEI
     const seiMatch = raw.match(/\b(\d{3}\.\d{5,9}\/\d{4}-\d{2}|\d{5}\.\d{6}\/\d{4}-\d{2})\b/);
     if (seiMatch && !document.getElementById('f_SEI').value.trim()) {
       document.getElementById('f_SEI').value = seiMatch[1];
       preenchidos.push('Nº SEI');
     }
 
-    // 2. Objeto (Especificação: ou Objeto:)
     const objMatch = raw.match(/(?:Especifica[cç][aã]o|Objeto)\s*:\s*([^\r\n]+)/i);
     if (objMatch && objMatch[1].trim()) {
       document.getElementById('f_Objeto').value = objMatch[1].trim();
       preenchidos.push('Objeto');
     }
 
-    // 3. Fornecedor (Anotações:, Contratada:, Fornecedor:, Empresa: ou Razão Social com LTDA/S.A.)
     let forn = '';
     const anotMatch = raw.match(/Anota[cç][oõ]es\s*:\s*[\r\n\s]*([^\r\n]+)/i);
     if (anotMatch && anotMatch[1].trim() && !/^(SEDUC|Processos|Consultar)/i.test(anotMatch[1].trim())) {
@@ -990,19 +1140,16 @@
       preenchidos.push('Fornecedor');
     }
 
-    // 4. Valor (R$)
     const valores = [...raw.matchAll(/R\$\s*([\d.]+,\d{2})/gi)].map(m => ({
       str: 'R$ ' + m[1],
       num: parseFloat(m[1].replace(/\./g, '').replace(',', '.'))
     })).filter(v => !isNaN(v.num));
     if (valores.length) {
-      // Prioriza valor global/total se houver mais de um
       const totalLabel = raw.match(/(?:valor\s+(?:total|global|anual|do\s+contrato)|total\s+geral)\s*[:\-]?\s*R\$\s*([\d.]+,\d{2})/i);
       document.getElementById('f_Valor').value = totalLabel ? ('R$ ' + totalLabel[1]) : valores[0].str;
       preenchidos.push('Valor');
     }
 
-    // 5. Datas (Início e Término / Vigência)
     const datas = extrairDatasTexto(raw);
     if (datas.inicio) {
       document.getElementById('f_Data_Inicio').value = datas.inicio;
@@ -1013,14 +1160,20 @@
       preenchidos.push('Data Término');
     }
 
-    // 6. Responsável SECOMSE
+    const prorrogDet = detectarProrrogacaoTexto(raw);
+    if (prorrogDet.prorrogado === 'SIM') {
+      document.getElementById('f_Prorrogado').value = 'SIM';
+      document.getElementById('f_Qtd_Prorrogacoes').value = prorrogDet.qtd;
+      toggleCamposProrrogManual();
+      preenchidos.push(`Prorrogado (${prorrogDet.qtd}º TA)`);
+    }
+
     const respMatch = raw.match(/atribu[ií]do\s+para\s+([a-zA-Z0-9._-]+)/i) || raw.match(/\(([a-zA-Z0-9._-]{3,35})\)/);
     if (respMatch && respMatch[1]) {
       document.getElementById('f_Responsavel_SECOMSE').value = respMatch[1].trim();
       preenchidos.push('Responsável');
     }
 
-    // 7. Gestor e Fiscal
     const gestorMatch = raw.match(/Gestor(?:\s+do\s+Contrato)?\s*:\s*([^\r\n]+)/i);
     if (gestorMatch) {
       document.getElementById('f_Gestor').value = gestorMatch[1].trim();
@@ -1032,14 +1185,12 @@
       preenchidos.push('Fiscal');
     }
 
-    // 8. Localização Atual (Setor)
     const setor = detectarSetorLocal(raw);
     if (setor) {
       document.getElementById('f_Status_Local').value = setor;
       preenchidos.push('Local (' + setor + ')');
     }
 
-    // 9. Informação / Marcador / Tipo
     const infoExtras = [];
     const marcMatch = raw.match(/Marcador\s*:\s*[\r\n\s]*([^\r\n]+)/i);
     if (marcMatch && marcMatch[1].trim() && marcMatch[1].trim() !== 'Marcador:') {
@@ -1060,20 +1211,24 @@
 
     const fb = document.getElementById('extractorFeedback');
     fb.textContent = preenchidos.length
-      ? `✓ Extraído: ${preenchidos.join(', ')}. Confira os campos abaixo e clique em Salvar Tudo.`
+      ? `✓ Extraído: ${preenchidos.join(', ')}. Confira os campos abaixo e clique em Salvar Dados.`
       : 'Nenhum padrão reconhecido no texto colado.';
-    if (!preenchidos.length) fb.style.color = 'var(--warning)';
-    else fb.style.color = 'var(--success)';
+    fb.style.color = preenchidos.length ? 'var(--success)' : 'var(--warning)';
   }
 
   function mudarAbaModal(aba) {
     document.getElementById('modalSecDados').style.display = aba === 'dados' ? 'block' : 'none';
+    document.getElementById('modalSecProrrog').style.display = aba === 'prorrog' ? 'block' : 'none';
     document.getElementById('modalSecEap').style.display = aba === 'eap' ? 'block' : 'none';
+
     document.getElementById('mTabDadosBtn').className = 'btn btn-sm ' + (aba === 'dados' ? 'btn-primary' : 'btn-outline');
+    document.getElementById('mTabProrrogBtn').className = 'btn btn-sm ' + (aba === 'prorrog' ? 'btn-primary' : 'btn-outline');
     document.getElementById('mTabEapBtn').className = 'btn btn-sm ' + (aba === 'eap' ? 'btn-primary' : 'btn-outline');
+
+    if (aba === 'prorrog') renderSecaoProrrogacoes();
   }
 
-  function abrirModal(id = null) {
+  function abrirModal(id = null, abaInicial = 'dados') {
     const p = id ? processos.find(x => String(x.ID) === String(id)) : {};
     document.getElementById('modalTitulo').textContent = id ? 'Editar Processo' : 'Novo Processo';
     document.getElementById('f_ID').value = p.ID || '';
@@ -1088,12 +1243,20 @@
     document.getElementById('f_Fiscal').value = p.Fiscal || '';
     document.getElementById('f_Status_Local').value = p.Status_Local || 'SECOMSE';
     document.getElementById('f_Etapa_Kanban').value = p.Etapa_Kanban || 'Entrada / Triagem';
-    document.getElementById('f_Data_Inicio').value = p.Data_Inicio || '';
-    document.getElementById('f_Data_Termino').value = p.Data_Termino || '';
+    document.getElementById('f_Data_Inicio').value = p.Data_Inicio ? String(p.Data_Inicio).split('T')[0] : '';
+    document.getElementById('f_Data_Termino').value = p.Data_Termino ? String(p.Data_Termino).split('T')[0] : '';
+    document.getElementById('f_Prorrogado').value = p.Prorrogado === 'SIM' ? 'SIM' : 'NAO';
+    document.getElementById('f_Qtd_Prorrogacoes').value = Number(p.Qtd_Prorrogacoes) || 1;
+    document.getElementById('f_Data_Termino_Original').value = p.Data_Termino_Original ? String(p.Data_Termino_Original).split('T')[0] : '';
     document.getElementById('f_Reajuste_Pendente').value = p.Reajuste_Pendente || 'NAO';
     document.getElementById('f_Restos_Pagar').value = p.Restos_Pagar || '';
     document.getElementById('f_Informacao').value = p.Informacao || '';
-    document.getElementById('btnExcluir').style.display = (id && currentUser.perfil !== 'CHEFIA') ? 'block' : 'none';
+
+    toggleCamposProrrogManual();
+
+    const isChefia = currentUser.perfil === 'CHEFIA';
+    document.getElementById('btnExcluir').style.display = (id && !isChefia) ? 'block' : 'none';
+    document.getElementById('btnSalvarProcesso').style.display = isChefia ? 'none' : 'inline-block';
 
     document.getElementById('f_RawExtractor').value = '';
     document.getElementById('extractorFeedback').textContent = '';
@@ -1102,12 +1265,138 @@
 
     modalTasks = id ? JSON.parse(JSON.stringify(tarefas.filter(t => String(t.ID_Processo) === String(id)))) : [];
     renderModalTasks();
-    mudarAbaModal('dados');
+    mudarAbaModal(abaInicial);
     document.getElementById('modalBg').style.display = 'flex';
   }
 
   function fecharModal() { document.getElementById('modalBg').style.display = 'none'; }
 
+  // ==================== PRORROGAÇÕES (TERMOS ADITIVOS) ====================
+  function renderSecaoProrrogacoes() {
+    const id = document.getElementById('f_ID').value;
+    const isChefia = currentUser.perfil === 'CHEFIA';
+
+    if (!id) {
+      document.getElementById('prorrogSummaryBox').style.display = 'none';
+      document.getElementById('prorrogNewMsg').style.display = 'block';
+      document.getElementById('prorrogFormBox').style.display = 'none';
+      document.getElementById('prorrogHistoryContainer').innerHTML = '';
+      return;
+    }
+
+    const p = processos.find(x => String(x.ID) === String(id)) || {};
+    const hist = prorrogacoes.filter(x => String(x.ID_Processo) === String(id));
+    const qtdAtual = Math.max(Number(p.Qtd_Prorrogacoes) || 0, hist.length);
+    const proxNumero = qtdAtual + 1;
+
+    const iniAtual = p.Data_Inicio ? String(p.Data_Inicio).split('T')[0] : '—';
+    const termAtual = p.Data_Termino ? String(p.Data_Termino).split('T')[0] : '—';
+    const termOrig = p.Data_Termino_Original ? String(p.Data_Termino_Original).split('T')[0] : termAtual;
+
+    document.getElementById('prorrogSummaryBox').style.display = 'flex';
+    document.getElementById('prorrogSummaryBox').innerHTML = `
+      <span><b>Início Contrato:</b> ${iniAtual}</span>
+      <span><b>Término Original:</b> ${termOrig}</span>
+      <span><b>Vigência Atual:</b> ${termAtual}</span>
+      <span><b>Status:</b> ${p.Prorrogado === 'SIM' ? `Prorrogado (${qtdAtual}º TA)` : 'Vigência Original'}</span>
+    `;
+
+    document.getElementById('prorrogNewMsg').style.display = 'none';
+    document.getElementById('prorrogFormBox').style.display = isChefia ? 'none' : 'block';
+
+    // Preenche sugestões automáticas para a próxima prorrogação
+    document.getElementById('p_Termo_Aditivo').value = `${proxNumero}º Termo Aditivo`;
+    const baseData = (p.Data_Termino && String(p.Data_Termino).split('T')[0]) || new Date().toISOString().split('T')[0];
+    document.getElementById('p_Data_Inicio_Nova').value = addDays(baseData, 1);
+    document.getElementById('p_Data_Termino_Nova').value = addMonths(baseData, 12);
+    document.getElementById('p_Valor_Aditivo').value = p.Valor || '';
+    document.getElementById('p_SEI_Aditivo').value = '';
+    document.getElementById('p_Observacao').value = '';
+
+    const histCont = document.getElementById('prorrogHistoryContainer');
+    if (!hist.length) {
+      histCont.innerHTML = `<p style="color:var(--muted); font-size:0.82rem; margin:0.4rem 0;">
+        ${p.Prorrogado === 'SIM'
+          ? 'Este contrato está marcado como prorrogado, mas ainda não possui termos aditivos detalhados no histórico. Use o formulário acima para registrar.'
+          : 'Nenhuma prorrogação registrada para este contrato até o momento.'}
+      </p>`;
+      return;
+    }
+
+    histCont.innerHTML = `
+      <table class="prorrog-hist-table">
+        <thead>
+          <tr>
+            <th>Termo Aditivo</th>
+            <th>Nova Vigência</th>
+            <th>Valor</th>
+            <th>Doc. SEI / DOE</th>
+            <th>Observação</th>
+            <th>Registrado</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${hist.map(h => `
+            <tr>
+              <td><strong>${h.Termo_Aditivo}</strong></td>
+              <td class="tabular">${h.Data_Inicio_Nova ? String(h.Data_Inicio_Nova).split('T')[0] + ' a ' : 'Até '}<strong>${String(h.Data_Termino_Nova).split('T')[0]}</strong></td>
+              <td class="tabular">${h.Valor_Aditivo || '—'}</td>
+              <td class="tabular">${h.SEI_Aditivo || '—'}</td>
+              <td>${h.Observacao || '—'}</td>
+              <td style="font-size:0.72rem; color:var(--muted)">${h.Registrado_Em || ''}<br>${h.Registrado_Por || ''}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    `;
+  }
+
+  function aplicarAtalhoProrrogacao(meses) {
+    const id = document.getElementById('f_ID').value;
+    const p = processos.find(x => String(x.ID) === String(id)) || {};
+    const baseData = (p.Data_Termino && String(p.Data_Termino).split('T')[0]) || new Date().toISOString().split('T')[0];
+    document.getElementById('p_Data_Inicio_Nova').value = addDays(baseData, 1);
+    document.getElementById('p_Data_Termino_Nova').value = addMonths(baseData, meses);
+  }
+
+  async function registrarProrrogacao() {
+    if (currentUser.perfil === 'CHEFIA') return;
+    const id = document.getElementById('f_ID').value;
+    const novaTermino = document.getElementById('p_Data_Termino_Nova').value;
+    if (!id || !novaTermino) return alert('Informe a nova data de término da prorrogação.');
+
+    const extension = {
+      ID_Processo: id,
+      Termo_Aditivo: document.getElementById('p_Termo_Aditivo').value,
+      Data_Inicio_Nova: document.getElementById('p_Data_Inicio_Nova').value,
+      Data_Termino_Nova: novaTermino,
+      Valor_Aditivo: document.getElementById('p_Valor_Aditivo').value,
+      SEI_Aditivo: document.getElementById('p_SEI_Aditivo').value,
+      Observacao: document.getElementById('p_Observacao').value
+    };
+
+    const btn = document.getElementById('btnRegistrarProrrog');
+    btn.disabled = true;
+    btn.textContent = 'Registrando...';
+
+    try {
+      const res = await api({ action: 'extendProcess', extension, user: currentUser });
+      if (res.success) {
+        await carregarDados();
+        abrirModal(id, 'prorrog');
+        alert(`Prorrogação (${extension.Termo_Aditivo}) registrada com sucesso!`);
+      } else {
+        alert('Erro ao prorrogar: ' + res.message);
+      }
+    } catch (e) {
+      alert('Falha de comunicação com o Apps Script.');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Confirmar Prorrogação';
+    }
+  }
+
+  // ==================== SUBTAREFAS (EAP) ====================
   function renderModalTasks() {
     const cont = document.getElementById('modalTasksList');
     const prog = modalTasks.length ? Math.round(modalTasks.reduce((a, t) => a + (Number(t.Progresso) || 0), 0) / modalTasks.length) : 0;
@@ -1183,6 +1472,7 @@
 
   async function salvarProcesso() {
     if (currentUser.perfil === 'CHEFIA') return fecharModal();
+    const prorrogVal = document.getElementById('f_Prorrogado').value;
     const data = {
       ID: document.getElementById('f_ID').value,
       Data_Etapa: document.getElementById('f_Data_Etapa').value,
@@ -1198,6 +1488,9 @@
       Etapa_Kanban: document.getElementById('f_Etapa_Kanban').value,
       Data_Inicio: document.getElementById('f_Data_Inicio').value,
       Data_Termino: document.getElementById('f_Data_Termino').value,
+      Prorrogado: prorrogVal,
+      Qtd_Prorrogacoes: prorrogVal === 'SIM' ? Number(document.getElementById('f_Qtd_Prorrogacoes').value) || 1 : 0,
+      Data_Termino_Original: prorrogVal === 'SIM' ? document.getElementById('f_Data_Termino_Original').value : '',
       Reajuste_Pendente: document.getElementById('f_Reajuste_Pendente').value,
       Restos_Pagar: document.getElementById('f_Restos_Pagar').value,
       Informacao: document.getElementById('f_Informacao').value
@@ -1216,7 +1509,7 @@
 
   async function excluirProcesso() {
     const id = document.getElementById('f_ID').value;
-    if (!confirm('Deseja realmente excluir este processo e seu cronograma?')) return;
+    if (!confirm('Deseja realmente excluir este processo, seu histórico de prorrogações e seu cronograma?')) return;
     const res = await api({ action: 'deleteProcess', id });
     if (res.success) { fecharModal(); carregarDados(); }
   }
@@ -1282,20 +1575,16 @@
       const endIdx = (i + 1 < matches.length) ? matches[i + 1].index : raw.length;
       const trecho = raw.slice(startIdx, endIdx);
 
-      // Responsável SEI: (nome.sobrenome) ou (100063305)
       let responsavel = '';
       const respMatch = trecho.match(/atribu[ií]do\s+para\s+([a-zA-Z0-9._-]+)/i) || trecho.match(/\(([a-zA-Z0-9._-]{3,40})\)/);
       if (respMatch) {
         responsavel = respMatch[1];
       }
 
-      // Datas / Vigência detectadas no trecho
       const datas = extrairDatasTexto(trecho);
-
-      // Setor / Local detectado no trecho
       const setorDetectado = detectarSetorLocal(trecho);
+      const prorrogDet = detectarProrrogacaoTexto(trecho);
 
-      // Separa linhas/colunas limpas
       const partes = trecho
         .replace(/\([a-zA-Z0-9._-]{3,40}\)/g, ' ')
         .split(/[\t\r\n]+/)
@@ -1307,11 +1596,10 @@
       let infoParts = [];
 
       partes.forEach(pt => {
-        if (/^Diretoria de Ensino/i.test(pt)) return; // Interessado institucional padrão SEDUC-SP
+        if (/^Diretoria de Ensino/i.test(pt)) return;
         if (/^(Anota[cç][oõ]es|Fornecedor|Empresa)\s*:/i.test(pt)) {
           fornecedor = pt.replace(/^(Anota[cç][oõ]es|Fornecedor|Empresa)\s*:\s*/i, '').split(/\s+-\s+/)[0].trim();
         } else if (!fornecedor && /^[A-ZÀ-Ú0-9][A-ZÀ-Ú0-9\s.&'-]{2,45}\s+-\s+[A-ZÀ-Ú\s]{3,35}$/.test(pt)) {
-          // Padrão usado na seção: "KERSIS - IMPRESSORA"
           fornecedor = pt.split(/\s+-\s+/)[0].trim();
           infoParts.push(pt);
         } else if (!fornecedor && /\b(LTDA|S\.?A\.?|ME|EPP|EIRELI)\b/i.test(pt) && pt.length < 75) {
@@ -1343,6 +1631,8 @@
         Responsavel_SECOMSE: (responsavel || (existente ? existente.Responsavel_SECOMSE || '' : '')).slice(0, 80),
         Data_Termino: datas.termino || (existente ? String(existente.Data_Termino || '').split('T')[0] : ''),
         Status_Local: setorDetectado || (existente ? existente.Status_Local || '' : ''),
+        Prorrogado: prorrogDet.prorrogado === 'SIM' ? 'SIM' : (existente ? existente.Prorrogado || 'NAO' : 'NAO'),
+        Qtd_Prorrogacoes: prorrogDet.qtd || (existente ? Number(existente.Qtd_Prorrogacoes) || 0 : 0),
         Informacao: infoParts.join(' | ').slice(0, 240)
       });
     }
@@ -1437,6 +1727,8 @@
       Etapa_Kanban: etapa,
       Status_Local: x.Status_Local,
       Default_Local: defaultLocal,
+      Prorrogado: x.Prorrogado,
+      Qtd_Prorrogacoes: x.Qtd_Prorrogacoes,
       Informacao: x.Informacao
     }));
 
