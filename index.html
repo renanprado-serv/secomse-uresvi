@@ -151,6 +151,7 @@
     .btn { padding: 0.52rem 1rem; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 0.83rem; transition: 0.2s; }
     .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 4px 12px rgba(0, 113, 227, 0.25); }
     .btn-primary:hover { background: var(--accent-hover); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-outline { background: rgba(255, 255, 255, 0.8); border: 1px solid rgba(15, 41, 66, 0.14); color: var(--text); }
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-sm { padding: 0.3rem 0.65rem; font-size: 0.74rem; border-radius: 8px; }
@@ -169,6 +170,15 @@
     .eap-toolbar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.9rem; align-items: center; }
     .task-row { display: grid; grid-template-columns: 2fr 1.1fr 1fr 1fr 0.7fr 1.1fr auto; gap: 0.45rem; align-items: center; margin-bottom: 0.5rem; background: rgba(15, 41, 66, 0.03); padding: 0.5rem; border-radius: 10px; }
     .task-row input, .task-row select { padding: 0.4rem 0.5rem; font-size: 0.78rem; width: 100%; }
+
+    /* IMPORTAÇÃO EM LOTE */
+    .import-preview-wrap { max-height: 330px; overflow-y: auto; border: 1px solid rgba(15, 41, 66, 0.12); border-radius: 12px; margin-top: 0.75rem; background: #fff; }
+    .import-preview-wrap table { font-size: 0.78rem; }
+    .import-preview-wrap th { position: sticky; top: 0; z-index: 2; padding: 0.6rem 0.65rem; }
+    .import-preview-wrap td { padding: 0.45rem 0.55rem; vertical-align: middle; }
+    .import-preview-wrap input[type="text"] { padding: 0.35rem 0.5rem; font-size: 0.78rem; width: 100%; }
+    .row-dup { opacity: 0.58; background: rgba(254, 243, 199, 0.35); }
+
     @media (max-width: 768px) { .form-grid, .task-row { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -198,6 +208,7 @@
     </div>
     <div class="header-actions">
       <span id="userInfo" style="font-size:0.8rem; color:var(--muted); font-weight:500;"></span>
+      <button class="btn btn-outline" id="btnImportar" onclick="abrirModalImportacao()">Importar do SEI</button>
       <button class="btn btn-primary" id="btnNovo" onclick="abrirModal()">+ Novo Processo</button>
       <button class="btn btn-outline" onclick="sair()">Sair</button>
     </div>
@@ -217,7 +228,7 @@
   <!-- VISÃO 1: DASHBOARD -->
   <div id="viewDashboard">
     <div class="dash-grid">
-      <div class="dash-card glass"><h3>Atenção Imediata (Vencidos / <30 dias)</h3><div class="alert-list" id="listaCriticos"></div></div>
+      <div class="dash-card glass"><h3>Atenção Imediata (Vencidos / &lt;30 dias)</h3><div class="alert-list" id="listaCriticos"></div></div>
       <div class="dash-card glass"><h3>Radar de Gargalos (Localização Atual)</h3><div class="chart-box"><canvas id="chartGargalos"></canvas></div></div>
       <div class="dash-card glass"><h3>Carga de Trabalho (Resp. SECOMSE)</h3><div class="chart-box"><canvas id="chartEquipe"></canvas></div></div>
       <div class="dash-card glass"><h3>Vencimentos (Próximos 6 meses)</h3><div class="chart-box"><canvas id="chartVencimentos"></canvas></div></div>
@@ -364,8 +375,92 @@
   </div>
 </div>
 
+<!-- MODAL DE IMPORTAÇÃO EM LOTE DO SEI -->
+<div class="modal-bg" id="modalImportBg">
+  <div class="modal" style="max-width: 1060px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem;">
+      <div>
+        <h2 style="margin:0; color:var(--primary); font-size:1.28rem">Importar Processos do SEI em Lote</h2>
+        <p style="margin:0.2rem 0 0; font-size:0.82rem; color:var(--muted)">
+          No SEI, abra <b>Controle de Processos</b> ou <b>Acompanhamento Especial</b>, selecione a tela (<b>Ctrl + A</b>), copie (<b>Ctrl + C</b>) e cole abaixo.
+        </p>
+      </div>
+    </div>
+
+    <div class="form-grid" style="grid-template-columns: repeat(3, 1fr); margin-bottom:0.8rem;">
+      <div class="field">
+        <label>Área / Aba de Destino</label>
+        <select id="imp_Area"></select>
+      </div>
+      <div class="field">
+        <label>Etapa Kanban Inicial</label>
+        <select id="imp_Etapa">
+          <option value="Entrada / Triagem">Entrada / Triagem</option>
+          <option value="Instrução (DFD/ETP/TR)">Instrução (DFD/ETP/TR)</option>
+          <option value="Pesquisa de Preços">Pesquisa de Preços</option>
+          <option value="Orçamento (SEFIN)">Orçamento (SEFIN)</option>
+          <option value="Contratação / Licitação">Contratação / Licitação</option>
+          <option value="Empenho / Entrega">Empenho / Entrega</option>
+          <option value="Aguardando Terceiros">Aguardando Terceiros</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Localização Atual</label>
+        <select id="imp_Local">
+          <option value="SECOMSE">SECOMSE</option>
+          <option value="SEFIN">SEFIN</option>
+          <option value="SEAFIN">SEAFIN</option>
+          <option value="EMPRESA">EMPRESA</option>
+          <option value="JURIDICO">JURÍDICO</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Cole aqui o conteúdo copiado da tela do SEI (Ctrl + V)</label>
+      <textarea id="imp_RawText" rows="5" placeholder="Exemplo: 015.00012345/2026-89 (joao.silva) Contratos: Gestão e Fiscalização - Aquisição de mobiliário escolar..."></textarea>
+    </div>
+
+    <div style="display:flex; gap:0.6rem; align-items:center; margin-top:0.7rem; flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="analisarTextoSEI()">Analisar Texto Colado</button>
+      <button class="btn btn-outline" onclick="limparImportacao()">Limpar</button>
+      <label style="display:inline-flex; align-items:center; gap:0.4rem; font-size:0.8rem; color:var(--muted); margin-left:auto; cursor:pointer;">
+        <input type="checkbox" id="imp_IgnorarDup" checked onchange="renderPreviewImportacao()">
+        Pular processos já cadastrados no painel
+      </label>
+    </div>
+
+    <div id="imp_PreviewSec" style="display:none; margin-top:1rem;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+        <strong style="font-size:0.86rem; color:var(--primary)">Pré-visualização (edite qualquer campo antes de confirmar):</strong>
+        <div id="imp_ResumoBadges" style="display:flex; gap:0.45rem;"></div>
+      </div>
+      <div class="import-preview-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:36px"><input type="checkbox" id="imp_CheckAll" checked onchange="toggleTodosImportacao(this.checked)"></th>
+              <th style="width:92px">Status</th>
+              <th style="width:185px">Nº Processo SEI</th>
+              <th>Objeto / Especificação</th>
+              <th style="width:165px">Resp. SECOMSE</th>
+              <th style="width:200px">Informação / Tipo</th>
+            </tr>
+          </thead>
+          <tbody id="imp_PreviewBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="fecharModalImportacao()">Cancelar</button>
+      <button class="btn btn-primary" id="btnConfirmarImport" style="display:none" onclick="confirmarImportacaoLote()">Importar Processos</button>
+    </div>
+  </div>
+</div>
+
 <script>
-  const API_URL = 'https://script.google.com/macros/s/AKfycbwyTlrqm8QcH_7ZikcHka2LJwgNz2D29yu14Wnjv8iGbX4NNsgW3LpeJHcmgfvwvd6z/exec'; // <-- COLE SUA URL /exec AQUI
+  const API_URL = 'https://script.google.com/macros/s/AKfycbwyTlrqm8QcH_7ZikcHka2LJwgNz2D29yu14Wnjv8iGbX4NNsgW3LpeJHcmgfvwvd6z/exec';
   const ETAPAS_KANBAN = [
     'Entrada / Triagem', 'Instrução (DFD/ETP/TR)', 'Pesquisa de Preços',
     'Orçamento (SEFIN)', 'Contratação / Licitação', 'Empenho / Entrega',
@@ -398,7 +493,10 @@
         document.getElementById('loginScreen').style.display = 'none';
         document.getElementById('appScreen').style.display = 'block';
         document.getElementById('userInfo').textContent = `${currentUser.nome} (${currentUser.perfil})`;
-        if (currentUser.perfil === 'CHEFIA') document.getElementById('btnNovo').style.display = 'none';
+        if (currentUser.perfil === 'CHEFIA') {
+          document.getElementById('btnNovo').style.display = 'none';
+          document.getElementById('btnImportar').style.display = 'none';
+        }
         carregarDados();
       } else document.getElementById('loginMsg').textContent = res.message;
     } catch (e) { document.getElementById('loginMsg').textContent = 'Erro de conexão com o Apps Script.'; }
@@ -691,12 +789,10 @@
     empty.style.display = 'none';
     svg.style.display = 'block';
 
-    // Mapeia cada ID_Processo único para um índice de cor (0 a 7)
     const uniqueProcIds = [...new Set(lista.map(t => String(t.ID_Processo)))];
     const colorMap = {};
     uniqueProcIds.forEach((pid, idx) => { colorMap[pid] = idx % GANTT_DOT_COLORS.length; });
 
-    // Renderiza legenda de cores acima do Gantt
     legendEl.innerHTML = uniqueProcIds.map(pid => {
       const p = processos.find(x => String(x.ID) === pid);
       const colorIdx = colorMap[pid];
@@ -891,6 +987,201 @@
     if (!confirm('Deseja realmente excluir este processo e seu cronograma?')) return;
     const res = await api({ action: 'deleteProcess', id });
     if (res.success) { fecharModal(); carregarDados(); }
+  }
+
+  // ==================== IMPORTAÇÃO EM LOTE DO SEI ====================
+  let importPreviewList = [];
+
+  function abrirModalImportacao() {
+    if (currentUser.perfil === 'CHEFIA') return;
+    const selArea = document.getElementById('imp_Area');
+    selArea.innerHTML = abas.map(a => `<option value="${a.id}">${a.nome}</option>`).join('');
+    const abaSei = abas.find(a => a.id === 'sei');
+    if (abaSei) selArea.value = 'sei';
+    else if (abaAtiva !== 'TODAS') selArea.value = abaAtiva;
+
+    limparImportacao();
+    document.getElementById('modalImportBg').style.display = 'flex';
+  }
+
+  function fecharModalImportacao() {
+    document.getElementById('modalImportBg').style.display = 'none';
+  }
+
+  function limparImportacao() {
+    document.getElementById('imp_RawText').value = '';
+    document.getElementById('imp_PreviewSec').style.display = 'none';
+    document.getElementById('btnConfirmarImport').style.display = 'none';
+    importPreviewList = [];
+  }
+
+  function normalizarSeiFront(s) {
+    return String(s || '').replace(/\s+/g, '').trim().toUpperCase();
+  }
+
+  function analisarTextoSEI() {
+    const raw = document.getElementById('imp_RawText').value || '';
+    if (!raw.trim()) return alert('Cole primeiro o texto copiado da tela do SEI.');
+
+    const seiRegex = /\b(\d{3}\.\d{5,9}\/\d{4}-\d{2}|\d{5}\.\d{6}\/\d{4}-\d{2})\b/g;
+    const matches = [...raw.matchAll(seiRegex)];
+
+    if (!matches.length) {
+      return alert('Nenhum número de processo SEI válido (ex.: 015.00012345/2026-89) foi encontrado no texto colado.');
+    }
+
+    const existentes = new Set(processos.map(p => normalizarSeiFront(p.SEI)));
+    const vistosNoTexto = new Set();
+
+    const ruidoSEI = /^(controle de processos|recebidos|gerados|visualiza[cç][aã]o (detalhada|resumida)|atribuir processo|enviar processo|atualizar andamento|acompanhamento especial|incluir em bloco|concluir processo|anota[cç][oõ]es|marcador|consultar andamento|alterar ordem|pesquisar|processos|tipo|especifica[cç][aã]o|atribu[ií][cç][aã]o|grupo|controle|p[aá]gina \d+.*|\d+ registros?.*)$/i;
+
+    importPreviewList = [];
+
+    for (let i = 0; i < matches.length; i++) {
+      const seiNum = matches[i][0].trim();
+      const seiNorm = normalizarSeiFront(seiNum);
+      if (vistosNoTexto.has(seiNorm)) continue;
+      vistosNoTexto.add(seiNorm);
+
+      const startIdx = matches[i].index + seiNum.length;
+      const endIdx = (i + 1 < matches.length) ? matches[i + 1].index : raw.length;
+      const trecho = raw.slice(startIdx, endIdx);
+
+      let responsavel = '';
+      const respMatch = trecho.match(/\(([a-zA-Z0-9._-]{3,40})\)/);
+      if (respMatch && !/^\d+$/.test(respMatch[1])) {
+        responsavel = respMatch[1];
+      }
+
+      const partes = trecho
+        .replace(/\([a-zA-Z0-9._-]{3,40}\)/g, ' ')
+        .split(/[\t\r\n]+/)
+        .map(s => s.replace(/\s+/g, ' ').trim())
+        .filter(s => s.length > 2 && !ruidoSEI.test(s) && !/^\d{2}\/\d{2}\/\d{4}$/.test(s));
+
+      let objeto = '';
+      let info = '';
+
+      if (partes.length >= 2) {
+        if (partes[0].includes(':') && partes[1].length > 4) {
+          objeto = partes[1];
+          info = [partes[0], ...partes.slice(2)].join(' | ');
+        } else {
+          objeto = partes[0];
+          info = partes.slice(1).join(' | ');
+        }
+      } else if (partes.length === 1) {
+        objeto = partes[0];
+      } else {
+        objeto = 'Processo importado do SEI (complementar objeto)';
+      }
+
+      const jaExiste = existentes.has(seiNorm);
+      importPreviewList.push({
+        selecionado: !jaExiste,
+        jaExiste,
+        SEI: seiNum,
+        Objeto: objeto.slice(0, 240),
+        Responsavel_SECOMSE: responsavel,
+        Informacao: info.slice(0, 240)
+      });
+    }
+
+    document.getElementById('imp_PreviewSec').style.display = 'block';
+    document.getElementById('btnConfirmarImport').style.display = 'inline-block';
+    renderPreviewImportacao();
+  }
+
+  function renderPreviewImportacao() {
+    const ignorarDup = document.getElementById('imp_IgnorarDup').checked;
+    const tbody = document.getElementById('imp_PreviewBody');
+
+    let novosCount = 0;
+    let dupCount = 0;
+
+    tbody.innerHTML = importPreviewList.map((item, idx) => {
+      if (item.jaExiste) {
+        dupCount++;
+        if (ignorarDup) item.selecionado = false;
+      } else {
+        novosCount++;
+      }
+
+      const disabledAttr = (item.jaExiste && ignorarDup) ? 'disabled' : '';
+      const badge = item.jaExiste
+        ? '<span class="badge b-warn">Já existe</span>'
+        : '<span class="badge b-ok">Novo</span>';
+
+      return `<tr class="${item.jaExiste ? 'row-dup' : ''}">
+        <td><input type="checkbox" ${item.selecionado ? 'checked' : ''} ${disabledAttr} onchange="importPreviewList[${idx}].selecionado=this.checked; atualizarContadorImportacao()"></td>
+        <td>${badge}</td>
+        <td><input type="text" class="tabular" value="${String(item.SEI || '').replace(/"/g, '&quot;')}" onchange="importPreviewList[${idx}].SEI=this.value"></td>
+        <td><input type="text" value="${String(item.Objeto || '').replace(/"/g, '&quot;')}" onchange="importPreviewList[${idx}].Objeto=this.value"></td>
+        <td><input type="text" value="${String(item.Responsavel_SECOMSE || '').replace(/"/g, '&quot;')}" onchange="importPreviewList[${idx}].Responsavel_SECOMSE=this.value"></td>
+        <td><input type="text" value="${String(item.Informacao || '').replace(/"/g, '&quot;')}" onchange="importPreviewList[${idx}].Informacao=this.value"></td>
+      </tr>`;
+    }).join('');
+
+    document.getElementById('imp_ResumoBadges').innerHTML = `
+      <span class="badge b-neutral tabular">${importPreviewList.length} identificados</span>
+      <span class="badge b-ok tabular">${novosCount} novos</span>
+      <span class="badge b-warn tabular">${dupCount} já cadastrados</span>
+    `;
+    atualizarContadorImportacao();
+  }
+
+  function toggleTodosImportacao(checked) {
+    const ignorarDup = document.getElementById('imp_IgnorarDup').checked;
+    importPreviewList.forEach(item => {
+      if (item.jaExiste && ignorarDup) item.selecionado = false;
+      else item.selecionado = checked;
+    });
+    renderPreviewImportacao();
+  }
+
+  function atualizarContadorImportacao() {
+    const qtd = importPreviewList.filter(x => x.selecionado).length;
+    const btn = document.getElementById('btnConfirmarImport');
+    btn.textContent = `Importar ${qtd} Processo${qtd === 1 ? '' : 's'}`;
+    btn.disabled = qtd === 0;
+  }
+
+  async function confirmarImportacaoLote() {
+    const selecionados = importPreviewList.filter(x => x.selecionado);
+    if (!selecionados.length) return alert('Selecione ao menos um processo novo para importar.');
+
+    const area = document.getElementById('imp_Area').value;
+    const etapa = document.getElementById('imp_Etapa').value;
+    const local = document.getElementById('imp_Local').value;
+
+    const payloadItems = selecionados.map(x => ({
+      Area: area,
+      SEI: x.SEI,
+      Objeto: x.Objeto,
+      Responsavel_SECOMSE: x.Responsavel_SECOMSE,
+      Etapa_Kanban: etapa,
+      Status_Local: local,
+      Informacao: x.Informacao
+    }));
+
+    const btn = document.getElementById('btnConfirmarImport');
+    btn.disabled = true;
+    btn.textContent = 'Importando...';
+
+    try {
+      const res = await api({ action: 'importBatch', items: payloadItems, user: currentUser });
+      if (res.success) {
+        alert(`Importação concluída!\n• ${res.importados} processo(s) cadastrado(s)\n• ${res.ignorados} duplicado(s) ignorado(s)`);
+        fecharModalImportacao();
+        carregarDados();
+      } else {
+        alert('Erro na importação: ' + res.message);
+        atualizarContadorImportacao();
+      }
+    } catch (e) {
+      alert('Falha de comunicação com o Apps Script.');
+      atualizarContadorImportacao();
+    }
   }
 </script>
 </body>
