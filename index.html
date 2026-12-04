@@ -147,7 +147,7 @@
 
     /* BADGES & BOTÕES */
     .badge { display: inline-block; padding: 0.2rem 0.55rem; border-radius: 99px; font-size: 0.71rem; font-weight: 600; }
-    .b-ok { background: #dcfce7; color: #166534; } .b-warn { background: #fef3c7; color: #92400e; } .b-err { background: #fee2e2; color: #991b1b; } .b-neutral { background: rgba(15, 41, 66, 0.08); color: #334155; }
+    .b-ok { background: #dcfce7; color: #166534; } .b-warn { background: #fef3c7; color: #92400e; } .b-err { background: #fee2e2; color: #991b1b; } .b-info { background: #dbeafe; color: #1e40af; } .b-neutral { background: rgba(15, 41, 66, 0.08); color: #334155; }
     .btn { padding: 0.52rem 1rem; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 0.83rem; transition: 0.2s; }
     .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 4px 12px rgba(0, 113, 227, 0.25); }
     .btn-primary:hover { background: var(--accent-hover); }
@@ -158,7 +158,7 @@
 
     /* MODAL */
     .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(8px); align-items: center; justify-content: center; z-index: 100; padding: 1rem; }
-    .modal { background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(24px); border: 1px solid #fff; border-radius: 22px; width: 100%; max-width: 880px; max-height: 92vh; overflow-y: auto; padding: 1.65rem; box-shadow: 0 24px 60px rgba(15, 41, 66, 0.25); }
+    .modal { background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(24px); border: 1px solid #fff; border-radius: 22px; width: 100%; max-width: 900px; max-height: 92vh; overflow-y: auto; padding: 1.65rem; box-shadow: 0 24px 60px rgba(15, 41, 66, 0.25); }
     .modal-tabs { display: flex; gap: 0.5rem; margin: 1rem 0; border-bottom: 1px solid rgba(15, 41, 66, 0.1); padding-bottom: 0.6rem; }
     .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem; }
     .full { grid-column: 1 / -1; }
@@ -166,18 +166,31 @@
     .field input, .field select, .field textarea { width: 100%; }
     .modal-footer { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem; }
 
+    /* EXTRATOR INTELIGENTE NO MODAL */
+    .extractor-box {
+      background: rgba(0, 113, 227, 0.05);
+      border: 1px dashed rgba(0, 113, 227, 0.35);
+      border-radius: 14px;
+      padding: 0.8rem 1rem;
+      margin-bottom: 1rem;
+    }
+    .extractor-header {
+      display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+      font-size: 0.82rem; font-weight: 600; color: var(--primary);
+    }
+
     /* SUBTAREFAS NO MODAL */
     .eap-toolbar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.9rem; align-items: center; }
     .task-row { display: grid; grid-template-columns: 2fr 1.1fr 1fr 1fr 0.7fr 1.1fr auto; gap: 0.45rem; align-items: center; margin-bottom: 0.5rem; background: rgba(15, 41, 66, 0.03); padding: 0.5rem; border-radius: 10px; }
     .task-row input, .task-row select { padding: 0.4rem 0.5rem; font-size: 0.78rem; width: 100%; }
 
     /* IMPORTAÇÃO EM LOTE */
-    .import-preview-wrap { max-height: 330px; overflow-y: auto; border: 1px solid rgba(15, 41, 66, 0.12); border-radius: 12px; margin-top: 0.75rem; background: #fff; }
-    .import-preview-wrap table { font-size: 0.78rem; }
-    .import-preview-wrap th { position: sticky; top: 0; z-index: 2; padding: 0.6rem 0.65rem; }
-    .import-preview-wrap td { padding: 0.45rem 0.55rem; vertical-align: middle; }
-    .import-preview-wrap input[type="text"] { padding: 0.35rem 0.5rem; font-size: 0.78rem; width: 100%; }
-    .row-dup { opacity: 0.58; background: rgba(254, 243, 199, 0.35); }
+    .import-preview-wrap { max-height: 340px; overflow-y: auto; border: 1px solid rgba(15, 41, 66, 0.12); border-radius: 12px; margin-top: 0.75rem; background: #fff; }
+    .import-preview-wrap table { font-size: 0.76rem; }
+    .import-preview-wrap th { position: sticky; top: 0; z-index: 2; padding: 0.55rem 0.5rem; }
+    .import-preview-wrap td { padding: 0.4rem 0.45rem; vertical-align: middle; }
+    .import-preview-wrap input[type="text"], .import-preview-wrap input[type="date"], .import-preview-wrap select { padding: 0.32rem 0.42rem; font-size: 0.75rem; width: 100%; }
+    .row-upd { background: rgba(219, 234, 254, 0.32); }
 
     @media (max-width: 768px) { .form-grid, .task-row { grid-template-columns: 1fr; } }
   </style>
@@ -208,7 +221,7 @@
     </div>
     <div class="header-actions">
       <span id="userInfo" style="font-size:0.8rem; color:var(--muted); font-weight:500;"></span>
-      <button class="btn btn-outline" id="btnImportar" onclick="abrirModalImportacao()">Importar do SEI</button>
+      <button class="btn btn-outline" id="btnImportar" onclick="abrirModalImportacao()">Importar / Atualizar do SEI</button>
       <button class="btn btn-primary" id="btnNovo" onclick="abrirModal()">+ Novo Processo</button>
       <button class="btn btn-outline" onclick="sair()">Sair</button>
     </div>
@@ -313,6 +326,22 @@
 
     <!-- ABA 1 DO MODAL: DADOS -->
     <div id="modalSecDados">
+      <!-- EXTRATOR INTELIGENTE -->
+      <div class="extractor-box" id="extractorBox">
+        <div class="extractor-header" onclick="toggleExtratorModal()">
+          <span>⚡ Preencher automaticamente colando texto do SEI, Contrato, Apostila ou DOE</span>
+          <span id="extractorToggleIcon" style="font-size:0.75rem; color:var(--accent)">▼ Abrir</span>
+        </div>
+        <div id="extractorBody" style="display:none; margin-top:0.65rem;">
+          <textarea id="f_RawExtractor" rows="3" style="width:100%; font-size:0.8rem;" placeholder="Cole aqui a tela resumo do processo no SEI (ex.: Especificação, Anotações, Processo aberto na unidade...) ou o texto de um Contrato / Apostila / Publicação no DOE..."></textarea>
+          <div style="display:flex; gap:0.5rem; align-items:center; margin-top:0.5rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-primary" onclick="extrairDadosTextoModal()">Extrair e Preencher Campos</button>
+            <button type="button" class="btn btn-sm btn-outline" onclick="document.getElementById('f_RawExtractor').value=''; document.getElementById('extractorFeedback').textContent='';">Limpar</button>
+            <span id="extractorFeedback" style="font-size:0.76rem; color:var(--success); font-weight:600;"></span>
+          </div>
+        </div>
+      </div>
+
       <div class="form-grid">
         <div class="field"><label>Área / Aba *</label><select id="f_Area"></select></div>
         <div class="field"><label>Nº Processo SEI *</label><input type="text" class="tabular" id="f_SEI" placeholder="015.00000000/2026-00"></div>
@@ -375,25 +404,25 @@
   </div>
 </div>
 
-<!-- MODAL DE IMPORTAÇÃO EM LOTE DO SEI -->
+<!-- MODAL DE IMPORTAÇÃO / ATUALIZAÇÃO EM LOTE DO SEI -->
 <div class="modal-bg" id="modalImportBg">
-  <div class="modal" style="max-width: 1060px;">
+  <div class="modal" style="max-width: 1220px;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem;">
       <div>
-        <h2 style="margin:0; color:var(--primary); font-size:1.28rem">Importar Processos do SEI em Lote</h2>
+        <h2 style="margin:0; color:var(--primary); font-size:1.28rem">Importar ou Atualizar Processos do SEI em Lote</h2>
         <p style="margin:0.2rem 0 0; font-size:0.82rem; color:var(--muted)">
-          No SEI, abra <b>Controle de Processos</b> ou <b>Acompanhamento Especial</b>, selecione a tela (<b>Ctrl + A</b>), copie (<b>Ctrl + C</b>) e cole abaixo.
+          No SEI, clique em <b>Visualização detalhada</b> no <i>Controle de Processos</i> (ou abra <i>Acompanhamento Especial</i>), selecione tudo (<b>Ctrl + A</b>), copie (<b>Ctrl + C</b>) e cole abaixo.
         </p>
       </div>
     </div>
 
     <div class="form-grid" style="grid-template-columns: repeat(3, 1fr); margin-bottom:0.8rem;">
       <div class="field">
-        <label>Área / Aba de Destino</label>
+        <label>Área / Aba (para novos processos)</label>
         <select id="imp_Area"></select>
       </div>
       <div class="field">
-        <label>Etapa Kanban Inicial</label>
+        <label>Etapa Kanban (para novos processos)</label>
         <select id="imp_Etapa">
           <option value="Entrada / Triagem">Entrada / Triagem</option>
           <option value="Instrução (DFD/ETP/TR)">Instrução (DFD/ETP/TR)</option>
@@ -405,7 +434,7 @@
         </select>
       </div>
       <div class="field">
-        <label>Localização Atual</label>
+        <label>Localização Padrão (quando não detectada no texto)</label>
         <select id="imp_Local">
           <option value="SECOMSE">SECOMSE</option>
           <option value="SEFIN">SEFIN</option>
@@ -418,33 +447,42 @@
 
     <div class="field">
       <label>Cole aqui o conteúdo copiado da tela do SEI (Ctrl + V)</label>
-      <textarea id="imp_RawText" rows="5" placeholder="Exemplo: 015.00012345/2026-89 (joao.silva) Contratos: Gestão e Fiscalização - Aquisição de mobiliário escolar..."></textarea>
+      <textarea id="imp_RawText" rows="5" placeholder="Cole aqui o texto copiado da Visualização Detalhada do SEI..."></textarea>
     </div>
 
-    <div style="display:flex; gap:0.6rem; align-items:center; margin-top:0.7rem; flex-wrap:wrap;">
+    <div style="display:flex; gap:0.8rem; align-items:center; margin-top:0.7rem; flex-wrap:wrap;">
       <button class="btn btn-primary" onclick="analisarTextoSEI()">Analisar Texto Colado</button>
       <button class="btn btn-outline" onclick="limparImportacao()">Limpar</button>
-      <label style="display:inline-flex; align-items:center; gap:0.4rem; font-size:0.8rem; color:var(--muted); margin-left:auto; cursor:pointer;">
-        <input type="checkbox" id="imp_IgnorarDup" checked onchange="renderPreviewImportacao()">
-        Pular processos já cadastrados no painel
-      </label>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-left:auto;">
+        <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; color:var(--primary); font-weight:600; cursor:pointer;">
+          <input type="checkbox" id="imp_AtualizarExistentes" checked onchange="renderPreviewImportacao()">
+          Atualizar processos já cadastrados (preencher dados novos)
+        </label>
+        <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.78rem; color:var(--muted); cursor:pointer;">
+          <input type="checkbox" id="imp_SobrescreverAreaEtapa">
+          Sobrescrever também Área e Etapa Kanban dos existentes
+        </label>
+      </div>
     </div>
 
     <div id="imp_PreviewSec" style="display:none; margin-top:1rem;">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
-        <strong style="font-size:0.86rem; color:var(--primary)">Pré-visualização (edite qualquer campo antes de confirmar):</strong>
+        <strong style="font-size:0.86rem; color:var(--primary)">Pré-visualização (edite qualquer célula antes de confirmar):</strong>
         <div id="imp_ResumoBadges" style="display:flex; gap:0.45rem;"></div>
       </div>
       <div class="import-preview-wrap">
         <table>
           <thead>
             <tr>
-              <th style="width:36px"><input type="checkbox" id="imp_CheckAll" checked onchange="toggleTodosImportacao(this.checked)"></th>
-              <th style="width:92px">Status</th>
-              <th style="width:185px">Nº Processo SEI</th>
+              <th style="width:32px"><input type="checkbox" id="imp_CheckAll" checked onchange="toggleTodosImportacao(this.checked)"></th>
+              <th style="width:82px">Ação</th>
+              <th style="width:168px">Nº Processo SEI</th>
               <th>Objeto / Especificação</th>
-              <th style="width:165px">Resp. SECOMSE</th>
-              <th style="width:200px">Informação / Tipo</th>
+              <th style="width:155px">Fornecedor (Anotação)</th>
+              <th style="width:125px">Resp. SEI</th>
+              <th style="width:128px">Prazo / Término</th>
+              <th style="width:118px">Local</th>
+              <th style="width:160px">Informação</th>
             </tr>
           </thead>
           <tbody id="imp_PreviewBody"></tbody>
@@ -454,7 +492,7 @@
 
     <div class="modal-footer">
       <button class="btn btn-outline" onclick="fecharModalImportacao()">Cancelar</button>
-      <button class="btn btn-primary" id="btnConfirmarImport" style="display:none" onclick="confirmarImportacaoLote()">Importar Processos</button>
+      <button class="btn btn-primary" id="btnConfirmarImport" style="display:none" onclick="confirmarImportacaoLote()">Processar Lote</button>
     </div>
   </div>
 </div>
@@ -838,7 +876,196 @@
     });
   }
 
-  // ==================== MODAL + SUBTAREFAS (EAP) ====================
+  // ==================== HELPERS DE EXTRAÇÃO INTELIGENTE (SEI / CONTRATO / DOE) ====================
+  function brDateToIso(br) {
+    const m = String(br || '').match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+    return m ? `${m[3]}-${m[2]}-${m[1]}` : '';
+  }
+
+  function parseMesAnoToIso(mesStr, anoStr, fimDoMes = false) {
+    const meses = {
+      'JAN': 1, 'JANEIRO': 1, 'FEV': 2, 'FEVEREIRO': 2, 'MAR': 3, 'MARCO': 3, 'MARÇO': 3,
+      'ABR': 4, 'ABRIL': 4, 'MAI': 5, 'MAIO': 5, 'JUN': 6, 'JUNHO': 6,
+      'JUL': 7, 'JULHO': 7, 'AGO': 8, 'AGOSTO': 8, 'SET': 9, 'SETEMBRO': 9,
+      'OUT': 10, 'OUTUBRO': 10, 'NOV': 11, 'NOVEMBRO': 11, 'DEZ': 12, 'DEZEMBRO': 12
+    };
+    let mes = parseInt(mesStr, 10);
+    if (isNaN(mes)) {
+      const k = String(mesStr || '').replace('.', '').trim().toUpperCase();
+      mes = meses[k];
+    }
+    const ano = parseInt(anoStr, 10);
+    if (!mes || !ano || mes < 1 || mes > 12) return '';
+    if (!fimDoMes) return `${ano}-${String(mes).padStart(2, '0')}-01`;
+    const ultimoDia = new Date(ano, mes, 0).getDate();
+    return `${ano}-${String(mes).padStart(2, '0')}-${String(ultimoDia).padStart(2, '0')}`;
+  }
+
+  function detectarSetorLocal(texto) {
+    const t = String(texto || '').toUpperCase();
+    if (/\bSEFIN\b/.test(t)) return 'SEFIN';
+    if (/\bSEAFIN\b/.test(t)) return 'SEAFIN';
+    if (/\b(JUR[IÍ]DICO|CONSULTORIA JUR[IÍ]DICA|PGE)\b/.test(t)) return 'JURIDICO';
+    if (/\b(AGUARDANDO EMPRESA|EMPRESA CONTRATADA|ENVIADO [ÀA] EMPRESA)\b/.test(t)) return 'EMPRESA';
+    if (/\b(ENCERRADO|CONCLU[IÍ]DO|ARQUIVADO)\b/.test(t)) return 'ENCERRADO';
+    if (/\bSECOMSE\b/.test(t)) return 'SECOMSE';
+    return '';
+  }
+
+  function extrairDatasTexto(texto) {
+    let inicio = '', termino = '';
+    const txt = String(texto || '');
+
+    // 1. Intervalo completo DD/MM/AAAA a DD/MM/AAAA
+    const rangeCompleto = txt.match(/(\d{2}\/\d{2}\/\d{4})\s*(?:a|at[ée]|-|–)\s*(\d{2}\/\d{2}\/\d{4})/i);
+    if (rangeCompleto) {
+      inicio = brDateToIso(rangeCompleto[1]);
+      termino = brDateToIso(rangeCompleto[2]);
+      return { inicio, termino };
+    }
+
+    // 2. Intervalo Mês/Ano (ex.: OUT.2024 a OUT.2025 ou 10/2024 a 10/2025)
+    const rangeMesAno = txt.match(/\b([A-Za-zÇç]{3,9}\.?|\d{2})[\/.](\d{4})\s*(?:a|at[ée]|-|–)\s*([A-Za-zÇç]{3,9}\.?|\d{2})[\/.](\d{4})\b/i);
+    if (rangeMesAno) {
+      inicio = parseMesAnoToIso(rangeMesAno[1], rangeMesAno[2], false);
+      termino = parseMesAnoToIso(rangeMesAno[3], rangeMesAno[4], true);
+      if (inicio && termino) return { inicio, termino };
+    }
+
+    // 3. Data específica de término/vigência/vencimento
+    const fimMatch = txt.match(/(?:vig[êe]ncia|t[ée]rmino|vencimento|venc\.?|prazo\s+final|at[ée])\s*[:\-]?\s*(\d{2}\/\d{2}\/\d{4})/i);
+    if (fimMatch) termino = brDateToIso(fimMatch[1]);
+
+    const iniMatch = txt.match(/(?:in[íi]cio|assinatura|a\s+partir\s+de)\s*[:\-]?\s*(\d{2}\/\d{2}\/\d{4})/i);
+    if (iniMatch) inicio = brDateToIso(iniMatch[1]);
+
+    return { inicio, termino };
+  }
+
+  // ==================== MODAL + EXTRATOR + SUBTAREFAS (EAP) ====================
+  function toggleExtratorModal() {
+    const body = document.getElementById('extractorBody');
+    const icon = document.getElementById('extractorToggleIcon');
+    const open = body.style.display === 'none';
+    body.style.display = open ? 'block' : 'none';
+    icon.textContent = open ? '▲ Fechar' : '▼ Abrir';
+  }
+
+  function extrairDadosTextoModal() {
+    const raw = document.getElementById('f_RawExtractor').value || '';
+    if (!raw.trim()) return alert('Cole primeiro o texto do SEI, Contrato, Apostila ou DOE.');
+
+    const preenchidos = [];
+
+    // 1. Número SEI
+    const seiMatch = raw.match(/\b(\d{3}\.\d{5,9}\/\d{4}-\d{2}|\d{5}\.\d{6}\/\d{4}-\d{2})\b/);
+    if (seiMatch && !document.getElementById('f_SEI').value.trim()) {
+      document.getElementById('f_SEI').value = seiMatch[1];
+      preenchidos.push('Nº SEI');
+    }
+
+    // 2. Objeto (Especificação: ou Objeto:)
+    const objMatch = raw.match(/(?:Especifica[cç][aã]o|Objeto)\s*:\s*([^\r\n]+)/i);
+    if (objMatch && objMatch[1].trim()) {
+      document.getElementById('f_Objeto').value = objMatch[1].trim();
+      preenchidos.push('Objeto');
+    }
+
+    // 3. Fornecedor (Anotações:, Contratada:, Fornecedor:, Empresa: ou Razão Social com LTDA/S.A.)
+    let forn = '';
+    const anotMatch = raw.match(/Anota[cç][oõ]es\s*:\s*[\r\n\s]*([^\r\n]+)/i);
+    if (anotMatch && anotMatch[1].trim() && !/^(SEDUC|Processos|Consultar)/i.test(anotMatch[1].trim())) {
+      forn = anotMatch[1].split(/\s+-\s+/)[0].trim();
+    }
+    if (!forn) {
+      const empMatch = raw.match(/(?:Contratada|Fornecedor|Empresa|Credor)\s*:\s*([^\r\n]+)/i);
+      if (empMatch) forn = empMatch[1].trim();
+    }
+    if (!forn) {
+      const razaoMatch = raw.match(/\b([A-ZÀ-Ú0-9][A-ZÀ-Ú0-9\s.&'-]{2,60}\b(?:LTDA|S\.?A\.?|ME|EPP|EIRELI))\b/);
+      if (razaoMatch) forn = razaoMatch[1].trim();
+    }
+    if (forn) {
+      document.getElementById('f_Fornecedor').value = forn;
+      preenchidos.push('Fornecedor');
+    }
+
+    // 4. Valor (R$)
+    const valores = [...raw.matchAll(/R\$\s*([\d.]+,\d{2})/gi)].map(m => ({
+      str: 'R$ ' + m[1],
+      num: parseFloat(m[1].replace(/\./g, '').replace(',', '.'))
+    })).filter(v => !isNaN(v.num));
+    if (valores.length) {
+      // Prioriza valor global/total se houver mais de um
+      const totalLabel = raw.match(/(?:valor\s+(?:total|global|anual|do\s+contrato)|total\s+geral)\s*[:\-]?\s*R\$\s*([\d.]+,\d{2})/i);
+      document.getElementById('f_Valor').value = totalLabel ? ('R$ ' + totalLabel[1]) : valores[0].str;
+      preenchidos.push('Valor');
+    }
+
+    // 5. Datas (Início e Término / Vigência)
+    const datas = extrairDatasTexto(raw);
+    if (datas.inicio) {
+      document.getElementById('f_Data_Inicio').value = datas.inicio;
+      preenchidos.push('Data Início');
+    }
+    if (datas.termino) {
+      document.getElementById('f_Data_Termino').value = datas.termino;
+      preenchidos.push('Data Término');
+    }
+
+    // 6. Responsável SECOMSE
+    const respMatch = raw.match(/atribu[ií]do\s+para\s+([a-zA-Z0-9._-]+)/i) || raw.match(/\(([a-zA-Z0-9._-]{3,35})\)/);
+    if (respMatch && respMatch[1]) {
+      document.getElementById('f_Responsavel_SECOMSE').value = respMatch[1].trim();
+      preenchidos.push('Responsável');
+    }
+
+    // 7. Gestor e Fiscal
+    const gestorMatch = raw.match(/Gestor(?:\s+do\s+Contrato)?\s*:\s*([^\r\n]+)/i);
+    if (gestorMatch) {
+      document.getElementById('f_Gestor').value = gestorMatch[1].trim();
+      preenchidos.push('Gestor');
+    }
+    const fiscalMatch = raw.match(/Fiscal(?:\s+do\s+Contrato)?\s*:\s*([^\r\n]+)/i);
+    if (fiscalMatch) {
+      document.getElementById('f_Fiscal').value = fiscalMatch[1].trim();
+      preenchidos.push('Fiscal');
+    }
+
+    // 8. Localização Atual (Setor)
+    const setor = detectarSetorLocal(raw);
+    if (setor) {
+      document.getElementById('f_Status_Local').value = setor;
+      preenchidos.push('Local (' + setor + ')');
+    }
+
+    // 9. Informação / Marcador / Tipo
+    const infoExtras = [];
+    const marcMatch = raw.match(/Marcador\s*:\s*[\r\n\s]*([^\r\n]+)/i);
+    if (marcMatch && marcMatch[1].trim() && marcMatch[1].trim() !== 'Marcador:') {
+      infoExtras.push('Marcador: ' + marcMatch[1].trim());
+    }
+    const tipoMatch = raw.match(/Tipo\s+do\s+Processo\s*:\s*[\r\n\s]*([^\r\n]+)/i);
+    if (tipoMatch && tipoMatch[1].trim()) {
+      infoExtras.push(tipoMatch[1].trim());
+    }
+    if (infoExtras.length) {
+      const atualInfo = document.getElementById('f_Informacao').value.trim();
+      const novoInfo = infoExtras.join(' | ');
+      if (!atualInfo.includes(novoInfo)) {
+        document.getElementById('f_Informacao').value = atualInfo ? `${atualInfo} | ${novoInfo}` : novoInfo;
+        preenchidos.push('Informação');
+      }
+    }
+
+    const fb = document.getElementById('extractorFeedback');
+    fb.textContent = preenchidos.length
+      ? `✓ Extraído: ${preenchidos.join(', ')}. Confira os campos abaixo e clique em Salvar Tudo.`
+      : 'Nenhum padrão reconhecido no texto colado.';
+    if (!preenchidos.length) fb.style.color = 'var(--warning)';
+    else fb.style.color = 'var(--success)';
+  }
+
   function mudarAbaModal(aba) {
     document.getElementById('modalSecDados').style.display = aba === 'dados' ? 'block' : 'none';
     document.getElementById('modalSecEap').style.display = aba === 'eap' ? 'block' : 'none';
@@ -867,6 +1094,11 @@
     document.getElementById('f_Restos_Pagar').value = p.Restos_Pagar || '';
     document.getElementById('f_Informacao').value = p.Informacao || '';
     document.getElementById('btnExcluir').style.display = (id && currentUser.perfil !== 'CHEFIA') ? 'block' : 'none';
+
+    document.getElementById('f_RawExtractor').value = '';
+    document.getElementById('extractorFeedback').textContent = '';
+    document.getElementById('extractorBody').style.display = 'none';
+    document.getElementById('extractorToggleIcon').textContent = '▼ Abrir';
 
     modalTasks = id ? JSON.parse(JSON.stringify(tarefas.filter(t => String(t.ID_Processo) === String(id)))) : [];
     renderModalTasks();
@@ -989,7 +1221,7 @@
     if (res.success) { fecharModal(); carregarDados(); }
   }
 
-  // ==================== IMPORTAÇÃO EM LOTE DO SEI ====================
+  // ==================== IMPORTAÇÃO / ATUALIZAÇÃO EM LOTE DO SEI ====================
   let importPreviewList = [];
 
   function abrirModalImportacao() {
@@ -1027,13 +1259,16 @@
     const matches = [...raw.matchAll(seiRegex)];
 
     if (!matches.length) {
-      return alert('Nenhum número de processo SEI válido (ex.: 015.00012345/2026-89) foi encontrado no texto colado.');
+      return alert('Nenhum número de processo SEI válido (ex.: 015.00287816/2023-64) foi encontrado no texto colado.');
     }
 
-    const existentes = new Set(processos.map(p => normalizarSeiFront(p.SEI)));
+    const existentesMap = new Map();
+    processos.forEach(p => {
+      if (p.SEI) existentesMap.set(normalizarSeiFront(p.SEI), p);
+    });
     const vistosNoTexto = new Set();
 
-    const ruidoSEI = /^(controle de processos|recebidos|gerados|visualiza[cç][aã]o (detalhada|resumida)|atribuir processo|enviar processo|atualizar andamento|acompanhamento especial|incluir em bloco|concluir processo|anota[cç][oõ]es|marcador|consultar andamento|alterar ordem|pesquisar|processos|tipo|especifica[cç][aã]o|atribu[ií][cç][aã]o|grupo|controle|p[aá]gina \d+.*|\d+ registros?.*)$/i;
+    const ruidoSEI = /^(controle de processos|recebidos|gerados|visualiza[cç][aã]o (detalhada|resumida)|atribuir processo|enviar processo|atualizar andamento|acompanhamento especial|incluir em bloco|concluir processo|anota[cç][oõ]es|marcador|consultar andamento|alterar ordem|pesquisar|processos|tipo|especifica[cç][aã]o|atribu[ií][cç][aã]o|interessados|grupo|controle|p[aá]gina \d+.*|\d+ registros?.*)$/i;
 
     importPreviewList = [];
 
@@ -1047,12 +1282,20 @@
       const endIdx = (i + 1 < matches.length) ? matches[i + 1].index : raw.length;
       const trecho = raw.slice(startIdx, endIdx);
 
+      // Responsável SEI: (nome.sobrenome) ou (100063305)
       let responsavel = '';
-      const respMatch = trecho.match(/\(([a-zA-Z0-9._-]{3,40})\)/);
-      if (respMatch && !/^\d+$/.test(respMatch[1])) {
+      const respMatch = trecho.match(/atribu[ií]do\s+para\s+([a-zA-Z0-9._-]+)/i) || trecho.match(/\(([a-zA-Z0-9._-]{3,40})\)/);
+      if (respMatch) {
         responsavel = respMatch[1];
       }
 
+      // Datas / Vigência detectadas no trecho
+      const datas = extrairDatasTexto(trecho);
+
+      // Setor / Local detectado no trecho
+      const setorDetectado = detectarSetorLocal(trecho);
+
+      // Separa linhas/colunas limpas
       const partes = trecho
         .replace(/\([a-zA-Z0-9._-]{3,40}\)/g, ' ')
         .split(/[\t\r\n]+/)
@@ -1060,30 +1303,47 @@
         .filter(s => s.length > 2 && !ruidoSEI.test(s) && !/^\d{2}\/\d{2}\/\d{4}$/.test(s));
 
       let objeto = '';
-      let info = '';
+      let fornecedor = '';
+      let infoParts = [];
 
-      if (partes.length >= 2) {
-        if (partes[0].includes(':') && partes[1].length > 4) {
-          objeto = partes[1];
-          info = [partes[0], ...partes.slice(2)].join(' | ');
+      partes.forEach(pt => {
+        if (/^Diretoria de Ensino/i.test(pt)) return; // Interessado institucional padrão SEDUC-SP
+        if (/^(Anota[cç][oõ]es|Fornecedor|Empresa)\s*:/i.test(pt)) {
+          fornecedor = pt.replace(/^(Anota[cç][oõ]es|Fornecedor|Empresa)\s*:\s*/i, '').split(/\s+-\s+/)[0].trim();
+        } else if (!fornecedor && /^[A-ZÀ-Ú0-9][A-ZÀ-Ú0-9\s.&'-]{2,45}\s+-\s+[A-ZÀ-Ú\s]{3,35}$/.test(pt)) {
+          // Padrão usado na seção: "KERSIS - IMPRESSORA"
+          fornecedor = pt.split(/\s+-\s+/)[0].trim();
+          infoParts.push(pt);
+        } else if (!fornecedor && /\b(LTDA|S\.?A\.?|ME|EPP|EIRELI)\b/i.test(pt) && pt.length < 75) {
+          fornecedor = pt;
+        } else if (!objeto) {
+          if (pt.includes(':') && pt.split(':')[0].length < 30) {
+            infoParts.push(pt);
+          } else {
+            objeto = pt;
+          }
         } else {
-          objeto = partes[0];
-          info = partes.slice(1).join(' | ');
+          infoParts.push(pt);
         }
-      } else if (partes.length === 1) {
-        objeto = partes[0];
-      } else {
-        objeto = 'Processo importado do SEI (complementar objeto)';
+      });
+
+      if (!objeto && infoParts.length) {
+        objeto = infoParts.shift();
       }
 
-      const jaExiste = existentes.has(seiNorm);
+      const existente = existentesMap.get(seiNorm);
+      const jaExiste = Boolean(existente);
+
       importPreviewList.push({
-        selecionado: !jaExiste,
+        selecionado: true,
         jaExiste,
         SEI: seiNum,
-        Objeto: objeto.slice(0, 240),
-        Responsavel_SECOMSE: responsavel,
-        Informacao: info.slice(0, 240)
+        Objeto: (objeto || (existente ? existente.Objeto : 'Processo importado do SEI')).slice(0, 240),
+        Fornecedor: (fornecedor || (existente ? existente.Fornecedor || '' : '')).slice(0, 140),
+        Responsavel_SECOMSE: (responsavel || (existente ? existente.Responsavel_SECOMSE || '' : '')).slice(0, 80),
+        Data_Termino: datas.termino || (existente ? String(existente.Data_Termino || '').split('T')[0] : ''),
+        Status_Local: setorDetectado || (existente ? existente.Status_Local || '' : ''),
+        Informacao: infoParts.join(' | ').slice(0, 240)
       });
     }
 
@@ -1093,47 +1353,58 @@
   }
 
   function renderPreviewImportacao() {
-    const ignorarDup = document.getElementById('imp_IgnorarDup').checked;
+    const atualizarExist = document.getElementById('imp_AtualizarExistentes').checked;
     const tbody = document.getElementById('imp_PreviewBody');
 
     let novosCount = 0;
-    let dupCount = 0;
+    let updCount = 0;
 
     tbody.innerHTML = importPreviewList.map((item, idx) => {
       if (item.jaExiste) {
-        dupCount++;
-        if (ignorarDup) item.selecionado = false;
+        updCount++;
+        if (!atualizarExist) item.selecionado = false;
       } else {
         novosCount++;
       }
 
-      const disabledAttr = (item.jaExiste && ignorarDup) ? 'disabled' : '';
+      const disabledAttr = (item.jaExiste && !atualizarExist) ? 'disabled' : '';
       const badge = item.jaExiste
-        ? '<span class="badge b-warn">Já existe</span>'
+        ? '<span class="badge b-info">Atualizar</span>'
         : '<span class="badge b-ok">Novo</span>';
 
-      return `<tr class="${item.jaExiste ? 'row-dup' : ''}">
+      const esc = (v) => String(v || '').replace(/"/g, '&quot;');
+      const locais = ['SECOMSE', 'SEFIN', 'SEAFIN', 'EMPRESA', 'JURIDICO', 'ENCERRADO'];
+
+      return `<tr class="${item.jaExiste ? 'row-upd' : ''}">
         <td><input type="checkbox" ${item.selecionado ? 'checked' : ''} ${disabledAttr} onchange="importPreviewList[${idx}].selecionado=this.checked; atualizarContadorImportacao()"></td>
         <td>${badge}</td>
-        <td><input type="text" class="tabular" value="${String(item.SEI || '').replace(/"/g, '&quot;')}" onchange="importPreviewList[${idx}].SEI=this.value"></td>
-        <td><input type="text" value="${String(item.Objeto || '').replace(/"/g, '&quot;')}" onchange="importPreviewList[${idx}].Objeto=this.value"></td>
-        <td><input type="text" value="${String(item.Responsavel_SECOMSE || '').replace(/"/g, '&quot;')}" onchange="importPreviewList[${idx}].Responsavel_SECOMSE=this.value"></td>
-        <td><input type="text" value="${String(item.Informacao || '').replace(/"/g, '&quot;')}" onchange="importPreviewList[${idx}].Informacao=this.value"></td>
+        <td><input type="text" class="tabular" value="${esc(item.SEI)}" onchange="importPreviewList[${idx}].SEI=this.value"></td>
+        <td><input type="text" value="${esc(item.Objeto)}" onchange="importPreviewList[${idx}].Objeto=this.value"></td>
+        <td><input type="text" value="${esc(item.Fornecedor)}" placeholder="Fornecedor" onchange="importPreviewList[${idx}].Fornecedor=this.value"></td>
+        <td><input type="text" value="${esc(item.Responsavel_SECOMSE)}" placeholder="Resp." onchange="importPreviewList[${idx}].Responsavel_SECOMSE=this.value"></td>
+        <td><input type="date" value="${esc(item.Data_Termino)}" onchange="importPreviewList[${idx}].Data_Termino=this.value"></td>
+        <td>
+          <select onchange="importPreviewList[${idx}].Status_Local=this.value">
+            <option value="" ${!item.Status_Local ? 'selected' : ''}>Padrão</option>
+            ${locais.map(l => `<option value="${l}" ${item.Status_Local === l ? 'selected' : ''}>${l}</option>`).join('')}
+          </select>
+        </td>
+        <td><input type="text" value="${esc(item.Informacao)}" placeholder="Obs./Marcador" onchange="importPreviewList[${idx}].Informacao=this.value"></td>
       </tr>`;
     }).join('');
 
     document.getElementById('imp_ResumoBadges').innerHTML = `
       <span class="badge b-neutral tabular">${importPreviewList.length} identificados</span>
       <span class="badge b-ok tabular">${novosCount} novos</span>
-      <span class="badge b-warn tabular">${dupCount} já cadastrados</span>
+      <span class="badge b-info tabular">${updCount} já no painel</span>
     `;
     atualizarContadorImportacao();
   }
 
   function toggleTodosImportacao(checked) {
-    const ignorarDup = document.getElementById('imp_IgnorarDup').checked;
+    const atualizarExist = document.getElementById('imp_AtualizarExistentes').checked;
     importPreviewList.forEach(item => {
-      if (item.jaExiste && ignorarDup) item.selecionado = false;
+      if (item.jaExiste && !atualizarExist) item.selecionado = false;
       else item.selecionado = checked;
     });
     renderPreviewImportacao();
@@ -1142,40 +1413,50 @@
   function atualizarContadorImportacao() {
     const qtd = importPreviewList.filter(x => x.selecionado).length;
     const btn = document.getElementById('btnConfirmarImport');
-    btn.textContent = `Importar ${qtd} Processo${qtd === 1 ? '' : 's'}`;
+    btn.textContent = `Processar ${qtd} Processo${qtd === 1 ? '' : 's'}`;
     btn.disabled = qtd === 0;
   }
 
   async function confirmarImportacaoLote() {
     const selecionados = importPreviewList.filter(x => x.selecionado);
-    if (!selecionados.length) return alert('Selecione ao menos um processo novo para importar.');
+    if (!selecionados.length) return alert('Selecione ao menos um processo para processar.');
 
     const area = document.getElementById('imp_Area').value;
     const etapa = document.getElementById('imp_Etapa').value;
-    const local = document.getElementById('imp_Local').value;
+    const defaultLocal = document.getElementById('imp_Local').value;
+    const atualizarExistentes = document.getElementById('imp_AtualizarExistentes').checked;
+    const atualizarAreaEtapa = document.getElementById('imp_SobrescreverAreaEtapa').checked;
 
     const payloadItems = selecionados.map(x => ({
       Area: area,
       SEI: x.SEI,
       Objeto: x.Objeto,
+      Fornecedor: x.Fornecedor,
       Responsavel_SECOMSE: x.Responsavel_SECOMSE,
+      Data_Termino: x.Data_Termino,
       Etapa_Kanban: etapa,
-      Status_Local: local,
+      Status_Local: x.Status_Local,
+      Default_Local: defaultLocal,
       Informacao: x.Informacao
     }));
 
     const btn = document.getElementById('btnConfirmarImport');
     btn.disabled = true;
-    btn.textContent = 'Importando...';
+    btn.textContent = 'Processando lote...';
 
     try {
-      const res = await api({ action: 'importBatch', items: payloadItems, user: currentUser });
+      const res = await api({
+        action: 'importBatch',
+        items: payloadItems,
+        user: currentUser,
+        options: { atualizarExistentes, atualizarAreaEtapa }
+      });
       if (res.success) {
-        alert(`Importação concluída!\n• ${res.importados} processo(s) cadastrado(s)\n• ${res.ignorados} duplicado(s) ignorado(s)`);
+        alert(`Processamento concluído!\n• ${res.importados} novo(s) cadastrado(s)\n• ${res.atualizados} existente(s) atualizado(s)\n• ${res.ignorados} ignorado(s)`);
         fecharModalImportacao();
         carregarDados();
       } else {
-        alert('Erro na importação: ' + res.message);
+        alert('Erro no processamento: ' + res.message);
         atualizarContadorImportacao();
       }
     } catch (e) {
