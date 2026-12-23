@@ -57,7 +57,7 @@
     .login-box p { margin: 0 0 1.75rem; color: var(--muted); font-size: 0.9rem; }
 
     /* CONTAINERS DE APLICAÇÃO ISOLADOS */
-    .app-shell { display: none; padding: 1.25rem 1.75rem 2.5rem; max-width: 1600px; margin: 0 auto; }
+    .app-shell { display: none; padding: 1.25rem 1.75rem 2.5rem; max-width: 1620px; margin: 0 auto; }
     header {
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
       gap: 1rem; margin-bottom: 1.25rem; padding: 0.9rem 1.3rem; border-radius: 20px;
@@ -95,16 +95,10 @@
       font-weight: 700; font-size: 0.95rem; cursor: pointer; color: var(--primary);
     }
     .qty-stepper button:hover { background: rgba(0, 113, 227, 0.12); }
-    .qty-stepper input {
-      width: 44px; border: none; text-align: center; padding: 0.2rem; font-weight: 600;
-      font-size: 0.84rem; background: transparent;
-    }
+    .qty-stepper input { width: 44px; border: none; text-align: center; padding: 0.2rem; font-weight: 600; font-size: 0.84rem; background: transparent; }
 
     .mkt-cart-box { padding: 1.35rem; border-radius: 22px; position: sticky; top: 1rem; }
-    .mkt-cart-item {
-      display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
-      padding: 0.65rem 0; border-bottom: 1px solid rgba(15, 41, 66, 0.08); font-size: 0.83rem;
-    }
+    .mkt-cart-item { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.65rem 0; border-bottom: 1px solid rgba(15, 41, 66, 0.08); font-size: 0.83rem; }
 
     /* SELETOR DE MÓDULO (ADMIN / CHEFIA) */
     .module-switcher { display: inline-flex; background: rgba(15, 41, 66, 0.09); padding: 0.28rem; border-radius: 14px; gap: 0.25rem; }
@@ -118,22 +112,23 @@
 
     .sub-nav-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.2rem; }
     .view-switcher { display: inline-flex; background: rgba(15, 41, 66, 0.07); padding: 0.25rem; border-radius: 12px; gap: 0.2rem; flex-wrap: wrap; }
-    .view-btn { border: none; background: transparent; padding: 0.45rem 0.95rem; border-radius: 9px; font-weight: 600; font-size: 0.83rem; color: var(--muted); cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 0.4rem; }
+    .view-btn { border: none; background: transparent; padding: 0.45rem 0.9rem; border-radius: 9px; font-weight: 600; font-size: 0.82rem; color: var(--muted); cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 0.4rem; }
     .view-btn.active { background: rgba(255, 255, 255, 0.94); color: var(--primary); box-shadow: 0 2px 8px rgba(15, 41, 66, 0.1); }
 
     /* KPIs & DASHBOARD */
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.85rem; margin-bottom: 1.4rem; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 0.85rem; margin-bottom: 1.4rem; }
     .kpi-card { padding: 1.05rem 1.15rem; border-radius: 18px; transition: transform 0.2s; }
     .kpi-card:hover { transform: translateY(-2px); }
-    .kpi-val { font-size: 1.8rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; }
+    .kpi-val { font-size: 1.65rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.03em; }
     .kpi-label { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; color: var(--muted); margin-top: 0.35rem; letter-spacing: 0.04em; }
+    .kpi-sub { font-size: 0.72rem; color: var(--muted); margin-top: 0.2rem; }
     .c-dark { color: var(--primary); } .c-warn { color: var(--warning); } .c-ok { color: var(--success); } .c-err { color: var(--danger); } .c-accent { color: var(--accent); }
 
     .dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 1.1rem; margin-bottom: 1.5rem; }
     .dash-card { padding: 1.35rem; border-radius: 20px; }
-    .dash-card h3 { margin: 0 0 1rem; font-size: 0.95rem; font-weight: 600; color: var(--primary); display: flex; justify-content: space-between; align-items: center; }
-    .chart-box { position: relative; height: 240px; width: 100%; }
-    .alert-list { display: flex; flex-direction: column; gap: 0.6rem; max-height: 250px; overflow-y: auto; }
+    .dash-card h3 { margin: 0 0 1rem; font-size: 0.95rem; font-weight: 600; color: var(--primary); display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .chart-box { position: relative; height: 245px; width: 100%; }
+    .alert-list { display: flex; flex-direction: column; gap: 0.6rem; max-height: 255px; overflow-y: auto; }
     .alert-item { padding: 0.75rem 0.9rem; border-radius: 12px; border-left: 4px solid var(--danger); background: rgba(254, 242, 242, 0.85); font-size: 0.82rem; cursor: pointer; transition: 0.15s; display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; }
     .alert-item:hover { background: rgba(254, 226, 226, 0.95); }
     .alert-item.warn { border-left-color: var(--warning); background: rgba(255, 251, 235, 0.88); }
@@ -155,14 +150,14 @@
     .tab-btn.active .tab-count { background: rgba(255, 255, 255, 0.22); color: #fff; }
 
     .table-wrap { border-radius: 18px; overflow-x: auto; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.9); box-shadow: var(--glass-shadow); }
-    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
-    th { background: rgba(15, 41, 66, 0.94); color: #fff; text-align: left; padding: 0.85rem 0.9rem; font-weight: 600; font-size: 0.71rem; text-transform: uppercase; white-space: nowrap; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th { background: rgba(15, 41, 66, 0.94); color: #fff; text-align: left; padding: 0.8rem 0.85rem; font-weight: 600; font-size: 0.7rem; text-transform: uppercase; white-space: nowrap; }
     th.sortable { cursor: pointer; user-select: none; }
     th.sortable:hover { background: rgba(0, 113, 227, 0.85); }
-    td { padding: 0.85rem 0.9rem; border-bottom: 1px solid rgba(15, 41, 66, 0.07); vertical-align: top; }
+    td { padding: 0.8rem 0.85rem; border-bottom: 1px solid rgba(15, 41, 66, 0.07); vertical-align: top; }
     tr:hover td { background: rgba(0, 113, 227, 0.03); }
 
-    .prog-wrap { width: 100%; min-width: 85px; background: rgba(15, 41, 66, 0.1); height: 7px; border-radius: 99px; overflow: hidden; margin-top: 0.3rem; }
+    .prog-wrap { width: 100%; min-width: 80px; background: rgba(15, 41, 66, 0.1); height: 7px; border-radius: 99px; overflow: hidden; margin-top: 0.3rem; }
     .prog-bar { height: 100%; background: var(--accent); border-radius: 99px; transition: width 0.3s; }
     .prog-bar.done { background: var(--success); }
     .prog-bar.warn { background: var(--warning); }
@@ -193,7 +188,7 @@
     .gantt .gantt-c7 .bar { fill: #a5b4fc !important; } .gantt .gantt-c7 .bar-progress { fill: #4f46e5 !important; }
 
     /* BADGES & TAGS */
-    .badge { display: inline-block; padding: 0.22rem 0.6rem; border-radius: 99px; font-size: 0.72rem; font-weight: 600; }
+    .badge { display: inline-block; padding: 0.22rem 0.6rem; border-radius: 99px; font-size: 0.71rem; font-weight: 600; white-space: nowrap; }
     .b-ok { background: #dcfce7; color: #166534; }
     .b-warn { background: #fef3c7; color: #92400e; }
     .b-err { background: #fee2e2; color: #991b1b; }
@@ -214,12 +209,16 @@
     .tag-materiais { background: #e0f2fe; color: #075985; border-color: #bae6fd; }
     .tag-outros { background: #f1f5f9; color: #475569; border-color: #e2e8f0; }
 
-    /* CARDS DE REQUISIÇÃO */
+    /* CARDS DE REQUISIÇÃO & INSIGHTS */
     .req-card { background: rgba(255, 255, 255, 0.94); border-radius: 16px; padding: 1.15rem; border: 1px solid #fff; box-shadow: 0 4px 16px rgba(15, 41, 66, 0.05); margin-bottom: 0.9rem; }
     .req-card-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 0.65rem; }
     .req-items-mini { width: 100%; border-collapse: collapse; font-size: 0.79rem; margin: 0.5rem 0; }
     .req-items-mini th { background: rgba(15, 41, 66, 0.07); color: var(--primary); padding: 0.42rem 0.65rem; font-size: 0.69rem; }
     .req-items-mini td { padding: 0.45rem 0.65rem; border-bottom: 1px solid rgba(15, 41, 66, 0.06); }
+
+    .bal-input-fisico { width: 82px; padding: 0.32rem 0.45rem; text-align: center; font-weight: 700; border-color: rgba(0, 113, 227, 0.35); }
+    .price-delta-up { color: var(--danger); font-weight: 600; font-size: 0.72rem; }
+    .price-delta-down { color: var(--success); font-weight: 600; font-size: 0.72rem; }
 
     .btn { padding: 0.52rem 1rem; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 0.83rem; transition: 0.2s; }
     .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 4px 12px rgba(0, 113, 227, 0.25); }
@@ -282,7 +281,6 @@
 
 <!-- ========================================================================= -->
 <!-- TELA 1: MARKETPLACE EXCLUSIVO DOS SETORES DA URE (PERFIL = SETOR)         -->
-<!-- ZERO ACESSO A CONTRATOS, PROCESSOS SEI, DASHBOARDS OU DADOS GERENCIAIS    -->
 <!-- ========================================================================= -->
 <div id="marketplaceScreen" class="app-shell">
   <header class="glass">
@@ -301,26 +299,20 @@
     </div>
   </header>
 
-  <!-- ABA 1 DO MARKETPLACE: CATÁLOGO + CARRINHO -->
   <div id="mktViewLoja">
     <div class="mkt-layout">
-      <!-- Catálogo de Produtos -->
       <div class="dash-card glass">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
           <h3 style="margin:0; font-size:1.05rem;">Materiais de Escritório Disponíveis</h3>
           <span style="font-size:0.78rem; color:var(--muted);" id="mktTotalCatalogoInfo"></span>
         </div>
-
         <div style="margin-top:0.85rem;">
           <input type="text" id="mktBusca" style="width:100%;" placeholder="Pesquisar material (ex.: papel sulfite A4, caneta, pasta, grampo, envelope)..." oninput="renderMarketplaceCatalogo()">
         </div>
-
         <div class="mkt-cat-pills" id="mktCategoriasPills"></div>
-
         <div class="mkt-grid" id="mktProdutosGrid"></div>
       </div>
 
-      <!-- Carrinho de Compras / Pedido -->
       <div class="mkt-cart-box glass">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem;">
           <h3 style="margin:0; font-size:1.02rem; color:var(--primary);">Carrinho do Pedido</h3>
@@ -368,7 +360,6 @@
     </div>
   </div>
 
-  <!-- ABA 2 DO MARKETPLACE: ACOMPANHAMENTO DOS PEDIDOS DO SETOR -->
   <div id="mktViewPedidos" style="display:none">
     <div class="dash-card glass">
       <h3 style="margin-bottom:0.35rem;">Solicitações Realizadas pelo Setor</h3>
@@ -485,12 +476,12 @@
         <table>
           <thead>
             <tr>
-              <th class="sortable" onclick="alternarOrdenacaoColuna('sei')">SEI <span id="sortInd_sei"></span></th>
-              <th class="sortable" onclick="alternarOrdenacaoColuna('objeto')">Objeto / Tag / Fornecedor <span id="sortInd_objeto"></span></th>
+              <th class="sortable" onclick="alternarOrdenacaoColuna('sei')">SEI</th>
+              <th class="sortable" onclick="alternarOrdenacaoColuna('objeto')">Objeto / Tag / Fornecedor</th>
               <th>Progresso (EAP)</th>
               <th>Resp. / Gestor / Fiscal</th>
               <th>Etapa Kanban</th>
-              <th class="sortable" onclick="alternarOrdenacaoColuna('termino')">Prazo / Vigência <span id="sortInd_termino"></span></th>
+              <th class="sortable" onclick="alternarOrdenacaoColuna('termino')">Prazo / Vigência</th>
               <th>Local</th>
               <th>Ações</th>
             </tr>
@@ -526,31 +517,34 @@
     </div>
   </div>
 
-  <!-- MÓDULO 2: GESTÃO DO ALMOXARIFADO URE -->
+  <!-- MÓDULO 2: GESTÃO DO ALMOXARIFADO URE (EXCLUSIVO SECOMSE) -->
   <div id="moduloAlmox" style="display:none">
     <div class="sub-nav-bar">
       <div class="view-switcher">
-        <button class="view-btn active" id="aBtnDash" onclick="mudarVisaoAlmox('dashboard')">Dashboard Estoque</button>
-        <button class="view-btn" id="aBtnItens" onclick="mudarVisaoAlmox('itens')">Catálogo & Saldos</button>
+        <button class="view-btn active" id="aBtnDash" onclick="mudarVisaoAlmox('dashboard')">Dashboard</button>
+        <button class="view-btn" id="aBtnItens" onclick="mudarVisaoAlmox('itens')">Catálogo & Remessas</button>
         <button class="view-btn" id="aBtnReqs" onclick="mudarVisaoAlmox('requisicoes')">
-          Requisições dos Setores <span class="notif-pill tabular" id="badgePendTab" style="display:none">0</span>
+          Requisições <span class="notif-pill tabular" id="badgePendTab" style="display:none">0</span>
         </button>
-        <button class="view-btn" id="aBtnMovs" onclick="mudarVisaoAlmox('movimentacoes')">Movimentações (Kardex)</button>
+        <button class="view-btn" id="aBtnMovs" onclick="mudarVisaoAlmox('movimentacoes')">Kardex</button>
+        <button class="view-btn" id="aBtnInsights" onclick="mudarVisaoAlmox('insights')">Insights & Reposição</button>
+        <button class="view-btn" id="aBtnBalanco" onclick="mudarVisaoAlmox('balanco')">Balanço Anual</button>
       </div>
       <div style="display:flex; gap:0.6rem; flex-wrap:wrap;" id="almoxAdminActions">
-        <button class="btn btn-outline" onclick="abrirModalEntradaAlmox()">+ Entrada / Reposição</button>
+        <button class="btn btn-outline" onclick="abrirModalEntradaAlmox()">+ Nova Remessa / Entrada</button>
         <button class="btn btn-primary" onclick="abrirModalItemAlmox()">+ Novo Item de Estoque</button>
       </div>
     </div>
 
+    <!-- SUBTELA 1: DASHBOARD ESTOQUE -->
     <div id="almoxViewDash">
       <div class="kpi-grid">
         <div class="kpi-card glass"><div class="kpi-val c-dark tabular" id="akpiTotalItens">0</div><div class="kpi-label">Itens Cadastrados</div></div>
         <div class="kpi-card glass"><div class="kpi-val c-accent tabular" id="akpiTotalUnid">0</div><div class="kpi-label">Unidades em Estoque</div></div>
-        <div class="kpi-card glass"><div class="kpi-val c-warn tabular" id="akpiCriticos">0</div><div class="kpi-label">Itens Críticos (Mínimo)</div></div>
+        <div class="kpi-card glass"><div class="kpi-val c-ok tabular" id="akpiValorEstoque">R$ 0,00</div><div class="kpi-label">Valor em Estoque</div></div>
+        <div class="kpi-card glass"><div class="kpi-val c-warn tabular" id="akpiCriticos">0</div><div class="kpi-label">Abaixo do Mínimo</div></div>
         <div class="kpi-card glass"><div class="kpi-val c-err tabular" id="akpiZerados">0</div><div class="kpi-label">Estoque Zerado</div></div>
-        <div class="kpi-card glass"><div class="kpi-val c-warn tabular" id="akpiPendentes">0</div><div class="kpi-label">Requisições Pendentes</div></div>
-        <div class="kpi-card glass"><div class="kpi-val c-ok tabular" id="akpiAtendidas">0</div><div class="kpi-label">Pedidos Autorizados</div></div>
+        <div class="kpi-card glass"><div class="kpi-val c-warn tabular" id="akpiPendentes">0</div><div class="kpi-label">Pedidos Pendentes</div></div>
       </div>
 
       <div class="dash-grid">
@@ -573,12 +567,13 @@
           <div class="chart-box"><canvas id="chartAlmoxSetores"></canvas></div>
         </div>
         <div class="dash-card glass">
-          <h3>Saldo por Categoria de Material</h3>
+          <h3>Valor em Estoque por Categoria (R$)</h3>
           <div class="chart-box"><canvas id="chartAlmoxCategorias"></canvas></div>
         </div>
       </div>
     </div>
 
+    <!-- SUBTELA 2: CATÁLOGO & REMESSAS (PRECIFICAÇÃO POR LOTE) -->
     <div id="almoxViewItens" style="display:none">
       <div class="filters-bar glass">
         <div class="filters-row">
@@ -607,10 +602,11 @@
             <tr>
               <th>Código</th>
               <th>Material / Categoria</th>
-              <th>Unidade</th>
               <th>Estoque Atual</th>
-              <th>Estoque Mínimo</th>
-              <th>Localização</th>
+              <th>Mínimo</th>
+              <th>Última Remessa (R$)</th>
+              <th>Preço Médio (R$)</th>
+              <th>Valor Total Estoque</th>
               <th>Status</th>
               <th>Ações</th>
             </tr>
@@ -620,6 +616,7 @@
       </div>
     </div>
 
+    <!-- SUBTELA 3: REQUISIÇÕES DOS SETORES -->
     <div id="almoxViewReqs" style="display:none">
       <div class="filters-bar glass">
         <div class="filters-row">
@@ -638,13 +635,14 @@
       <div id="almoxReqsContainer"></div>
     </div>
 
+    <!-- SUBTELA 4: KARDEX / MOVIMENTAÇÕES -->
     <div id="almoxViewMovs" style="display:none">
       <div class="filters-bar glass">
         <div class="filters-row">
           <input type="text" id="almoxBuscaMov" class="search-input" placeholder="Buscar por material, protocolo, setor ou usuário..." oninput="renderAlmoxMovimentacoes()">
           <select id="almoxFiltroMovTipo" onchange="renderAlmoxMovimentacoes()">
             <option value="">Todos os Tipos</option>
-            <option value="ENTRADA">Entradas (Reposição)</option>
+            <option value="ENTRADA">Entradas (Remessas)</option>
             <option value="SAIDA">Saídas (Requisições / Baixas)</option>
             <option value="AJUSTE">Ajustes de Inventário</option>
           </select>
@@ -658,24 +656,171 @@
               <th>Tipo</th>
               <th>Material</th>
               <th>Qtd.</th>
-              <th>Saldo Anterior</th>
-              <th>Saldo Atual</th>
+              <th>Valor Unit.</th>
+              <th>Valor Total</th>
+              <th>Saldo Ant. → Atual</th>
               <th>Setor / Protocolo</th>
-              <th>Responsável</th>
+              <th>Usuário</th>
             </tr>
           </thead>
           <tbody id="almoxMovsBody"></tbody>
         </table>
       </div>
     </div>
+
+    <!-- SUBTELA 5: INSIGHTS DE CONSUMO & REPOSIÇÃO EQUILIBRADA -->
+    <div id="almoxViewInsights" style="display:none">
+      <div class="filters-bar glass">
+        <div class="filters-row">
+          <strong style="font-size:0.84rem; color:var(--primary);">Parâmetros de Análise:</strong>
+          <select id="insPeriodoMeses" class="select-highlight" onchange="renderAlmoxInsights()">
+            <option value="3">Base de Consumo: Últimos 3 meses</option>
+            <option value="6" selected>Base de Consumo: Últimos 6 meses</option>
+            <option value="12">Base de Consumo: Últimos 12 meses</option>
+            <option value="0">Base de Consumo: Todo o histórico</option>
+          </select>
+          <select id="insCoberturaDias" class="select-highlight" onchange="renderAlmoxInsights()">
+            <option value="30">Meta de Cobertura: 30 dias (1 mês)</option>
+            <option value="60">Meta de Cobertura: 60 dias (2 meses)</option>
+            <option value="90" selected>Meta de Cobertura: 90 dias (3 meses)</option>
+            <option value="180">Meta de Cobertura: 180 dias (6 meses)</option>
+          </select>
+          <select id="insFiltroAcao" onchange="renderAlmoxInsights()">
+            <option value="">Exibir: Todos os itens</option>
+            <option value="comprar">Apenas itens com sugestão de compra</option>
+            <option value="urgente">Apenas urgentes (&lt; 30 dias de cobertura)</option>
+          </select>
+          <button class="btn btn-primary btn-sm" style="margin-left:auto;" onclick="exportarListaComprasCSV()">Exportar Lista de Compras (CSV)</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card glass">
+          <div class="kpi-val c-dark" style="font-size:1.15rem;" id="insKpiTopItem">—</div>
+          <div class="kpi-label">Item de Maior Consumo</div>
+          <div class="kpi-sub tabular" id="insKpiTopSub"></div>
+        </div>
+        <div class="kpi-card glass">
+          <div class="kpi-val c-accent tabular" id="insKpiTotalSaidas">0</div>
+          <div class="kpi-label">Unidades Consumidas no Período</div>
+          <div class="kpi-sub tabular" id="insKpiValorSaidas">R$ 0,00</div>
+        </div>
+        <div class="kpi-card glass">
+          <div class="kpi-val c-err tabular" id="insKpiRisco">0</div>
+          <div class="kpi-label">Risco de Ruptura (&lt; 30 dias)</div>
+        </div>
+        <div class="kpi-card glass">
+          <div class="kpi-val c-warn tabular" id="insKpiOrcamento">R$ 0,00</div>
+          <div class="kpi-label">Orçamento Estimado de Reposição</div>
+          <div class="kpi-sub" id="insKpiItensComprar">0 item(ns) sugerido(s)</div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="dash-card glass">
+          <h3>Top 10 Itens Mais Consumidos (Qtd.)</h3>
+          <div class="chart-box"><canvas id="chartInsTopConsumo"></canvas></div>
+        </div>
+        <div class="dash-card glass">
+          <h3>Evolução Mensal de Saídas (Unidades)</h3>
+          <div class="chart-box"><canvas id="chartInsEvolucao"></canvas></div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Material</th>
+              <th>Consumido no Período</th>
+              <th>Média Mensal (CMM)</th>
+              <th>Estoque Atual</th>
+              <th>Cobertura Estimada</th>
+              <th>Último Preço / Variação</th>
+              <th>Sugestão de Compra</th>
+              <th>Custo Estimado (R$)</th>
+              <th>Recomendação</th>
+            </tr>
+          </thead>
+          <tbody id="insTabelaBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SUBTELA 6: BALANÇO ANUAL DO ESTOQUE -->
+    <div id="almoxViewBalanco" style="display:none">
+      <div class="filters-bar glass">
+        <div class="filters-row">
+          <strong style="font-size:0.84rem; color:var(--primary);">Exercício do Balanço:</strong>
+          <select id="balAnoSelect" class="select-highlight" onchange="renderBalancoAnual()"></select>
+          <select id="balFiltroCat" onchange="renderBalancoAnual()">
+            <option value="">Todas as Categorias</option>
+            <option value="Papelaria e Escrita">Papelaria e Escrita</option>
+            <option value="Papéis e Envelopes">Papéis e Envelopes</option>
+            <option value="Organização e Arquivo">Organização e Arquivo</option>
+            <option value="Suprimentos de Informática">Suprimentos de Informática</option>
+            <option value="Copa e Limpeza">Copa e Limpeza</option>
+            <option value="Outros">Outros</option>
+          </select>
+          <div style="margin-left:auto; display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="exportarBalancoCSV()">Exportar CSV</button>
+            <button class="btn btn-outline btn-sm" onclick="imprimirRelatorioBalanco()">Imprimir / PDF Oficial</button>
+            <button class="btn btn-primary btn-sm" id="btnSalvarBalanco" onclick="abrirModalSalvarBalanco()">Fechar / Salvar Balanço</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card glass"><div class="kpi-val c-dark tabular" id="balKpiIni">0</div><div class="kpi-label">Saldo Inicial (Unid.)</div></div>
+        <div class="kpi-card glass">
+          <div class="kpi-val c-ok tabular" id="balKpiEntQtd">0</div>
+          <div class="kpi-label">Entradas no Ano</div>
+          <div class="kpi-sub tabular" id="balKpiEntVal">R$ 0,00</div>
+        </div>
+        <div class="kpi-card glass">
+          <div class="kpi-val c-err tabular" id="balKpiSaiQtd">0</div>
+          <div class="kpi-label">Saídas no Ano</div>
+          <div class="kpi-sub tabular" id="balKpiSaiVal">R$ 0,00</div>
+        </div>
+        <div class="kpi-card glass"><div class="kpi-val c-accent tabular" id="balKpiFim">0</div><div class="kpi-label">Saldo Final Sistema</div></div>
+        <div class="kpi-card glass"><div class="kpi-val c-ok tabular" id="balKpiValorTotal">R$ 0,00</div><div class="kpi-label">Valor Patrimonial Final</div></div>
+        <div class="kpi-card glass"><div class="kpi-val c-warn tabular" id="balKpiDiv">0</div><div class="kpi-label">Divergências (Físico)</div></div>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:1.5rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Material</th>
+              <th>Saldo Inicial</th>
+              <th>Entradas (Qtd / R$)</th>
+              <th>Saídas (Qtd / R$)</th>
+              <th>Ajustes</th>
+              <th>Saldo Sistema</th>
+              <th>Contagem Física</th>
+              <th>Divergência</th>
+              <th>Preço Médio</th>
+              <th>Valor Final (R$)</th>
+            </tr>
+          </thead>
+          <tbody id="balTabelaBody"></tbody>
+        </table>
+      </div>
+
+      <div class="dash-card glass">
+        <h3>Histórico de Balanços Anuais Fechados</h3>
+        <div id="balHistoricoContainer"></div>
+      </div>
+    </div>
   </div>
 </div>
 
 <!-- ========================================================================= -->
-<!-- MODAIS GERENCIAIS (APENAS ADMIN)                                          -->
+<!-- MODAIS DO ALMOXARIFADO (EXCLUSIVO SECOMSE)                                -->
 <!-- ========================================================================= -->
 <div class="modal-bg" id="modalAlmoxItemBg">
-  <div class="modal" style="max-width: 580px;">
+  <div class="modal" style="max-width: 620px;">
     <h2 id="modalAlmoxItemTitulo" style="margin:0 0 1rem; color:var(--primary); font-size:1.25rem;">Novo Item de Estoque</h2>
     <input type="hidden" id="ai_ID">
     <div class="form-grid">
@@ -707,6 +852,8 @@
       <div class="field"><label>Localização no Almoxarifado</label><input type="text" id="ai_Localizacao" placeholder="Ex.: Estante A - Prateleira 2"></div>
       <div class="field"><label>Estoque Atual *</label><input type="number" min="0" class="tabular" id="ai_Estoque_Atual" value="0"></div>
       <div class="field"><label>Estoque Mínimo (Alerta Crítico) *</label><input type="number" min="0" class="tabular" id="ai_Estoque_Minimo" value="5"></div>
+      <div class="field" id="wrapAiValorIni"><label>Valor Unitário Inicial (R$)</label><input type="text" class="tabular" id="ai_Valor_Inicial" placeholder="Ex.: 24,90"></div>
+      <div class="field" id="wrapAiFornIni"><label>NF / Remessa Inicial (opcional)</label><input type="text" id="ai_Forn_Inicial" placeholder="Ex.: NF 00451 - Remessa Dez/2025"></div>
     </div>
     <div class="modal-footer">
       <button class="btn btn-danger" id="btnExcluirAlmoxItem" style="margin-right:auto; display:none" onclick="excluirAlmoxItem()">Excluir Item</button>
@@ -716,22 +863,46 @@
   </div>
 </div>
 
+<!-- MODAL DE NOVA REMESSA / ENTRADA COM PRECIFICAÇÃO -->
 <div class="modal-bg" id="modalAlmoxEntradaBg">
-  <div class="modal" style="max-width: 520px;">
-    <h2 style="margin:0 0 1rem; color:var(--primary); font-size:1.25rem;">Registrar Entrada / Movimentação</h2>
+  <div class="modal" style="max-width: 580px;">
+    <h2 style="margin:0 0 1rem; color:var(--primary); font-size:1.25rem;">Registrar Nova Remessa / Movimentação</h2>
     <div class="form-grid" style="grid-template-columns:1fr;">
       <div class="field"><label>Material *</label><select id="ae_ID_Item"></select></div>
       <div class="form-grid">
         <div class="field">
           <label>Tipo de Movimentação</label>
-          <select id="ae_Tipo">
-            <option value="ENTRADA">Entrada (Compra / Reposição)</option>
-            <option value="SAIDA">Saída Avulsa (Baixa Direta)</option>
+          <select id="ae_Tipo" onchange="toggleCamposRemessaModal()">
+            <option value="ENTRADA">Entrada (Nova Remessa / Compra)</option>
+            <option value="SAIDA">Saída Avulsa (Baixa Direta PEPS)</option>
           </select>
         </div>
-        <div class="field"><label>Quantidade *</label><input type="number" min="1" class="tabular" id="ae_Quantidade" value="1"></div>
+        <div class="field"><label>Quantidade *</label><input type="number" min="1" class="tabular" id="ae_Quantidade" value="1" oninput="atualizarTotalRemessaModal()"></div>
       </div>
-      <div class="field"><label>Nº Nota Fiscal / Processo SEI / Motivo</label><input type="text" id="ae_Motivo" placeholder="Ex.: NF 12345 - Reposição de estoque"></div>
+
+      <div class="form-grid" id="wrapCamposPrecoRemessa">
+        <div class="field">
+          <label>Valor Unitário desta Remessa (R$) *</label>
+          <input type="text" class="tabular" id="ae_Valor_Unitario" placeholder="Ex.: 27,50" oninput="atualizarTotalRemessaModal()">
+        </div>
+        <div class="field">
+          <label>Data da Remessa</label>
+          <input type="date" id="ae_Data_Entrada">
+        </div>
+        <div class="field full">
+          <label>Fornecedor / Nota Fiscal / Empenho</label>
+          <input type="text" id="ae_Fornecedor_NF" placeholder="Ex.: Papelaria Central — NF 10293 (Remessa Jan/2026)">
+        </div>
+        <div class="full" style="background:rgba(0,113,227,0.07); padding:0.65rem 0.85rem; border-radius:10px; font-size:0.84rem; display:flex; justify-content:space-between; align-items:center;">
+          <span>Valor Total desta Remessa:</span>
+          <strong class="tabular" style="color:var(--primary); font-size:1rem;" id="ae_ValorTotalPreview">R$ 0,00</strong>
+        </div>
+      </div>
+
+      <div class="field" id="wrapMotivoSaidaAvulsa" style="display:none;">
+        <label>Motivo / Setor da Baixa Avulsa</label>
+        <input type="text" id="ae_Motivo" placeholder="Ex.: Uso interno / Consumo emergencial">
+      </div>
     </div>
     <div class="modal-footer">
       <button class="btn btn-outline" onclick="fecharModalEntradaAlmox()">Cancelar</button>
@@ -740,6 +911,67 @@
   </div>
 </div>
 
+<!-- MODAL DE HISTÓRICO DE REMESSAS E VARIAÇÃO DE PREÇOS DE UM ITEM -->
+<div class="modal-bg" id="modalAlmoxRemessasBg">
+  <div class="modal" style="max-width: 820px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.85rem;">
+      <div>
+        <h2 style="margin:0; color:var(--primary); font-size:1.22rem;" id="remModalTitulo">Histórico de Remessas & Preços</h2>
+        <div style="font-size:0.81rem; color:var(--muted); margin-top:0.2rem;" id="remModalSub"></div>
+      </div>
+      <button class="btn btn-primary btn-sm" id="remModalBtnNova" onclick="">+ Lançar Nova Remessa</button>
+    </div>
+
+    <div class="kpi-grid" style="margin-bottom:1rem;">
+      <div class="kpi-card glass"><div class="kpi-val c-dark tabular" style="font-size:1.3rem" id="remKpiQtd">0</div><div class="kpi-label">Estoque Atual</div></div>
+      <div class="kpi-card glass"><div class="kpi-val c-accent tabular" style="font-size:1.3rem" id="remKpiUltimo">R$ 0,00</div><div class="kpi-label">Último Preço Pago</div></div>
+      <div class="kpi-card glass"><div class="kpi-val c-ok tabular" style="font-size:1.3rem" id="remKpiMedio">R$ 0,00</div><div class="kpi-label">Preço Médio Atual</div></div>
+      <div class="kpi-card glass"><div class="kpi-val c-dark tabular" style="font-size:1.3rem" id="remKpiValorTot">R$ 0,00</div><div class="kpi-label">Valor em Estoque</div></div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Fornecedor / Nota Fiscal</th>
+            <th>Qtd. Inicial</th>
+            <th>Saldo no Lote (PEPS)</th>
+            <th>Valor Unitário</th>
+            <th>Variação</th>
+            <th>Valor Total Lote</th>
+          </tr>
+        </thead>
+        <tbody id="remModalBody"></tbody>
+      </table>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="document.getElementById('modalAlmoxRemessasBg').style.display='none'">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DE SALVAR / FECHAR BALANÇO ANUAL -->
+<div class="modal-bg" id="modalSalvarBalancoBg">
+  <div class="modal" style="max-width: 540px;">
+    <h2 style="margin:0 0 0.6rem; color:var(--primary); font-size:1.22rem;">Fechar e Registrar Balanço Anual</h2>
+    <p id="balModalResumo" style="font-size:0.84rem; color:var(--muted); margin:0 0 1rem;"></p>
+    <div class="field" style="margin-bottom:1rem;">
+      <label>Observações / Parecer da Comissão de Inventário</label>
+      <textarea id="bal_Obs" rows="3" placeholder="Ex.: Conferência física concluída pela equipe SECOMSE conforme inventário anual."></textarea>
+    </div>
+    <label style="display:flex; align-items:flex-start; gap:0.55rem; background:rgba(254,243,199,0.65); padding:0.75rem; border-radius:12px; font-size:0.81rem; color:#92400e; cursor:pointer;">
+      <input type="checkbox" id="bal_AplicarAjustes" style="width:auto; margin-top:0.15rem;">
+      <span><strong>Aplicar ajustes da contagem física no estoque atual:</strong> se marcado, itens com divergência terão o saldo atualizado automaticamente na planilha com registro no Kardex.</span>
+    </label>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="document.getElementById('modalSalvarBalancoBg').style.display='none'">Cancelar</button>
+      <button class="btn btn-primary" id="btnConfirmarSalvarBalanco" onclick="confirmarSalvarBalanco()">Confirmar Fechamento</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DE ANÁLISE / AUTORIZAÇÃO DE REQUISIÇÃO -->
 <div class="modal-bg" id="modalAlmoxAuthBg">
   <div class="modal" style="max-width: 720px;">
     <h2 style="margin:0 0 0.4rem; color:var(--primary); font-size:1.25rem;">Analisar e Autorizar Requisição</h2>
@@ -769,6 +1001,7 @@
   </div>
 </div>
 
+<!-- MODAIS DE PROCESSOS E CONTRATOS -->
 <div class="modal-bg" id="modalBg">
   <div class="modal">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
@@ -988,14 +1221,40 @@
 
   let currentUser = null;
   let abas = [], processos = [], tarefas = [], prorrogacoes = [];
-  let almoxItens = [], almoxRequisicoes = [], almoxMovimentacoes = [];
+  let almoxItens = [], almoxRequisicoes = [], almoxMovimentacoes = [], almoxRemessas = [], almoxBalancos = [];
   let mktCatalogo = [], mktPedidos = [], mktCarrinho = [], mktCategoriaAtiva = '';
-  let moduloAtual = 'processos';
-  let abaAtiva = 'TODAS', visaoAtual = 'dashboard', ganttModo = 'Week';
+  let moduloAtual = 'processos', abaAtiva = 'TODAS', visaoAtual = 'dashboard', ganttModo = 'Week';
   let almoxVisaoAtual = 'dashboard';
-  let charts = {}, ganttInstance = null;
-  let modalTasks = [];
-  let currentAuthReq = null;
+  let charts = {}, ganttInstance = null, modalTasks = [], currentAuthReq = null;
+  let balancoFisicoMap = {}, ultimoBalancoCalculado = [], ultimoInsightsCalculado = [];
+
+  // Helpers Financeiros e de Datas
+  function parseMoney(val) {
+    if (typeof val === 'number') return isNaN(val) ? 0 : val;
+    let s = String(val || '').trim().replace(/[R$\s]/g, '');
+    if (!s) return 0;
+    if (s.includes(',') && s.includes('.')) s = s.replace(/\./g, '').replace(',', '.');
+    else if (s.includes(',')) s = s.replace(',', '.');
+    const n = parseFloat(s);
+    return isNaN(n) ? 0 : Math.max(0, Math.round(n * 100) / 100);
+  }
+  function formatBRL(num) {
+    return (Number(num) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  }
+  function parseDataBrOuIso(str) {
+    if (!str) return null;
+    const s = String(str).trim();
+    const br = s.match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+    if (br) return new Date(Number(br[3]), Number(br[2]) - 1, Number(br[1]));
+    const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (iso) return new Date(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3]));
+    const d = new Date(s);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function formatDataBr(str) {
+    const d = parseDataBrOuIso(str);
+    return d ? d.toLocaleDateString('pt-BR') : (str || '—');
+  }
 
   async function api(payload) {
     const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify(payload) });
@@ -1012,9 +1271,8 @@
         currentUser = res.user;
         document.getElementById('loginScreen').style.display = 'none';
 
-        // ROTEAMENTO ESTRITO POR PERFIL
         if (currentUser.perfil === 'ADMIN' || currentUser.perfil === 'CHEFIA') {
-          document.getElementById('marketplaceScreen').remove(); // Remove completamente do DOM
+          document.getElementById('marketplaceScreen').remove();
           document.getElementById('gestaoScreen').style.display = 'block';
           document.getElementById('userInfo').textContent = `${currentUser.nome} (${currentUser.perfil})`;
 
@@ -1022,21 +1280,19 @@
             document.getElementById('btnNovo').style.display = 'none';
             document.getElementById('btnImportar').style.display = 'none';
             document.getElementById('almoxAdminActions').style.display = 'none';
+            document.getElementById('btnSalvarBalanco').style.display = 'none';
           }
         } else {
-          // Perfil SETOR: remove completamente a tela de gestão do DOM
           document.getElementById('gestaoScreen').remove();
           document.getElementById('marketplaceScreen').style.display = 'block';
           document.getElementById('mktUserBadge').textContent = currentUser.setor
-            ? `${currentUser.nome} • Setor: ${currentUser.setor}`
-            : currentUser.nome;
+            ? `${currentUser.nome} • Setor: ${currentUser.setor}` : currentUser.nome;
 
           const selSetor = document.getElementById('mkt_Setor');
           if (currentUser.setor) {
             if (![...selSetor.options].some(o => o.value === currentUser.setor)) {
               const opt = document.createElement('option');
-              opt.value = currentUser.setor;
-              opt.textContent = currentUser.setor;
+              opt.value = currentUser.setor; opt.textContent = currentUser.setor;
               selSetor.appendChild(opt);
             }
             selSetor.value = currentUser.setor;
@@ -1044,7 +1300,6 @@
           }
           document.getElementById('mkt_Solicitante').value = currentUser.nome || '';
         }
-
         carregarDados();
       } else {
         document.getElementById('loginMsg').textContent = res.message;
@@ -1060,7 +1315,6 @@
     const res = await api({ action: 'getData', user: currentUser });
     if (!res.success) return alert(res.message || 'Erro ao carregar dados.');
 
-    // Fluxo exclusivo do Marketplace (SETOR)
     if (res.perfil === 'SETOR' || (currentUser.perfil !== 'ADMIN' && currentUser.perfil !== 'CHEFIA')) {
       mktCatalogo = res.almoxCatalogo || [];
       mktPedidos = res.minhasRequisicoes || [];
@@ -1071,7 +1325,6 @@
       return;
     }
 
-    // Fluxo exclusivo da Gestão (ADMIN / CHEFIA)
     abas = res.abas || [];
     processos = res.processos || [];
     tarefas = res.tarefas || [];
@@ -1079,8 +1332,11 @@
     almoxItens = res.almoxItens || [];
     almoxRequisicoes = res.almoxRequisicoes || [];
     almoxMovimentacoes = res.almoxMovimentacoes || [];
+    almoxRemessas = res.almoxRemessas || [];
+    almoxBalancos = res.almoxBalancos || [];
 
     popularFiltros();
+    popularAnosBalanco();
     atualizarKPIs();
     renderAbas();
     renderDashboard();
@@ -1090,7 +1346,7 @@
   }
 
   // =========================================================================
-  // LÓGICA EXCLUSIVA DO MARKETPLACE DOS SETORES (PERFIL = SETOR)
+  // MARKETPLACE EXCLUSIVO DOS SETORES
   // =========================================================================
   function mudarAbaMarketplace(aba) {
     document.getElementById('mktTabLoja').classList.toggle('active', aba === 'loja');
@@ -1099,39 +1355,17 @@
     document.getElementById('mktViewPedidos').style.display = aba === 'pedidos' ? 'block' : 'none';
     if (aba === 'pedidos') renderMarketplacePedidos();
   }
-
   function renderMarketplaceCategorias() {
     const cont = document.getElementById('mktCategoriasPills');
-    const cats = ['', ...CATEGORIAS_ALMOX];
-    cont.innerHTML = cats.map(c => {
-      const label = c || 'Todos os Materiais';
-      const active = mktCategoriaAtiva === c ? 'active' : '';
-      return `<button type="button" class="mkt-pill ${active}" onclick="selecionarCategoriaMkt('${c}')">${label}</button>`;
-    }).join('');
+    cont.innerHTML = ['', ...CATEGORIAS_ALMOX].map(c => `<button type="button" class="mkt-pill ${mktCategoriaAtiva === c ? 'active' : ''}" onclick="selecionarCategoriaMkt('${c}')">${c || 'Todos os Materiais'}</button>`).join('');
   }
-
-  function selecionarCategoriaMkt(cat) {
-    mktCategoriaAtiva = cat;
-    renderMarketplaceCategorias();
-    renderMarketplaceCatalogo();
-  }
-
+  function selecionarCategoriaMkt(cat) { mktCategoriaAtiva = cat; renderMarketplaceCategorias(); renderMarketplaceCatalogo(); }
   function renderMarketplaceCatalogo() {
     const q = (document.getElementById('mktBusca').value || '').toLowerCase();
-    const filtrados = mktCatalogo.filter(it => {
-      if (mktCategoriaAtiva && it.Categoria !== mktCategoriaAtiva) return false;
-      if (q && !`${it.Codigo} ${it.Nome} ${it.Categoria}`.toLowerCase().includes(q)) return false;
-      return true;
-    });
-
+    const filtrados = mktCatalogo.filter(it => (!mktCategoriaAtiva || it.Categoria === mktCategoriaAtiva) && (!q || `${it.Codigo} ${it.Nome} ${it.Categoria}`.toLowerCase().includes(q)));
     document.getElementById('mktTotalCatalogoInfo').textContent = `${filtrados.length} item(ns) no catálogo`;
     const grid = document.getElementById('mktProdutosGrid');
-
-    if (!filtrados.length) {
-      grid.innerHTML = `<p style="color:var(--muted); font-size:0.86rem; grid-column:1/-1; padding:1rem 0;">Nenhum material encontrado com este filtro.</p>`;
-      return;
-    }
-
+    if (!filtrados.length) { grid.innerHTML = `<p style="color:var(--muted); font-size:0.86rem; grid-column:1/-1; padding:1rem 0;">Nenhum material encontrado.</p>`; return; }
     grid.innerHTML = filtrados.map(it => {
       const disp = Boolean(it.Disponivel);
       return `<div class="mkt-product-card ${disp ? '' : 'indisp'}">
@@ -1143,1072 +1377,19 @@
           <h4 style="margin:0.6rem 0 0.25rem; font-size:0.9rem; color:var(--primary); line-height:1.35;">${it.Nome}</h4>
           <div style="font-size:0.75rem; color:var(--muted);">${it.Categoria} • Unidade: <b>${it.Unidade}</b></div>
         </div>
-
         <div style="display:flex; gap:0.45rem; align-items:center; padding-top:0.4rem; border-top:1px solid rgba(15,41,66,0.06);">
           <div class="qty-stepper">
             <button type="button" onclick="ajustarInputQtdMkt('${it.ID_Item}', -1)" ${disp ? '' : 'disabled'}>−</button>
             <input type="number" id="mktQty_${it.ID_Item}" min="1" value="1" ${disp ? '' : 'disabled'}>
             <button type="button" onclick="ajustarInputQtdMkt('${it.ID_Item}', 1)" ${disp ? '' : 'disabled'}>+</button>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" style="flex:1; height:32px;" onclick="adicionarItemCarrinhoMkt('${it.ID_Item}')" ${disp ? '' : 'disabled'}>
-            + Adicionar
-          </button>
+          <button type="button" class="btn btn-primary btn-sm" style="flex:1; height:32px;" onclick="adicionarItemCarrinhoMkt('${it.ID_Item}')" ${disp ? '' : 'disabled'}>+ Adicionar</button>
         </div>
       </div>`;
     }).join('');
   }
-
-  function ajustarInputQtdMkt(idItem, delta) {
-    const inp = document.getElementById('mktQty_' + idItem);
-    if (!inp) return;
-    const novo = Math.max(1, (Number(inp.value) || 1) + delta);
-    inp.value = novo;
-  }
-
+  function ajustarInputQtdMkt(idItem, delta) { const inp = document.getElementById('mktQty_' + idItem); if (inp) inp.value = Math.max(1, (Number(inp.value) || 1) + delta); }
   function adicionarItemCarrinhoMkt(idItem) {
     const it = mktCatalogo.find(x => String(x.ID_Item) === String(idItem));
     if (!it || !it.Disponivel) return;
-    const inp = document.getElementById('mktQty_' + idItem);
-    const qtd = Math.max(1, Number(inp ? inp.value : 1) || 1);
-
-    const existente = mktCarrinho.find(x => String(x.id_item) === String(idItem));
-    if (existente) {
-      existente.qtd_solicitada += qtd;
-    } else {
-      mktCarrinho.push({
-        id_item: it.ID_Item,
-        codigo: it.Codigo,
-        nome: it.Nome,
-        unidade: it.Unidade,
-        qtd_solicitada: qtd
-      });
-    }
-    if (inp) inp.value = 1;
-    renderMarketplaceCarrinho();
-  }
-
-  function alterarQtdCarrinhoMkt(idx, delta) {
-    if (!mktCarrinho[idx]) return;
-    const nova = mktCarrinho[idx].qtd_solicitada + delta;
-    if (nova <= 0) mktCarrinho.splice(idx, 1);
-    else mktCarrinho[idx].qtd_solicitada = nova;
-    renderMarketplaceCarrinho();
-  }
-
-  function renderMarketplaceCarrinho() {
-    const totalUnidades = mktCarrinho.reduce((acc, x) => acc + x.qtd_solicitada, 0);
-    document.getElementById('mktCartBadge').textContent = `${mktCarrinho.length} item(ns) • ${totalUnidades} un.`;
-
-    const cont = document.getElementById('mktCartList');
-    if (!mktCarrinho.length) {
-      cont.innerHTML = `<p style="color:var(--muted); font-size:0.82rem; text-align:center; padding:1.2rem 0;">Seu carrinho está vazio.<br>Escolha os materiais ao lado para montar seu pedido.</p>`;
-      return;
-    }
-
-    cont.innerHTML = mktCarrinho.map((c, idx) => `
-      <div class="mkt-cart-item">
-        <div style="flex:1; padding-right:0.4rem;">
-          <strong style="color:var(--primary)">${c.nome}</strong><br>
-          <span style="font-size:0.73rem; color:var(--muted)">${c.codigo} • Unid.: ${c.unidade}</span>
-        </div>
-        <div class="qty-stepper">
-          <button type="button" onclick="alterarQtdCarrinhoMkt(${idx}, -1)">−</button>
-          <input type="number" min="1" value="${c.qtd_solicitada}" onchange="mktCarrinho[${idx}].qtd_solicitada = Math.max(1, Number(this.value)||1); renderMarketplaceCarrinho()">
-          <button type="button" onclick="alterarQtdCarrinhoMkt(${idx}, 1)">+</button>
-        </div>
-        <button type="button" class="btn btn-sm btn-outline" style="color:var(--danger); padding:0.3rem 0.5rem;" onclick="mktCarrinho.splice(${idx},1); renderMarketplaceCarrinho()">✕</button>
-      </div>
-    `).join('');
-  }
-
-  async function finalizarPedidoMarketplace() {
-    const setor = document.getElementById('mkt_Setor').value;
-    const solicitante = document.getElementById('mkt_Solicitante').value.trim();
-    const obs = document.getElementById('mkt_Obs').value.trim();
-
-    if (!setor) return alert('Selecione o seu Setor da URE.');
-    if (!solicitante) return alert('Informe o seu nome.');
-    if (!mktCarrinho.length) return alert('Adicione pelo menos um item ao carrinho antes de finalizar.');
-
-    const btn = document.getElementById('btnFinalizarPedidoMkt');
-    btn.disabled = true;
-    btn.textContent = 'Enviando pedido...';
-
-    try {
-      const res = await api({
-        action: 'createAlmoxRequest',
-        request: {
-          Setor: setor,
-          Solicitante_Nome: solicitante,
-          Observacao_Setor: obs,
-          Itens: mktCarrinho
-        },
-        user: currentUser
-      });
-
-      if (res.success) {
-        alert(`Pedido finalizado com sucesso!\nProtocolo: ${res.protocolo}\n\nVocê pode acompanhar a autorização na aba "Meus Pedidos".`);
-        mktCarrinho = [];
-        document.getElementById('mkt_Obs').value = '';
-        renderMarketplaceCarrinho();
-        await carregarDados();
-        mudarAbaMarketplace('pedidos');
-      } else {
-        alert('Não foi possível finalizar: ' + res.message);
-      }
-    } catch (e) {
-      alert('Falha de comunicação com o servidor.');
-    } finally {
-      btn.disabled = false;
-      btn.textContent = 'Finalizar Pedido';
-    }
-  }
-
-  function renderMarketplacePedidos() {
-    const setorFiltro = document.getElementById('mkt_Setor').value;
-    const lista = [...mktPedidos].reverse().filter(r => !setorFiltro || r.Setor === setorFiltro);
-    document.getElementById('mktPedidosCount').textContent = lista.length;
-
-    const cont = document.getElementById('mktPedidosList');
-    if (!lista.length) {
-      cont.innerHTML = `<p style="color:var(--muted); font-size:0.85rem; padding:1rem 0;">Nenhum pedido encontrado para este setor ainda.</p>`;
-      return;
-    }
-
-    cont.innerHTML = lista.map(r => {
-      let itens = [];
-      try { itens = typeof r.Itens_JSON === 'string' ? JSON.parse(r.Itens_JSON) : (r.Itens_JSON || []); } catch (e) {}
-
-      let badgeSt = '<span class="badge b-warn">Aguardando Autorização</span>';
-      if (r.Status === 'AUTORIZADO') badgeSt = '<span class="badge b-info">Autorizado • Pode Retirar no Almoxarifado</span>';
-      if (r.Status === 'RETIRADO') badgeSt = '<span class="badge b-ok">Retirado / Entregue</span>';
-      if (r.Status === 'RECUSADO') badgeSt = '<span class="badge b-err">Recusado</span>';
-
-      return `<div class="req-card">
-        <div class="req-card-header">
-          <div>
-            <strong class="tabular" style="font-size:0.95rem; color:var(--primary)">${r.Protocolo}</strong> •
-            <span class="badge b-neutral">${r.Setor}</span> ${badgeSt}
-            <div style="font-size:0.78rem; color:var(--muted); margin-top:0.25rem;">
-              Solicitante: <b>${r.Solicitante_Nome}</b> • Data do Pedido: ${r.Data_Solicitacao}
-            </div>
-          </div>
-        </div>
-        <table class="req-items-mini">
-          <thead>
-            <tr>
-              <th>Material</th>
-              <th>Unidade</th>
-              <th>Qtd. Solicitada</th>
-              <th>Qtd. Autorizada</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${itens.map(it => `<tr>
-              <td><strong>${it.nome}</strong></td>
-              <td>${it.unidade || 'UN'}</td>
-              <td class="tabular">${it.qtd_solicitada}</td>
-              <td class="tabular"><strong>${it.qtd_autorizada !== undefined ? it.qtd_autorizada : 'Aguardando'}</strong></td>
-            </tr>`).join('')}
-          </tbody>
-        </table>
-        ${r.Observacao_Setor ? `<div style="font-size:0.78rem; color:var(--muted); margin-top:0.35rem;"><b>Sua observação:</b> ${r.Observacao_Setor}</div>` : ''}
-        ${r.Observacao_SECOMSE ? `<div style="font-size:0.79rem; color:var(--primary); margin-top:0.25rem;"><b>Resposta do Almoxarifado:</b> ${r.Observacao_SECOMSE}</div>` : ''}
-      </div>`;
-    }).join('');
-  }
-
-  // =========================================================================
-  // LÓGICA GERENCIAL SECOMSE (APENAS ADMIN E CHEFIA)
-  // =========================================================================
-  function mudarModulo(mod) {
-    moduloAtual = mod;
-    document.getElementById('modBtnProc').classList.toggle('active', mod === 'processos');
-    document.getElementById('modBtnAlmox').classList.toggle('active', mod === 'almoxarifado');
-    document.getElementById('moduloProcessos').style.display = mod === 'processos' ? 'block' : 'none';
-    document.getElementById('moduloAlmox').style.display = mod === 'almoxarifado' ? 'block' : 'none';
-    if (mod === 'almoxarifado') renderAlmoxAtivo();
-  }
-
-  function atualizarBadgesAlmox() {
-    const pendCount = almoxRequisicoes.filter(r => r.Status === 'PENDENTE').length;
-    const b1 = document.getElementById('badgePendHeader');
-    const b2 = document.getElementById('badgePendTab');
-    if (pendCount > 0) {
-      b1.style.display = 'inline-block'; b1.textContent = pendCount;
-      b2.style.display = 'inline-block'; b2.textContent = pendCount;
-    } else {
-      b1.style.display = 'none';
-      b2.style.display = 'none';
-    }
-  }
-
-  function mudarVisaoAlmox(v, filtroExtra = '') {
-    almoxVisaoAtual = v;
-    ['Dash', 'Itens', 'Reqs', 'Movs'].forEach(k => document.getElementById('aBtn' + k)?.classList.remove('active'));
-    if (v === 'dashboard') document.getElementById('aBtnDash')?.classList.add('active');
-    if (v === 'itens') document.getElementById('aBtnItens')?.classList.add('active');
-    if (v === 'requisicoes') document.getElementById('aBtnReqs')?.classList.add('active');
-    if (v === 'movimentacoes') document.getElementById('aBtnMovs')?.classList.add('active');
-
-    document.getElementById('almoxViewDash').style.display = v === 'dashboard' ? 'block' : 'none';
-    document.getElementById('almoxViewItens').style.display = v === 'itens' ? 'block' : 'none';
-    document.getElementById('almoxViewReqs').style.display = v === 'requisicoes' ? 'block' : 'none';
-    document.getElementById('almoxViewMovs').style.display = v === 'movimentacoes' ? 'block' : 'none';
-
-    if (v === 'itens' && filtroExtra) document.getElementById('almoxFiltroStatus').value = filtroExtra;
-    renderAlmoxAtivo();
-  }
-
-  function renderAlmoxAtivo() {
-    if (almoxVisaoAtual === 'dashboard') renderAlmoxDashboard();
-    if (almoxVisaoAtual === 'itens') renderAlmoxItens();
-    if (almoxVisaoAtual === 'requisicoes') renderAlmoxRequisicoes();
-    if (almoxVisaoAtual === 'movimentacoes') renderAlmoxMovimentacoes();
-  }
-
-  function parseItensReq(req) {
-    try { return typeof req.Itens_JSON === 'string' ? JSON.parse(req.Itens_JSON) : (req.Itens_JSON || []); } catch (e) { return []; }
-  }
-
-  function renderAlmoxDashboard() {
-    const ativos = almoxItens.filter(i => i.Ativo !== 'NAO');
-    const totalUnid = ativos.reduce((acc, i) => acc + (Number(i.Estoque_Atual) || 0), 0);
-    const criticos = ativos.filter(i => (Number(i.Estoque_Atual) || 0) <= (Number(i.Estoque_Minimo) || 0));
-    const zerados = ativos.filter(i => (Number(i.Estoque_Atual) || 0) <= 0);
-    const pendentes = almoxRequisicoes.filter(r => r.Status === 'PENDENTE');
-    const atendidas = almoxRequisicoes.filter(r => r.Status === 'AUTORIZADO' || r.Status === 'RETIRADO');
-
-    document.getElementById('akpiTotalItens').textContent = ativos.length;
-    document.getElementById('akpiTotalUnid').textContent = totalUnid;
-    document.getElementById('akpiCriticos').textContent = criticos.length;
-    document.getElementById('akpiZerados').textContent = zerados.length;
-    document.getElementById('akpiPendentes').textContent = pendentes.length;
-    document.getElementById('akpiAtendidas').textContent = atendidas.length;
-
-    const critOrdenados = [...criticos].sort((a, b) => (Number(a.Estoque_Atual) || 0) - (Number(b.Estoque_Atual) || 0));
-    document.getElementById('listaAlmoxCriticos').innerHTML = critOrdenados.length
-      ? critOrdenados.map(it => {
-          const atual = Number(it.Estoque_Atual) || 0;
-          const min = Number(it.Estoque_Minimo) || 0;
-          const isZero = atual <= 0;
-          return `<div class="alert-item ${isZero ? '' : 'warn'}">
-            <div>
-              <strong class="tabular">${it.Codigo}</strong> — <strong>${it.Nome}</strong><br>
-              <span style="color:var(--muted)">Saldo: <b style="color:${isZero ? 'var(--danger)' : 'var(--warning)'}">${atual} ${it.Unidade}</b> (Mínimo: ${min}) • ${it.Localizacao || 'Sem local'}</span>
-            </div>
-            ${currentUser.perfil === 'ADMIN' ? `<button class="btn btn-sm btn-outline" onclick="abrirModalEntradaAlmox('${it.ID_Item}')">+ Repor</button>` : ''}
-          </div>`;
-        }).join('')
-      : '<p style="color:var(--muted); font-size:0.84rem;">Nenhum item abaixo do estoque mínimo no momento.</p>';
-
-    document.getElementById('listaAlmoxPendentesDash').innerHTML = pendentes.length
-      ? pendentes.map(r => {
-          const itens = parseItensReq(r);
-          return `<div class="alert-item info" onclick="abrirModalAuthReq('${r.ID_Req}')">
-            <div>
-              <strong class="tabular">${r.Protocolo}</strong> • <strong>${r.Setor}</strong><br>
-              <span style="color:var(--muted)">Solicitante: ${r.Solicitante_Nome} • ${itens.length} item(ns) • ${r.Data_Solicitacao}</span>
-            </div>
-            <button class="btn btn-sm btn-primary">Analisar</button>
-          </div>`;
-        }).join('')
-      : '<p style="color:var(--muted); font-size:0.84rem;">Nenhuma requisição aguardando autorização.</p>';
-
-    const consumoSetor = {};
-    atendidas.forEach(r => {
-      const itens = parseItensReq(r);
-      const qtdTotal = itens.reduce((acc, x) => acc + (Number(x.qtd_autorizada ?? x.qtd_solicitada) || 0), 0);
-      consumoSetor[r.Setor] = (consumoSetor[r.Setor] || 0) + qtdTotal;
-    });
-    criarGrafico('chartAlmoxSetores', 'bar', Object.keys(consumoSetor), Object.values(consumoSetor), '#0071e3');
-
-    const saldoCat = {};
-    ativos.forEach(it => {
-      const cat = it.Categoria || 'Outros';
-      saldoCat[cat] = (saldoCat[cat] || 0) + (Number(it.Estoque_Atual) || 0);
-    });
-    criarGrafico('chartAlmoxCategorias', 'doughnut', Object.keys(saldoCat), Object.values(saldoCat), ['#0f2942', '#0071e3', '#16a34a', '#d97706', '#7c3aed', '#0891b2']);
-  }
-
-  function renderAlmoxItens() {
-    const q = (document.getElementById('almoxBuscaItem').value || '').toLowerCase();
-    const fCat = document.getElementById('almoxFiltroCat').value;
-    const fSt = document.getElementById('almoxFiltroStatus').value;
-
-    const lista = almoxItens.filter(it => {
-      if (it.Ativo === 'NAO') return false;
-      if (fCat && it.Categoria !== fCat) return false;
-      if (q && !`${it.Codigo} ${it.Nome} ${it.Categoria} ${it.Localizacao}`.toLowerCase().includes(q)) return false;
-      const atual = Number(it.Estoque_Atual) || 0;
-      const min = Number(it.Estoque_Minimo) || 0;
-      if (fSt === 'criticos' && atual > min) return false;
-      if (fSt === 'zerados' && atual > 0) return false;
-      if (fSt === 'normal' && atual <= min) return false;
-      return true;
-    });
-
-    const tbody = document.getElementById('almoxItensBody');
-    if (!lista.length) {
-      tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--muted); padding:2rem;">Nenhum material encontrado. Clique em <b>+ Novo Item de Estoque</b> para cadastrar.</td></tr>`;
-      return;
-    }
-
-    const canEdit = currentUser.perfil === 'ADMIN';
-    tbody.innerHTML = lista.map(it => {
-      const atual = Number(it.Estoque_Atual) || 0;
-      const min = Number(it.Estoque_Minimo) || 0;
-      let statusBadge = '<span class="badge b-ok">Normal</span>', barClass = 'done';
-      if (atual <= 0) { statusBadge = '<span class="badge b-err">Zerado</span>'; barClass = 'err'; }
-      else if (atual <= min) { statusBadge = '<span class="badge b-warn">Crítico</span>'; barClass = 'warn'; }
-      const pct = min > 0 ? Math.min(100, Math.round((atual / (min * 2)) * 100)) : (atual > 0 ? 100 : 0);
-
-      return `<tr>
-        <td class="tabular"><strong>${it.Codigo || '—'}</strong></td>
-        <td><strong>${it.Nome}</strong><br><span style="font-size:0.75rem; color:var(--muted)">${it.Categoria || ''}</span></td>
-        <td class="tabular">${it.Unidade || 'UN'}</td>
-        <td class="tabular"><strong style="font-size:0.95rem">${atual}</strong><div class="prog-wrap"><div class="prog-bar ${barClass}" style="width:${pct}%"></div></div></td>
-        <td class="tabular">${min}</td>
-        <td>${it.Localizacao || '—'}</td>
-        <td>${statusBadge}</td>
-        <td>${canEdit ? `<div style="display:flex; gap:0.35rem; flex-wrap:wrap;"><button class="btn btn-outline btn-sm" style="color:var(--success); border-color:rgba(21,128,61,0.3)" onclick="abrirModalEntradaAlmox('${it.ID_Item}')">+ Entrada</button><button class="btn btn-outline btn-sm" onclick="abrirModalItemAlmox('${it.ID_Item}')">Editar</button></div>` : '—'}</td>
-      </tr>`;
-    }).join('');
-  }
-
-  function renderAlmoxRequisicoes() {
-    const selSetor = document.getElementById('almoxFiltroReqSetor');
-    const curSetor = selSetor.value;
-    const setores = [...new Set(almoxRequisicoes.map(r => r.Setor).filter(Boolean))].sort();
-    selSetor.innerHTML = `<option value="">Todos os Setores da URE</option>` + setores.map(s => `<option value="${s}">${s}</option>`).join('');
-    if (curSetor) selSetor.value = curSetor;
-
-    const fStatus = document.getElementById('almoxFiltroReqStatus').value;
-    const lista = [...almoxRequisicoes].reverse().filter(r => {
-      if (fStatus && r.Status !== fStatus) return false;
-      if (curSetor && r.Setor !== curSetor) return false;
-      return true;
-    });
-
-    const cont = document.getElementById('almoxReqsContainer');
-    if (!lista.length) {
-      cont.innerHTML = `<div class="dash-card glass" style="text-align:center; color:var(--muted); padding:2rem;">Nenhuma requisição encontrada neste filtro.</div>`;
-      return;
-    }
-
-    const canEdit = currentUser.perfil === 'ADMIN';
-    cont.innerHTML = lista.map(r => {
-      const itens = parseItensReq(r);
-      let badgeSt = '<span class="badge b-warn">Pendente</span>';
-      if (r.Status === 'AUTORIZADO') badgeSt = '<span class="badge b-info">Autorizado (Aguardando Retirada)</span>';
-      if (r.Status === 'RETIRADO') badgeSt = '<span class="badge b-ok">Retirado / Concluído</span>';
-      if (r.Status === 'RECUSADO') badgeSt = '<span class="badge b-err">Recusado</span>';
-
-      return `<div class="req-card">
-        <div class="req-card-header">
-          <div>
-            <strong class="tabular" style="font-size:0.95rem; color:var(--primary)">${r.Protocolo}</strong> •
-            <span class="badge b-neutral">${r.Setor}</span> ${badgeSt}
-            <div style="font-size:0.78rem; color:var(--muted); margin-top:0.25rem;">
-              Solicitante: <b>${r.Solicitante_Nome}</b> • Data: ${r.Data_Solicitacao}
-              ${r.Autorizado_Por ? ` • Analisado por: <b>${r.Autorizado_Por}</b> (${r.Data_Autorizacao})` : ''}
-              ${r.Data_Retirada ? ` • Retirado em: <b>${r.Data_Retirada}</b>` : ''}
-            </div>
-          </div>
-          <div style="display:flex; gap:0.45rem;">
-            ${(r.Status === 'PENDENTE' && canEdit) ? `<button class="btn btn-primary btn-sm" onclick="abrirModalAuthReq('${r.ID_Req}')">Analisar / Autorizar</button>` : ''}
-            ${(r.Status === 'AUTORIZADO' && canEdit) ? `<button class="btn btn-success btn-sm" onclick="confirmarRetiradaFisica('${r.ID_Req}')">Confirmar Retirada Física</button>` : ''}
-          </div>
-        </div>
-        <table class="req-items-mini">
-          <thead><tr><th>Material</th><th>Unidade</th><th>Qtd. Solicitada</th><th>Qtd. Autorizada (Baixada)</th><th>Saldo Atual em Estoque</th></tr></thead>
-          <tbody>
-            ${itens.map(it => {
-              const prod = almoxItens.find(x => String(x.ID_Item) === String(it.id_item));
-              return `<tr><td><strong>${it.nome}</strong></td><td>${it.unidade || 'UN'}</td><td class="tabular">${it.qtd_solicitada}</td><td class="tabular"><strong>${it.qtd_autorizada !== undefined ? it.qtd_autorizada : '—'}</strong></td><td class="tabular">${prod ? Number(prod.Estoque_Atual) : '—'}</td></tr>`;
-            }).join('')}
-          </tbody>
-        </table>
-        ${r.Observacao_Setor ? `<div style="font-size:0.78rem; color:var(--muted); margin-top:0.4rem;"><b>Obs. Setor:</b> ${r.Observacao_Setor}</div>` : ''}
-        ${r.Observacao_SECOMSE ? `<div style="font-size:0.78rem; color:var(--primary); margin-top:0.25rem;"><b>Parecer SECOMSE:</b> ${r.Observacao_SECOMSE}</div>` : ''}
-      </div>`;
-    }).join('');
-  }
-
-  function renderAlmoxMovimentacoes() {
-    const q = (document.getElementById('almoxBuscaMov').value || '').toLowerCase();
-    const fTipo = document.getElementById('almoxFiltroMovTipo').value;
-    const lista = [...almoxMovimentacoes].reverse().filter(m => {
-      if (fTipo && m.Tipo !== fTipo) return false;
-      if (q && !`${m.Codigo_Item} ${m.Nome_Item} ${m.Motivo_Protocolo} ${m.Setor_Destino} ${m.Usuario}`.toLowerCase().includes(q)) return false;
-      return true;
-    });
-    const tbody = document.getElementById('almoxMovsBody');
-    if (!lista.length) { tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--muted); padding:2rem;">Nenhuma movimentação registrada.</td></tr>`; return; }
-    tbody.innerHTML = lista.map(m => {
-      const bClass = m.Tipo === 'ENTRADA' ? 'b-ok' : (m.Tipo === 'SAIDA' ? 'b-err' : 'b-warn');
-      const sinal = m.Tipo === 'ENTRADA' ? '+' : (m.Tipo === 'SAIDA' ? '-' : '±');
-      return `<tr>
-        <td class="tabular" style="font-size:0.78rem">${m.Data_Hora}</td>
-        <td><span class="badge ${bClass}">${m.Tipo}</span></td>
-        <td><strong class="tabular">${m.Codigo_Item}</strong> — ${m.Nome_Item}</td>
-        <td class="tabular"><strong>${sinal}${m.Quantidade}</strong></td>
-        <td class="tabular">${m.Saldo_Anterior}</td>
-        <td class="tabular"><strong>${m.Saldo_Posterior}</strong></td>
-        <td style="font-size:0.78rem"><b>${m.Setor_Destino || '—'}</b><br><span style="color:var(--muted)">${m.Motivo_Protocolo || ''}</span></td>
-        <td style="font-size:0.78rem">${m.Usuario || '—'}</td>
-      </tr>`;
-    }).join('');
-  }
-
-  function abrirModalItemAlmox(id = null) {
-    const it = id ? almoxItens.find(x => String(x.ID_Item) === String(id)) : {};
-    document.getElementById('modalAlmoxItemTitulo').textContent = id ? 'Editar Material' : 'Novo Item de Estoque';
-    document.getElementById('ai_ID').value = it.ID_Item || '';
-    document.getElementById('ai_Codigo').value = it.Codigo || '';
-    document.getElementById('ai_Categoria').value = it.Categoria || 'Papelaria e Escrita';
-    document.getElementById('ai_Nome').value = it.Nome || '';
-    document.getElementById('ai_Unidade').value = it.Unidade || 'UN';
-    document.getElementById('ai_Localizacao').value = it.Localizacao || '';
-    document.getElementById('ai_Estoque_Atual').value = it.Estoque_Atual !== undefined ? it.Estoque_Atual : 0;
-    document.getElementById('ai_Estoque_Minimo').value = it.Estoque_Minimo !== undefined ? it.Estoque_Minimo : 5;
-    document.getElementById('btnExcluirAlmoxItem').style.display = id ? 'inline-block' : 'none';
-    document.getElementById('modalAlmoxItemBg').style.display = 'flex';
-  }
-  function fecharModalItemAlmox() { document.getElementById('modalAlmoxItemBg').style.display = 'none'; }
-  async function salvarAlmoxItem() {
-    const item = {
-      ID_Item: document.getElementById('ai_ID').value, Codigo: document.getElementById('ai_Codigo').value,
-      Categoria: document.getElementById('ai_Categoria').value, Nome: document.getElementById('ai_Nome').value,
-      Unidade: document.getElementById('ai_Unidade').value, Localizacao: document.getElementById('ai_Localizacao').value,
-      Estoque_Atual: Number(document.getElementById('ai_Estoque_Atual').value) || 0,
-      Estoque_Minimo: Number(document.getElementById('ai_Estoque_Minimo').value) || 0
-    };
-    if (!item.Nome.trim()) return alert('Informe o nome do material.');
-    const res = await api({ action: 'saveAlmoxItem', item, user: currentUser });
-    if (res.success) { fecharModalItemAlmox(); carregarDados(); } else alert('Erro: ' + res.message);
-  }
-  async function excluirAlmoxItem() {
-    const id = document.getElementById('ai_ID').value;
-    if (!confirm('Deseja excluir este item do catálogo?')) return;
-    const res = await api({ action: 'deleteAlmoxItem', id, user: currentUser });
-    if (res.success) { fecharModalItemAlmox(); carregarDados(); }
-  }
-  function abrirModalEntradaAlmox(preselectedId = '') {
-    const sel = document.getElementById('ae_ID_Item');
-    sel.innerHTML = almoxItens.filter(i => i.Ativo !== 'NAO').map(i => `<option value="${i.ID_Item}">${i.Codigo} — ${i.Nome} (Saldo: ${i.Estoque_Atual} ${i.Unidade})</option>`).join('');
-    if (preselectedId) sel.value = preselectedId;
-    document.getElementById('ae_Tipo').value = 'ENTRADA';
-    document.getElementById('ae_Quantidade').value = 1;
-    document.getElementById('ae_Motivo').value = '';
-    document.getElementById('modalAlmoxEntradaBg').style.display = 'flex';
-  }
-  function fecharModalEntradaAlmox() { document.getElementById('modalAlmoxEntradaBg').style.display = 'none'; }
-  async function salvarEntradaAlmox() {
-    const entry = {
-      ID_Item: document.getElementById('ae_ID_Item').value, Tipo: document.getElementById('ae_Tipo').value,
-      Quantidade: Number(document.getElementById('ae_Quantidade').value) || 0, Motivo: document.getElementById('ae_Motivo').value
-    };
-    if (!entry.ID_Item || entry.Quantidade <= 0) return alert('Selecione o material e informe uma quantidade válida.');
-    const res = await api({ action: 'registerAlmoxEntry', entry, user: currentUser });
-    if (res.success) { fecharModalEntradaAlmox(); carregarDados(); } else alert('Erro: ' + res.message);
-  }
-  function abrirModalAuthReq(idReq) {
-    const req = almoxRequisicoes.find(r => String(r.ID_Req) === String(idReq));
-    if (!req) return;
-    currentAuthReq = JSON.parse(JSON.stringify(req));
-    const itens = parseItensReq(currentAuthReq);
-    document.getElementById('authReqHeaderInfo').innerHTML = `Protocolo: <strong class="tabular">${req.Protocolo}</strong> • Setor: <strong>${req.Setor}</strong> • Solicitante: <strong>${req.Solicitante_Nome}</strong> (${req.Data_Solicitacao})${req.Observacao_Setor ? `<br>Observação: <i>"${req.Observacao_Setor}"</i>` : ''}`;
-    document.getElementById('authReqItemsBody').innerHTML = itens.map((it, idx) => {
-      const prod = almoxItens.find(x => String(x.ID_Item) === String(it.id_item));
-      const saldo = prod ? Number(prod.Estoque_Atual) : 0;
-      const sugerido = Math.min(saldo, Number(it.qtd_solicitada) || 0);
-      return `<tr>
-        <td><strong>${it.nome}</strong> <span style="color:var(--muted)">(${it.unidade || 'UN'})</span></td>
-        <td class="tabular"><strong style="color:${saldo < it.qtd_solicitada ? 'var(--danger)' : 'var(--success)'}">${saldo}</strong></td>
-        <td class="tabular">${it.qtd_solicitada}</td>
-        <td><input type="number" class="tabular auth-qty-input" data-idx="${idx}" min="0" max="${saldo}" value="${sugerido}" style="width:90px; padding:0.35rem 0.5rem;"></td>
-      </tr>`;
-    }).join('');
-    document.getElementById('auth_Obs').value = '';
-    document.getElementById('modalAlmoxAuthBg').style.display = 'flex';
-  }
-  function fecharModalAuthReq() { document.getElementById('modalAlmoxAuthBg').style.display = 'none'; }
-  async function confirmarDecisaoRequisicao(status) {
-    if (!currentAuthReq) return;
-    const itens = parseItensReq(currentAuthReq);
-    if (status === 'AUTORIZADO') {
-      document.querySelectorAll('.auth-qty-input').forEach(inp => {
-        const idx = Number(inp.getAttribute('data-idx'));
-        itens[idx].qtd_autorizada = Math.max(0, Number(inp.value) || 0);
-      });
-    } else {
-      if (!confirm('Deseja realmente recusar esta requisição?')) return;
-      itens.forEach(it => it.qtd_autorizada = 0);
-    }
-    const res = await api({
-      action: 'processAlmoxRequest',
-      decision: { ID_Req: currentAuthReq.ID_Req, Status: status, Itens: itens, Observacao_SECOMSE: document.getElementById('auth_Obs').value },
-      user: currentUser
-    });
-    if (res.success) {
-      fecharModalAuthReq();
-      await carregarDados();
-      alert(status === 'AUTORIZADO' ? 'Requisição autorizada e quantitativo baixado do estoque!' : 'Requisição recusada.');
-    } else alert('Erro: ' + res.message);
-  }
-  async function confirmarRetiradaFisica(idReq) {
-    if (!confirm('Confirmar que o servidor retirou fisicamente os materiais?')) return;
-    const res = await api({ action: 'confirmAlmoxPickup', idReq, user: currentUser });
-    if (res.success) carregarDados(); else alert('Erro: ' + res.message);
-  }
-
-  // =========================================================================
-  // PROCESSOS & CONTRATOS (ADMIN / CHEFIA)
-  // =========================================================================
-  function inferirTagCategoria(objeto, info = '') {
-    const txt = `${objeto || ''} ${info || ''}`;
-    if (!txt.trim()) return 'Outros / Serviços Comuns';
-    if (/\b(lanche|alimenta[cç][aã]o|merenda|refei[cç][aã]o|g[êe]neros\s+aliment|coffee|agua\s+mineral|[áa]gua\s+mineral|g[áa]s\s+de\s+cozinha|glp|hortifruti|panifica[cç][aã]o|p[ãa]o|leite)\b/i.test(txt)) return 'Alimentação';
-    if (/\b(transporte|ve[íi]culo|fretamento|frete|combust[íi]vel|abastecimento|motorista|van\b|[ôo]nibus|loca[cç][aã]o\s+de\s+auto)\b/i.test(txt)) return 'Transporte';
-    if (/\b(impress[aã]o|outsourcing|reprografia|gr[áa]fica|toner|cartucho|encaderna[cç][aã]o|fotoc[óo]pia)\b/i.test(txt)) return 'Impressão e Gráfica';
-    if (/\b(dedetiza|desratiza|descupiniza|limpeza|caixa\s+d['’]?[áa]gua|conserva[cç][aã]o|jardinagem|ar[- ]condicionado|manuten[cç][aã]o|elevador|extintor|zeladoria)\b/i.test(txt)) return 'Manutenção e Limpeza';
-    if (/\b(telefon|internet|link\s+de\s+dados|comunica[cç][aã]o\s+de\s+dados|inform[áa]tica|software|licen[cç]a|computador|notebook|rede\s+l[óo]gica|certificado\s+digital)\b/i.test(txt)) return 'Telecomunicações e TI';
-    if (/\b(vigil[âa]ncia|seguran[cç]a|monitoramento|alarme|portaria|controle\s+de\s+acesso|cftv)\b/i.test(txt)) return 'Vigilância e Portaria';
-    if (/\b(apoio|cuidador|int[ée]rprete|libras|terceiriza[cç][aã]o|m[ãa]o\s+de\s+obra)\b/i.test(txt)) return 'Apoio Escolar / Pessoal';
-    if (/\b(contas|exerc[íi]cio|presta[cç][aã]o\s+de\s+contas|cr[ée]dito\s+direto|pdde|repasse|ressarcimento|adiantamento|energia\s+el[ée]trica|saneamento|sabesp|enel|cpfl)\b/i.test(txt)) return 'Contas e Financeiro';
-    if (/\b(obra|reforma|engenharia|laudo\s+t[ée]cnico|avcb|instala[cç][aã]o\s+el[ée]trica|hidr[áa]ulica)\b/i.test(txt)) return 'Obras e Engenharia';
-    if (/\b(material|suprimento|expediente|mobili[áa]rio|equipamento|aquisi[cç][aã]o\s+de\s+bens|epi\b|papelaria)\b/i.test(txt)) return 'Materiais e Suprimentos';
-    return 'Outros / Serviços Comuns';
-  }
-  function getTagEfetiva(p) { return String(p.Tag_Categoria || '').trim() || inferirTagCategoria(p.Objeto, p.Informacao); }
-  function getTagCssClass(tag) {
-    const t = String(tag || '').toLowerCase();
-    if (t.includes('alimenta')) return 'tag-alimentacao';
-    if (t.includes('transporte')) return 'tag-transporte';
-    if (t.includes('impress') || t.includes('gráfica')) return 'tag-impressao';
-    if (t.includes('manuten') || t.includes('limpeza')) return 'tag-manutencao';
-    if (t.includes('telecom') || t.includes('ti')) return 'tag-ti';
-    if (t.includes('vigil') || t.includes('portaria')) return 'tag-vigilancia';
-    if (t.includes('apoio') || t.includes('pessoal')) return 'tag-apoio';
-    if (t.includes('conta') || t.includes('financ')) return 'tag-financeiro';
-    if (t.includes('obra') || t.includes('engenh')) return 'tag-obras';
-    if (t.includes('material') || t.includes('suprimento')) return 'tag-materiais';
-    return 'tag-outros';
-  }
-  function renderTagBadge(p) { const tag = getTagEfetiva(p); return `<span class="tag-pill ${getTagCssClass(tag)}">${tag}</span>`; }
-  function calcularProgresso(idProcesso) {
-    const tList = tarefas.filter(t => String(t.ID_Processo) === String(idProcesso));
-    if (!tList.length) return null;
-    return Math.round(tList.reduce((acc, t) => acc + (Number(t.Progresso) || 0), 0) / tList.length);
-  }
-  function mudarVisao(v) {
-    visaoAtual = v;
-    ['Dash', 'Tab', 'Kan', 'Gantt'].forEach(k => document.getElementById('vBtn' + k).classList.remove('active'));
-    if (v === 'dashboard') document.getElementById('vBtnDash').classList.add('active');
-    if (v === 'tabela') document.getElementById('vBtnTab').classList.add('active');
-    if (v === 'kanban') document.getElementById('vBtnKan').classList.add('active');
-    if (v === 'gantt') document.getElementById('vBtnGantt').classList.add('active');
-    document.getElementById('viewDashboard').style.display = v === 'dashboard' ? 'block' : 'none';
-    document.getElementById('sharedControls').style.display = (v === 'tabela' || v === 'kanban') ? 'block' : 'none';
-    document.getElementById('viewTabela').style.display = v === 'tabela' ? 'block' : 'none';
-    document.getElementById('viewKanban').style.display = v === 'kanban' ? 'block' : 'none';
-    document.getElementById('viewGantt').style.display = v === 'gantt' ? 'block' : 'none';
-    if (v === 'dashboard') renderDashboard(); else if (v === 'gantt') renderGantt(); else renderAtivo();
-  }
-  function diasAte(dataStr) {
-    if (!dataStr) return null;
-    const hoje = new Date(); hoje.setHours(0,0,0,0);
-    const alvo = new Date(String(dataStr).split('T')[0] + 'T00:00:00');
-    return isNaN(alvo.getTime()) ? null : Math.ceil((alvo - hoje) / (1000 * 60 * 60 * 24));
-  }
-  function diasDesde(dataStr) { const d = diasAte(dataStr); return d !== null ? Math.max(0, -d) : 0; }
-  function addDays(baseStr, days) { const d = baseStr ? new Date(String(baseStr).split('T')[0] + 'T00:00:00') : new Date(); d.setDate(d.getDate() + days); return d.toISOString().split('T')[0]; }
-  function addMonths(baseStr, months) { const d = baseStr ? new Date(String(baseStr).split('T')[0] + 'T00:00:00') : new Date(); const o = d.getDate(); d.setMonth(d.getMonth() + months); if (d.getDate() < o) d.setDate(0); return d.toISOString().split('T')[0]; }
-  function isEncerrado(p) { return p.Status_Local === 'ENCERRADO' || p.Etapa_Kanban === 'Concluído'; }
-
-  function atualizarKPIs() {
-    let andamento = 0, prorrogados = 0, encerrados = 0, vencidos = 0, v90 = 0, v180 = 0, reajuste = 0;
-    processos.forEach(p => {
-      if (isEncerrado(p)) encerrados++; else andamento++;
-      if (p.Prorrogado === 'SIM') prorrogados++;
-      if (p.Reajuste_Pendente === 'SIM') reajuste++;
-      const d = diasAte(p.Data_Termino);
-      if (d !== null && !isEncerrado(p)) { if (d < 0) vencidos++; else if (d <= 90) v90++; else if (d <= 180) v180++; }
-    });
-    document.getElementById('kpiTotal').textContent = processos.length;
-    document.getElementById('kpiAndamento').textContent = andamento;
-    document.getElementById('kpiProrrogados').textContent = prorrogados;
-    document.getElementById('kpiEncerrados').textContent = encerrados;
-    document.getElementById('kpiVencidos').textContent = vencidos;
-    document.getElementById('kpi90').textContent = v90;
-    document.getElementById('kpi180').textContent = v180;
-    document.getElementById('kpiReajuste').textContent = reajuste;
-  }
-
-  function renderDashboard() {
-    const ativos = processos.filter(p => !isEncerrado(p));
-    const criticos = ativos.map(p => ({ ...p, dias: diasAte(p.Data_Termino) })).filter(p => p.dias !== null && p.dias <= 30).sort((a, b) => a.dias - b.dias);
-    document.getElementById('listaCriticos').innerHTML = criticos.length ? criticos.map(p => `
-      <div class="alert-item ${p.dias >= 0 ? 'warn' : ''}" onclick="abrirModal('${p.ID}')">
-        <div><strong class="tabular">${p.SEI}</strong> — ${p.Objeto}<br><span style="color:var(--muted)">${p.dias < 0 ? `Vencido há ${Math.abs(p.dias)}d` : `Vence em ${p.dias}d`} • ${getTagEfetiva(p)}</span></div>
-      </div>`).join('') : '<p style="color:var(--muted); font-size:0.85rem;">Nenhum contrato vencido ou vencendo em 30 dias.</p>';
-
-    const countLocal = {}, countResp = {};
-    ativos.forEach(p => {
-      const l = p.Status_Local || 'SECOMSE'; countLocal[l] = (countLocal[l] || 0) + 1;
-      const r = p.Responsavel_SECOMSE || 'Não atribuído'; countResp[r] = (countResp[r] || 0) + 1;
-    });
-    criarGrafico('chartGargalos', 'doughnut', Object.keys(countLocal), Object.values(countLocal), ['#0071e3', '#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4']);
-    criarGrafico('chartEquipe', 'bar', Object.keys(countResp), Object.values(countResp), '#0f2942');
-
-    const mesesLabels = [], mesesCounts = [], hoje = new Date();
-    for (let i = 0; i < 6; i++) {
-      const ref = new Date(hoje.getFullYear(), hoje.getMonth() + i, 1);
-      const ym = `${ref.getFullYear()}-${String(ref.getMonth() + 1).padStart(2, '0')}`;
-      mesesLabels.push(ref.toLocaleDateString('pt-BR', { month: 'short', year: '2-digit' }));
-      mesesCounts.push(ativos.filter(p => String(p.Data_Termino || '').startsWith(ym)).length);
-    }
-    criarGrafico('chartVencimentos', 'bar', mesesLabels, mesesCounts, '#d97706');
-  }
-
-  function criarGrafico(id, type, labels, data, colors) {
-    if (charts[id]) charts[id].destroy();
-    const el = document.getElementById(id);
-    if (!el) return;
-    charts[id] = new Chart(el, {
-      type, data: { labels, datasets: [{ data, backgroundColor: colors, borderRadius: 8, borderWidth: 0 }] },
-      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: type === 'doughnut', position: 'right' } } }
-    });
-  }
-
-  function popularFiltros() {
-    const fill = (id, field, label) => {
-      const sel = document.getElementById(id), cur = sel.value;
-      const vals = [...new Set(processos.map(p => p[field]).filter(Boolean))].sort();
-      sel.innerHTML = `<option value="">${label}</option>` + vals.map(v => `<option value="${v}">${v}</option>`).join('');
-      if (cur) sel.value = cur;
-    };
-    fill('filtroResp', 'Responsavel_SECOMSE', 'Todos os Resp. SECOMSE');
-    fill('filtroGestor', 'Gestor', 'Todos os Gestores');
-    fill('filtroFiscal', 'Fiscal', 'Todos os Fiscais');
-
-    const selTag = document.getElementById('filtroTag'), curTag = selTag.value;
-    const todasTags = [...new Set([...TAGS_PADRAO, ...processos.map(p => getTagEfetiva(p))])];
-    selTag.innerHTML = `<option value="">Tag / Categoria: Todas</option>` + todasTags.map(t => `<option value="${t}">${t} (${processos.filter(p => getTagEfetiva(p) === t).length})</option>`).join('');
-    if (curTag) selTag.value = curTag;
-
-    document.getElementById('f_Tag_Categoria').innerHTML = `<option value="">Selecionar categoria...</option>` + TAGS_PADRAO.map(t => `<option value="${t}">${t}</option>`).join('') + `<option value="__CUSTOM__">+ Tag personalizada...</option>`;
-    const semTagSalva = processos.filter(p => !String(p.Tag_Categoria || '').trim()).length;
-    const btnAutoTag = document.getElementById('btnAutoTag');
-    if (semTagSalva > 0 && currentUser.perfil === 'ADMIN') { btnAutoTag.style.display = 'inline-block'; btnAutoTag.textContent = `⚡ Auto-classificar Tags (${semTagSalva})`; }
-    else btnAutoTag.style.display = 'none';
-
-    document.getElementById('f_Area').innerHTML = abas.map(a => `<option value="${a.id}">${a.nome}</option>`).join('');
-    document.getElementById('ganttProcessoSelect').innerHTML = `<option value="TODOS">Todos os processos com cronograma</option>` + processos.map(p => `<option value="${p.ID}">${p.SEI} — ${p.Objeto}</option>`).join('');
-  }
-
-  async function autoClassificarTodos() {
-    const pendentes = processos.filter(p => !String(p.Tag_Categoria || '').trim());
-    if (!pendentes.length) return;
-    const updates = pendentes.map(p => ({ ID: p.ID, Tag_Categoria: inferirTagCategoria(p.Objeto, p.Informacao) }));
-    const res = await api({ action: 'batchUpdateTags', updates, user: currentUser });
-    if (res.success) { await carregarDados(); alert(`${res.atualizados} processo(s) classificado(s)!`); }
-  }
-
-  function renderAbas() {
-    const cont = document.getElementById('tabsContainer');
-    let html = `<button class="tab-btn ${abaAtiva === 'TODAS' ? 'active' : ''}" onclick="mudarAba('TODAS')">Todas <span class="tab-count tabular">${processos.length}</span></button>`;
-    html += abas.map(a => `<button class="tab-btn ${abaAtiva === a.id ? 'active' : ''}" onclick="mudarAba('${a.id}')">${a.nome} <span class="tab-count tabular">${processos.filter(p => p.Area === a.id).length}</span></button>`).join('');
-    cont.innerHTML = html;
-  }
-  function mudarAba(id) { abaAtiva = id; renderAbas(); renderAtivo(); }
-
-  function parseSeiSortKey(sei) { const m = String(sei || '').match(/(\d+)\/(\d{4})-(\d+)/); return m ? { ano: parseInt(m[2], 10), num: parseInt(m[1], 10) } : { ano: 0, num: 0 }; }
-  function ordenarProcessos(lista) {
-    const modo = document.getElementById('ordenacao').value;
-    if (modo === 'padrao') return lista;
-    const arr = [...lista];
-    const cmpDate = (aStr, bStr, dir) => {
-      const a = aStr ? String(aStr).split('T')[0] : '', b = bStr ? String(bStr).split('T')[0] : '';
-      if (!a && !b) return 0; if (!a) return 1; if (!b) return -1;
-      return dir === 'asc' ? a.localeCompare(b) : b.localeCompare(a);
-    };
-    arr.sort((a, b) => {
-      if (modo === 'termino_asc') return cmpDate(a.Data_Termino, b.Data_Termino, 'asc');
-      if (modo === 'termino_desc') return cmpDate(a.Data_Termino, b.Data_Termino, 'desc');
-      if (modo === 'inicio_desc') return cmpDate(a.Data_Inicio, b.Data_Inicio, 'desc');
-      if (modo === 'inicio_asc') return cmpDate(a.Data_Inicio, b.Data_Inicio, 'asc');
-      if (modo === 'sei_desc' || modo === 'sei_asc') {
-        const ka = parseSeiSortKey(a.SEI), kb = parseSeiSortKey(b.SEI);
-        if (ka.ano !== kb.ano) return modo === 'sei_desc' ? (kb.ano - ka.ano) : (ka.ano - kb.ano);
-        return modo === 'sei_desc' ? (kb.num - ka.num) : (ka.num - kb.num);
-      }
-      if (modo === 'objeto_asc') return String(a.Objeto || '').localeCompare(String(b.Objeto || ''), 'pt-BR');
-      return 0;
-    });
-    return arr;
-  }
-  function alternarOrdenacaoColuna(col) {
-    const sel = document.getElementById('ordenacao');
-    if (col === 'termino') sel.value = sel.value === 'termino_asc' ? 'termino_desc' : 'termino_asc';
-    else if (col === 'sei') sel.value = sel.value === 'sei_desc' ? 'sei_asc' : 'sei_desc';
-    else if (col === 'objeto') sel.value = sel.value === 'objeto_asc' ? 'padrao' : 'objeto_asc';
-    renderAtivo();
-  }
-
-  function getFiltrados() {
-    const q = document.getElementById('busca').value.toLowerCase();
-    const fStatus = document.getElementById('filtroStatusContrato').value;
-    const fTag = document.getElementById('filtroTag').value;
-    const fResp = document.getElementById('filtroResp').value;
-    const fGestor = document.getElementById('filtroGestor').value;
-    const fFiscal = document.getElementById('filtroFiscal').value;
-    const fProrrog = document.getElementById('filtroProrrog').value;
-
-    return ordenarProcessos(processos.filter(p => {
-      if (abaAtiva !== 'TODAS' && p.Area !== abaAtiva) return false;
-      if (fResp && p.Responsavel_SECOMSE !== fResp) return false;
-      if (fGestor && p.Gestor !== fGestor) return false;
-      if (fFiscal && p.Fiscal !== fFiscal) return false;
-      if (fProrrog === 'SIM' && p.Prorrogado !== 'SIM') return false;
-      if (fProrrog === 'NAO' && p.Prorrogado === 'SIM') return false;
-      const tagAtual = getTagEfetiva(p);
-      if (fTag && tagAtual !== fTag) return false;
-      if (q && !`${p.SEI} ${p.Objeto} ${tagAtual} ${p.Fornecedor} ${p.Responsavel_SECOMSE} ${p.Gestor} ${p.Fiscal} ${p.Informacao}`.toLowerCase().includes(q)) return false;
-      if (fStatus) {
-        const encerrado = isEncerrado(p), d = diasAte(p.Data_Termino);
-        if (fStatus === 'ativos' && encerrado) return false;
-        if (fStatus === 'ativos_vigentes' && (encerrado || d === null || d < 0)) return false;
-        if (fStatus === 'ativos_sem_prazo' && (encerrado || d !== null)) return false;
-        if (fStatus === 'vencidos' && (encerrado || d === null || d >= 0)) return false;
-        if (fStatus === '90' && (encerrado || d === null || d < 0 || d > 90)) return false;
-        if (fStatus === '180' && (encerrado || d === null || d <= 90 || d > 180)) return false;
-        if (fStatus === 'encerrados' && !encerrado) return false;
-      }
-      return true;
-    }));
-  }
-
-  function renderAtivo() { if (visaoAtual === 'tabela') renderTabela(); if (visaoAtual === 'kanban') renderKanban(); if (visaoAtual === 'gantt') renderGantt(); }
-  function badgeProrrogHtml(p) { return p.Prorrogado === 'SIM' ? `<span class="badge b-purple tabular" style="margin-top:0.25rem; margin-right:0.25rem;">Prorrogado (${Number(p.Qtd_Prorrogacoes) || 1}º TA)</span>` : ''; }
-
-  function renderTabela() {
-    const filtrados = getFiltrados();
-    const tbody = document.getElementById('tabelaBody');
-    if (!filtrados.length) { tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--muted); padding:2rem;">Nenhum processo encontrado.</td></tr>`; return; }
-    tbody.innerHTML = filtrados.map(p => {
-      const encerrado = isEncerrado(p), d = diasAte(p.Data_Termino);
-      let badgePrazo = '<span class="badge b-neutral">Sem prazo</span>';
-      if (encerrado) badgePrazo = `<span class="badge b-neutral tabular">${p.Data_Termino ? String(p.Data_Termino).split('T')[0] : 'Encerrado'}</span>`;
-      else if (d !== null) {
-        if (d < 0) badgePrazo = `<span class="badge b-err tabular">Vencido (${Math.abs(d)}d)</span>`;
-        else if (d <= 90) badgePrazo = `<span class="badge b-err tabular">Vence em ${d}d</span>`;
-        else if (d <= 180) badgePrazo = `<span class="badge b-warn tabular">Vence em ${d}d</span>`;
-        else badgePrazo = `<span class="badge b-ok tabular">Ativo • ${String(p.Data_Termino).split('T')[0]}</span>`;
-      }
-      const prog = calcularProgresso(p.ID);
-      const progHtml = prog !== null ? `<span class="tabular" style="font-size:0.75rem; font-weight:600">${prog}%</span><div class="prog-wrap"><div class="prog-bar ${prog===100?'done':''}" style="width:${prog}%"></div></div>` : `<span style="color:var(--muted); font-size:0.75rem">Sem EAP</span>`;
-      const acoesHtml = currentUser.perfil === 'ADMIN' ? `<div style="display:flex; gap:0.35rem; flex-wrap:wrap;"><button class="btn btn-outline btn-sm" onclick="abrirModal('${p.ID}', 'dados')">Editar</button><button class="btn btn-outline btn-sm" style="color:#5b21b6; border-color:rgba(91,33,182,0.28)" onclick="abrirModal('${p.ID}', 'prorrog')">Prorrogar</button></div>` : '—';
-      return `<tr>
-        <td class="tabular"><strong>${p.SEI || '—'}</strong><br>${badgeProrrogHtml(p)}</td>
-        <td><strong>${p.Objeto || ''}</strong><div>${renderTagBadge(p)}</div>${p.Fornecedor ? `<div style="color:var(--muted);font-size:0.77rem;margin-top:0.2rem">${p.Fornecedor}</div>` : ''}</td>
-        <td>${progHtml}</td>
-        <td style="font-size:0.77rem"><b>R:</b> ${p.Responsavel_SECOMSE || '—'}<br><b>G:</b> ${p.Gestor || '—'}<br><b>F:</b> ${p.Fiscal || '—'}</td>
-        <td><span class="badge b-neutral">${p.Etapa_Kanban || 'Entrada / Triagem'}</span></td>
-        <td>${badgePrazo}</td>
-        <td><span class="badge b-neutral">${p.Status_Local || 'SECOMSE'}</span></td>
-        <td>${acoesHtml}</td>
-      </tr>`;
-    }).join('');
-  }
-
-  function renderKanban() {
-    const filtrados = getFiltrados();
-    const canDrag = currentUser.perfil === 'ADMIN';
-    document.getElementById('kanbanBoard').innerHTML = ETAPAS_KANBAN.map(etapa => {
-      const cards = filtrados.filter(p => (p.Etapa_Kanban || 'Entrada / Triagem') === etapa);
-      return `<div class="kanban-col" ondragover="allowDrop(event, this)" ondragleave="leaveDrop(this)" ondrop="dropCard(event, '${etapa}', this)">
-        <div class="kanban-header"><span>${etapa}</span><span class="badge b-neutral tabular">${cards.length}</span></div>
-        ${cards.map(p => {
-          const aging = diasDesde(p.Data_Etapa);
-          return `<div class="kanban-card" draggable="${canDrag}" ondragstart="dragCard(event, '${p.ID}')" onclick="abrirModal('${p.ID}')">
-            <h4>${p.Objeto || 'Sem objeto'}</h4>
-            <div style="margin-bottom:0.35rem">${renderTagBadge(p)}${badgeProrrogHtml(p)}</div>
-            <div class="kanban-meta"><span class="tabular"><b>SEI:</b> ${p.SEI || '—'}</span><span><b>Resp:</b> ${p.Responsavel_SECOMSE || 'Não atribuído'}</span></div>
-            <div class="kanban-footer"><span class="badge b-neutral tabular">Há ${aging}d</span><span class="tabular" style="font-size:0.72rem; color:var(--muted)">${p.Data_Termino ? String(p.Data_Termino).split('T')[0] : ''}</span></div>
-          </div>`;
-        }).join('')}
-      </div>`;
-    }).join('');
-  }
-  function dragCard(ev, id) { ev.dataTransfer.setData('text/plain', id); }
-  function allowDrop(ev, el) { ev.preventDefault(); el.classList.add('drag-over'); }
-  function leaveDrop(el) { el.classList.remove('drag-over'); }
-  async function dropCard(ev, novaEtapa, el) {
-    ev.preventDefault(); el.classList.remove('drag-over');
-    if (currentUser.perfil !== 'ADMIN') return;
-    const id = ev.dataTransfer.getData('text/plain');
-    const proc = processos.find(p => p.ID === id);
-    if (!proc || proc.Etapa_Kanban === novaEtapa) return;
-    proc.Etapa_Kanban = novaEtapa; proc.Data_Etapa = new Date().toISOString().split('T')[0];
-    renderKanban(); atualizarKPIs();
-    await api({ action: 'updateKanban', id, etapa: novaEtapa, user: currentUser });
-  }
-
-  function mudarModoGantt(modo) {
-    ganttModo = modo;
-    ['Day', 'Week', 'Month'].forEach(m => document.getElementById('gMode' + m).classList.toggle('active', m === modo));
-    if (ganttInstance) ganttInstance.change_view_mode(modo);
-  }
-  function renderGantt() {
-    const selProc = document.getElementById('ganttProcessoSelect').value;
-    const lista = tarefas.filter(t => t.Data_Inicio && t.Data_Fim && (selProc === 'TODOS' || String(t.ID_Processo) === String(selProc)));
-    const wrap = document.querySelector('.gantt-container-wrap'), empty = document.getElementById('ganttEmpty'), legendEl = document.getElementById('ganttLegend');
-    const oldGantt = wrap.querySelector('.gantt-container'); if (oldGantt) oldGantt.remove();
-    let svg = document.getElementById('ganttSvg');
-    if (!svg) { svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.id = 'ganttSvg'; wrap.appendChild(svg); }
-    if (!lista.length) { svg.style.display = 'none'; empty.style.display = 'block'; legendEl.innerHTML = ''; return; }
-    empty.style.display = 'none'; svg.style.display = 'block';
-    const uniqueProcIds = [...new Set(lista.map(t => String(t.ID_Processo)))], colorMap = {};
-    uniqueProcIds.forEach((pid, idx) => { colorMap[pid] = idx % GANTT_DOT_COLORS.length; });
-    legendEl.innerHTML = uniqueProcIds.map(pid => {
-      const p = processos.find(x => String(x.ID) === pid);
-      return `<span class="legend-pill tabular"><span class="legend-dot" style="background:${GANTT_DOT_COLORS[colorMap[pid]]}"></span>${p ? `${p.SEI} — ${p.Objeto}` : pid}</span>`;
-    }).join('');
-    ganttInstance = new Gantt('#ganttSvg', lista.map(t => {
-      const pid = String(t.ID_Processo), p = processos.find(x => String(x.ID) === pid);
-      return {
-        id: String(t.ID_Tarefa), name: `${selProc === 'TODOS' && p ? `[${p.SEI}] ` : ''}${t.Nome_Etapa}`,
-        start: String(t.Data_Inicio).split('T')[0], end: String(t.Data_Fim).split('T')[0],
-        progress: Number(t.Progresso) || 0, dependencies: t.Predecessora ? String(t.Predecessora) : '',
-        custom_class: `gantt-c${colorMap[pid]}`
-      };
-    }), { view_mode: ganttModo, language: 'ptBr' });
-  }
-
-  // Helpers e Modais de Processos
-  function brDateToIso(br) { const m = String(br || '').match(/^(\d{2})\/(\d{2})\/(\d{4})$/); return m ? `${m[3]}-${m[2]}-${m[1]}` : ''; }
-  function detectarSetorLocal(texto) {
-    const t = String(texto || '').toUpperCase();
-    if (/\bSEFIN\b/.test(t)) return 'SEFIN'; if (/\bSEAFIN\b/.test(t)) return 'SEAFIN';
-    if (/\bJUR[IÍ]DICO\b/.test(t)) return 'JURIDICO'; if (/\bEMPRESA\b/.test(t)) return 'EMPRESA';
-    if (/\bENCERRADO\b/.test(t)) return 'ENCERRADO'; if (/\bSECOMSE\b/.test(t)) return 'SECOMSE';
-    return '';
-  }
-  function detectarProrrogacaoTexto(texto) {
-    const m = String(texto || '').match(/(\d+)\s*[º°o]?\s*(?:Termo\s+Aditivo|Aditivo|TA\b)/i);
-    if (m) return { prorrogado: 'SIM', qtd: Math.max(1, parseInt(m[1], 10)) };
-    if (/\b(prorroga[cç][aã]o|prorrogado|termo\s+aditivo)\b/i.test(texto)) return { prorrogado: 'SIM', qtd: 1 };
-    return { prorrogado: 'NAO', qtd: 0 };
-  }
-  function extrairDatasTexto(texto) {
-    let inicio = '', termino = '';
-    const rangeCompleto = String(texto || '').match(/(\d{2}\/\d{2}\/\d{4})\s*(?:a|at[ée]|-|–)\s*(\d{2}\/\d{2}\/\d{4})/i);
-    if (rangeCompleto) return { inicio: brDateToIso(rangeCompleto[1]), termino: brDateToIso(rangeCompleto[2]) };
-    const fimMatch = String(texto || '').match(/(?:vig[êe]ncia|t[ée]rmino|vencimento|at[ée])\s*[:\-]?\s*(\d{2}\/\d{2}\/\d{4})/i);
-    if (fimMatch) termino = brDateToIso(fimMatch[1]);
-    return { inicio, termino };
-  }
-  function toggleExtratorModal() {
-    const body = document.getElementById('extractorBody'), icon = document.getElementById('extractorToggleIcon');
-    const open = body.style.display === 'none'; body.style.display = open ? 'block' : 'none'; icon.textContent = open ? '▲ Fechar' : '▼ Abrir';
-  }
-  function toggleTagCustomModal() { document.getElementById('wrapTagCustom').style.display = document.getElementById('f_Tag_Categoria').value === '__CUSTOM__' ? 'block' : 'none'; }
-  function sugerirTagSeVazia() { const sel = document.getElementById('f_Tag_Categoria'); if (!sel.value && document.getElementById('f_Objeto').value.trim().length > 4) sel.value = inferirTagCategoria(document.getElementById('f_Objeto').value); }
-  function toggleCamposProrrogManual() {
-    const isSim = document.getElementById('f_Prorrogado').value === 'SIM';
-    document.getElementById('wrapQtdProrrog').style.display = isSim ? 'block' : 'none';
-    document.getElementById('wrapTerminoOrig').style.display = isSim ? 'block' : 'none';
-    document.getElementById('modalProrrogBadge').style.display = isSim ? 'inline-block' : 'none';
-  }
-  function extrairDadosTextoModal() {
-    const raw = document.getElementById('f_RawExtractor').value || '';
-    const seiMatch = raw.match(/\b(\d{3}\.\d{5,9}\/\d{4}-\d{2}|\d{5}\.\d{6}\/\d{4}-\d{2})\b/);
-    if (seiMatch) document.getElementById('f_SEI').value = seiMatch[1];
-    const objMatch = raw.match(/(?:Especifica[cç][aã]o|Objeto)\s*:\s*([^\r\n]+)/i);
-    if (objMatch) document.getElementById('f_Objeto').value = objMatch[1].trim();
-    const datas = extrairDatasTexto(raw);
-    if (datas.inicio) document.getElementById('f_Data_Inicio').value = datas.inicio;
-    if (datas.termino) document.getElementById('f_Data_Termino').value = datas.termino;
-    document.getElementById('extractorFeedback').textContent = '✓ Campos extraídos.';
-  }
-  function mudarAbaModal(aba) {
-    document.getElementById('modalSecDados').style.display = aba === 'dados' ? 'block' : 'none';
-    document.getElementById('modalSecProrrog').style.display = aba === 'prorrog' ? 'block' : 'none';
-    document.getElementById('modalSecEap').style.display = aba === 'eap' ? 'block' : 'none';
-    document.getElementById('mTabDadosBtn').className = 'btn btn-sm ' + (aba === 'dados' ? 'btn-primary' : 'btn-outline');
-    document.getElementById('mTabProrrogBtn').className = 'btn btn-sm ' + (aba === 'prorrog' ? 'btn-primary' : 'btn-outline');
-    document.getElementById('mTabEapBtn').className = 'btn btn-sm ' + (aba === 'eap' ? 'btn-primary' : 'btn-outline');
-    if (aba === 'prorrog') renderSecaoProrrogacoes();
-  }
-  function abrirModal(id = null, abaInicial = 'dados') {
-    const p = id ? processos.find(x => String(x.ID) === String(id)) : {};
-    document.getElementById('modalTitulo').textContent = id ? 'Editar Processo' : 'Novo Processo';
-    document.getElementById('f_ID').value = p.ID || '';
-    document.getElementById('f_Data_Etapa').value = p.Data_Etapa || '';
-    document.getElementById('f_Area').value = p.Area || (abaAtiva !== 'TODAS' ? abaAtiva : (abas[0]?.id || ''));
-    document.getElementById('f_SEI').value = p.SEI || '';
-    document.getElementById('f_Objeto').value = p.Objeto || '';
-    const tagAtual = id ? getTagEfetiva(p) : '';
-    const selTag = document.getElementById('f_Tag_Categoria');
-    if (tagAtual && TAGS_PADRAO.includes(tagAtual)) { selTag.value = tagAtual; document.getElementById('f_Tag_Custom').value = ''; }
-    else if (tagAtual) { selTag.value = '__CUSTOM__'; document.getElementById('f_Tag_Custom').value = tagAtual; }
-    else { selTag.value = ''; document.getElementById('f_Tag_Custom').value = ''; }
-    toggleTagCustomModal();
-    document.getElementById('f_Fornecedor').value = p.Fornecedor || '';
-    document.getElementById('f_Valor').value = p.Valor || '';
-    document.getElementById('f_Responsavel_SECOMSE').value = p.Responsavel_SECOMSE || '';
-    document.getElementById('f_Gestor').value = p.Gestor || '';
-    document.getElementById('f_Fiscal').value = p.Fiscal || '';
-    document.getElementById('f_Status_Local').value = p.Status_Local || 'SECOMSE';
-    document.getElementById('f_Etapa_Kanban').value = p.Etapa_Kanban || 'Entrada / Triagem';
-    document.getElementById('f_Data_Inicio').value = p.Data_Inicio ? String(p.Data_Inicio).split('T')[0] : '';
-    document.getElementById('f_Data_Termino').value = p.Data_Termino ? String(p.Data_Termino).split('T')[0] : '';
-    document.getElementById('f_Prorrogado').value = p.Prorrogado === 'SIM' ? 'SIM' : 'NAO';
-    document.getElementById('f_Qtd_Prorrogacoes').value = Number(p.Qtd_Prorrogacoes) || 1;
-    document.getElementById('f_Data_Termino_Original').value = p.Data_Termino_Original ? String(p.Data_Termino_Original).split('T')[0] : '';
-    document.getElementById('f_Reajuste_Pendente').value = p.Reajuste_Pendente || 'NAO';
-    document.getElementById('f_Restos_Pagar').value = p.Restos_Pagar || '';
-    document.getElementById('f_Informacao').value = p.Informacao || '';
-    toggleCamposProrrogManual();
-    const isAdmin = currentUser.perfil === 'ADMIN';
-    document.getElementById('btnExcluir').style.display = (id && isAdmin) ? 'block' : 'none';
-    document.getElementById('btnSalvarProcesso').style.display = isAdmin ? 'inline-block' : 'none';
-    modalTasks = id ? JSON.parse(JSON.stringify(tarefas.filter(t => String(t.ID_Processo) === String(id)))) : [];
-    renderModalTasks();
-    mudarAbaModal(abaInicial);
-    document.getElementById('modalBg').style.display = 'flex';
-  }
-  function fecharModal() { document.getElementById('modalBg').style.display = 'none'; }
-  function renderSecaoProrrogacoes() {
-    const id = document.getElementById('f_ID').value;
-    if (!id) { document.getElementById('prorrogSummaryBox').style.display = 'none'; document.getElementById('prorrogNewMsg').style.display = 'block'; document.getElementById('prorrogFormBox').style.display = 'none'; return; }
-    const p = processos.find(x => String(x.ID) === String(id)) || {};
-    const hist = prorrogacoes.filter(x => String(x.ID_Processo) === String(id));
-    const qtdAtual = Math.max(Number(p.Qtd_Prorrogacoes) || 0, hist.length);
-    document.getElementById('prorrogSummaryBox').style.display = 'flex';
-    document.getElementById('prorrogSummaryBox').innerHTML = `<span><b>Vigência Atual:</b> ${p.Data_Termino ? String(p.Data_Termino).split('T')[0] : '—'}</span>`;
-    document.getElementById('prorrogNewMsg').style.display = 'none';
-    document.getElementById('prorrogFormBox').style.display = currentUser.perfil === 'ADMIN' ? 'block' : 'none';
-    document.getElementById('p_Termo_Aditivo').value = `${qtdAtual + 1}º Termo Aditivo`;
-    const baseData = (p.Data_Termino && String(p.Data_Termino).split('T')[0]) || new Date().toISOString().split('T')[0];
-    document.getElementById('p_Data_Inicio_Nova').value = addDays(baseData, 1);
-    document.getElementById('p_Data_Termino_Nova').value = addMonths(baseData, 12);
-    document.getElementById('p_Valor_Aditivo').value = p.Valor || '';
-    document.getElementById('prorrogHistoryContainer').innerHTML = hist.length ? `<table class="prorrog-hist-table"><thead><tr><th>Termo Aditivo</th><th>Nova Vigência</th><th>Valor</th><th>Doc. SEI</th></tr></thead><tbody>${hist.map(h => `<tr><td><strong>${h.Termo_Aditivo}</strong></td><td class="tabular">Até <strong>${String(h.Data_Termino_Nova).split('T')[0]}</strong></td><td class="tabular">${h.Valor_Aditivo || '—'}</td><td class="tabular">${h.SEI_Aditivo || '—'}</td></tr>`).join('')}</tbody></table>` : '<p style="color:var(--muted); font-size:0.82rem;">Nenhuma prorrogação registrada.</p>';
-  }
-  function aplicarAtalhoProrrogacao(meses) {
-    const id = document.getElementById('f_ID').value, p = processos.find(x => String(x.ID) === String(id)) || {};
-    const baseData = (p.Data_Termino && String(p.Data_Termino).split('T')[0]) || new Date().toISOString().split('T')[0];
-    document.getElementById('p_Data_Inicio_Nova').value = addDays(baseData, 1);
-    document.getElementById('p_Data_Termino_Nova').value = addMonths(baseData, meses);
-  }
-  async function registrarProrrogacao() {
-    const id = document.getElementById('f_ID').value, novaTermino = document.getElementById('p_Data_Termino_Nova').value;
-    if (!id || !novaTermino) return alert('Informe a nova data de término.');
-    const res = await api({
-      action: 'extendProcess',
-      extension: { ID_Processo: id, Termo_Aditivo: document.getElementById('p_Termo_Aditivo').value, Data_Inicio_Nova: document.getElementById('p_Data_Inicio_Nova').value, Data_Termino_Nova: novaTermino, Valor_Aditivo: document.getElementById('p_Valor_Aditivo').value, SEI_Aditivo: document.getElementById('p_SEI_Aditivo').value, Observacao: document.getElementById('p_Observacao').value },
-      user: currentUser
-    });
-    if (res.success) { await carregarDados(); abrirModal(id, 'prorrog'); alert('Prorrogação registrada!'); }
-  }
-  function renderModalTasks() {
-    const cont = document.getElementById('modalTasksList');
-    const prog = modalTasks.length ? Math.round(modalTasks.reduce((a, t) => a + (Number(t.Progresso) || 0), 0) / modalTasks.length) : 0;
-    document.getElementById('modalProgBadge').textContent = `${prog}% concluído`;
-    cont.innerHTML = modalTasks.length ? modalTasks.map((t, idx) => `<div class="task-row"><input type="text" value="${t.Nome_Etapa}" onchange="modalTasks[${idx}].Nome_Etapa=this.value"><input type="text" value="${t.Responsavel || ''}" onchange="modalTasks[${idx}].Responsavel=this.value"><input type="date" value="${String(t.Data_Inicio).split('T')[0]}" onchange="modalTasks[${idx}].Data_Inicio=this.value"><input type="date" value="${String(t.Data_Fim).split('T')[0]}" onchange="modalTasks[${idx}].Data_Fim=this.value"><input type="number" min="0" max="100" value="${t.Progresso}" onchange="modalTasks[${idx}].Progresso=Number(this.value); renderModalTasks()"><select onchange="modalTasks[${idx}].Predecessora=this.value"><option value="">Nenhuma</option></select><button class="btn btn-sm btn-outline" style="color:var(--danger)" onclick="modalTasks.splice(${idx},1); renderModalTasks()">✕</button></div>`).join('') : '<p style="color:var(--muted); font-size:0.83rem; text-align:center; padding:1.2rem;">Nenhuma etapa cadastrada.</p>';
-  }
-  function adicionarTarefaModal() { const today = new Date().toISOString().split('T')[0]; modalTasks.push({ ID_Tarefa: 'T-' + Date.now(), Nome_Etapa: 'Nova Etapa', Responsavel: '', Data_Inicio: today, Data_Fim: addDays(today, 5), Progresso: 0, Predecessora: '' }); renderModalTasks(); }
-  function aplicarModeloPadrao(tipo) {
-    const base = document.getElementById('f_Data_Inicio').value || new Date().toISOString().split('T')[0];
-    const modelos = { dispensa: [{ nome: '1. DFD e TR', dias: 4 }, { nome: '2. Pesquisa de Preços', dias: 5 }, { nome: '3. Reserva SEFIN', dias: 4 }, { nome: '4. Dispensa', dias: 5 }, { nome: '5. Empenho', dias: 7 }], pregao: [{ nome: '1. DFD e ETP', dias: 7 }, { nome: '2. TR e Pesquisa', dias: 10 }, { nome: '3. Reserva SEFIN', dias: 5 }, { nome: '4. Jurídico', dias: 10 }, { nome: '5. Pregão', dias: 12 }, { nome: '6. Contrato', dias: 7 }] };
-    let cursor = base, prevId = '';
-    modalTasks = modelos[tipo].map((m, i) => { const id = 'T-' + Date.now() + '-' + i, inicio = cursor, fim = addDays(inicio, m.dias); cursor = fim; prevId = id; return { ID_Tarefa: id, Nome_Etapa: m.nome, Responsavel: '', Data_Inicio: inicio, Data_Fim: fim, Progresso: 0, Predecessora: '' }; });
-    renderModalTasks();
-  }
-  async function salvarProcesso() {
-    const prorrogVal = document.getElementById('f_Prorrogado').value, tagSel = document.getElementById('f_Tag_Categoria').value;
-    const tagFinal = tagSel === '__CUSTOM__' ? document.getElementById('f_Tag_Custom').value.trim() : (tagSel || inferirTagCategoria(document.getElementById('f_Objeto').value, document.getElementById('f_Informacao').value));
-    const data = {
-      ID: document.getElementById('f_ID').value, Data_Etapa: document.getElementById('f_Data_Etapa').value,
-      Area: document.getElementById('f_Area').value, SEI: document.getElementById('f_SEI').value,
-      Objeto: document.getElementById('f_Objeto').value, Tag_Categoria: tagFinal,
-      Fornecedor: document.getElementById('f_Fornecedor').value, Valor: document.getElementById('f_Valor').value,
-      Responsavel_SECOMSE: document.getElementById('f_Responsavel_SECOMSE').value, Gestor: document.getElementById('f_Gestor').value,
-      Fiscal: document.getElementById('f_Fiscal').value, Status_Local: document.getElementById('f_Status_Local').value,
-      Etapa_Kanban: document.getElementById('f_Etapa_Kanban').value, Data_Inicio: document.getElementById('f_Data_Inicio').value,
-      Data_Termino: document.getElementById('f_Data_Termino').value, Prorrogado: prorrogVal,
-      Qtd_Prorrogacoes: prorrogVal === 'SIM' ? Number(document.getElementById('f_Qtd_Prorrogacoes').value) || 1 : 0,
-      Data_Termino_Original: prorrogVal === 'SIM' ? document.getElementById('f_Data_Termino_Original').value : '',
-      Reajuste_Pendente: document.getElementById('f_Reajuste_Pendente').value, Restos_Pagar: document.getElementById('f_Restos_Pagar').value,
-      Informacao: document.getElementById('f_Informacao').value
-    };
-    if (!data.SEI || !data.Objeto) return alert('Preencha Nº SEI e Objeto.');
-    const res = await api({ action: 'saveProcess', data, user: currentUser });
-    if (res.success) { await api({ action: 'saveTasksBatch', idProcesso: res.id, tasks: modalTasks, user: currentUser }); fecharModal(); carregarDados(); }
-  }
-  async function excluirProcesso() {
-    const id = document.getElementById('f_ID').value;
-    if (!confirm('Deseja excluir este processo?')) return;
-    const res = await api({ action: 'deleteProcess', id, user: currentUser });
-    if (res.success) { fecharModal(); carregarDados(); }
-  }
-
-  let importPreviewList = [];
-  function abrirModalImportacao() {
-    const selArea = document.getElementById('imp_Area');
-    selArea.innerHTML = abas.map(a => `<option value="${a.id}">${a.nome}</option>`).join('');
-    if (abas.find(a => a.id === 'sei')) selArea.value = 'sei';
-    limparImportacao();
-    document.getElementById('modalImportBg').style.display = 'flex';
-  }
-  function fecharModalImportacao() { document.getElementById('modalImportBg').style.display = 'none'; }
-  function limparImportacao() { document.getElementById('imp_RawText').value = ''; document.getElementById('imp_PreviewSec').style.display = 'none'; document.getElementById('btnConfirmarImport').style.display = 'none'; importPreviewList = []; }
-  function normalizarSeiFront(s) { return String(s || '').replace(/\s+/g, '').trim().toUpperCase(); }
-  function analisarTextoSEI() {
-    const raw = document.getElementById('imp_RawText').value || '';
-    const matches = [...raw.matchAll(/\b(\d{3}\.\d{5,9}\/\d{4}-\d{2}|\d{5}\.\d{6}\/\d{4}-\d{2})\b/g)];
-    if (!matches.length) return alert('Nenhum número SEI encontrado.');
-    const existentesMap = new Map(); processos.forEach(p => { if (p.SEI) existentesMap.set(normalizarSeiFront(p.SEI), p); });
-    const vistos = new Set(); importPreviewList = [];
-    for (let i = 0; i < matches.length; i++) {
-      const seiNum = matches[i][0].trim(), seiNorm = normalizarSeiFront(seiNum);
-      if (vistos.has(seiNorm)) continue; vistos.add(seiNorm);
-      const trecho = raw.slice(matches[i].index + seiNum.length, (i + 1 < matches.length) ? matches[i + 1].index : raw.length);
-      const datas = extrairDatasTexto(trecho), setorDetectado = detectarSetorLocal(trecho), prorrogDet = detectarProrrogacaoTexto(trecho);
-      const partes = trecho.replace(/\([a-zA-Z0-9._-]{3,40}\)/g, ' ').split(/[\t\r\n]+/).map(s => s.trim()).filter(s => s.length > 2 && !/^\d{2}\/\d{2}\/\d{4}$/.test(s));
-      const existente = existentesMap.get(seiNorm);
-      const objFinal = (partes[0] || (existente ? existente.Objeto : 'Importado do SEI')).slice(0, 240);
-      importPreviewList.push({
-        selecionado: true, jaExiste: Boolean(existente), SEI: seiNum, Objeto: objFinal,
-        Tag_Categoria: (existente && existente.Tag_Categoria) ? existente.Tag_Categoria : inferirTagCategoria(objFinal, trecho),
-        Fornecedor: existente ? (existente.Fornecedor || '') : '', Responsavel_SECOMSE: existente ? (existente.Responsavel_SECOMSE || '') : '',
-        Data_Termino: datas.termino || (existente ? String(existente.Data_Termino || '').split('T')[0] : ''),
-        Status_Local: setorDetectado || (existente ? existente.Status_Local || '' : ''),
-        Prorrogado: prorrogDet.prorrogado, Qtd_Prorrogacoes: prorrogDet.qtd, Informacao: ''
-      });
-    }
-    document.getElementById('imp_PreviewSec').style.display = 'block';
-    document.getElementById('btnConfirmarImport').style.display = 'inline-block';
-    renderPreviewImportacao();
-  }
-  function renderPreviewImportacao() {
-    const atualizarExist = document.getElementById('imp_AtualizarExistentes').checked, esc = (v) => String(v || '').replace(/"/g, '&quot;');
-    document.getElementById('imp_PreviewBody').innerHTML = importPreviewList.map((item, idx) => {
-      if (item.jaExiste && !atualizarExist) item.selecionado = false;
-      return `<tr class="${item.jaExiste ? 'row-upd' : ''}"><td><input type="checkbox" ${item.selecionado ? 'checked' : ''} onchange="importPreviewList[${idx}].selecionado=this.checked; atualizarContadorImportacao()"></td><td>${item.jaExiste ? '<span class="badge b-info">Atualizar</span>' : '<span class="badge b-ok">Novo</span>'}</td><td><input type="text" value="${esc(item.SEI)}"></td><td><input type="text" value="${esc(item.Objeto)}"></td><td><select onchange="importPreviewList[${idx}].Tag_Categoria=this.value">${TAGS_PADRAO.map(t => `<option value="${t}" ${item.Tag_Categoria === t ? 'selected' : ''}>${t}</option>`).join('')}</select></td><td><input type="text" value="${esc(item.Fornecedor)}"></td><td><input type="text" value="${esc(item.Responsavel_SECOMSE)}"></td><td><input type="date" value="${esc(item.Data_Termino)}"></td><td><input type="text" value="${esc(item.Status_Local)}"></td></tr>`;
-    }).join('');
-    atualizarContadorImportacao();
-  }
-  function toggleTodosImportacao(checked) { importPreviewList.forEach(x => x.selecionado = checked); renderPreviewImportacao(); }
-  function atualizarContadorImportacao() { const qtd = importPreviewList.filter(x => x.selecionado).length; const btn = document.getElementById('btnConfirmarImport'); btn.textContent = `Processar ${qtd} Processo(s)`; btn.disabled = qtd === 0; }
-  async function confirmarImportacaoLote() {
-    const selecionados = importPreviewList.filter(x => x.selecionado);
-    const res = await api({ action: 'importBatch', items: selecionados.map(x => ({ ...x, Area: document.getElementById('imp_Area').value, Etapa_Kanban: document.getElementById('imp_Etapa').value, Default_Local: document.getElementById('imp_Local').value })), user: currentUser, options: { atualizarExistentes: document.getElementById('imp_AtualizarExistentes').checked, atualizarAreaEtapa: document.getElementById('imp_SobrescreverAreaEtapa').checked } });
-    if (res.success) { alert(`Concluído! Novos: ${res.importados} | Atualizados: ${res.atualizados}`); fecharModalImportacao(); carregarDados(); }
-  }
-</script>
-</body>
-</html>
+    const inp = document.getElementById('mktQty_' + idItem
